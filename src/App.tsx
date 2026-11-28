@@ -178,8 +178,8 @@ function App() {
         <p className="eyebrow">A Thirty Years' War Political Simulator</p>
         <h1>Empire in Ashes</h1>
         <p className="dek">
-          Survive a collapsing imperial order where every useful decision
-          creates another problem.
+          Rule a divided Empire through the Thirty Years' War, where every
+          remedy brings a new trouble.
         </p>
       </header>
 
@@ -305,41 +305,39 @@ function FerdinandPrelude({
         <p className="office">{role.office}</p>
         <section className="historical-brief prelude-brief">
           <p>
-            Ferdinand&apos;s story begins inside the Holy Roman Empire, where
-            religious division has been contained through public peace and
-            imperial law. The Peace of Augsburg keeps Catholics and Lutherans
-            inside one legal order, but it leaves enough ambiguity for both sides
-            to claim that the settlement favors them.
+            For sixty years the Holy Roman Empire has kept its religions from
+            open war by public peace and imperial law. The Peace of Augsburg
+            holds Catholics and Lutherans within one law, but it is vague enough
+            that each side reads it in its own favour.
           </p>
           <p>
-            Three unsettled questions lie under almost every quarrel:
-            ecclesiastical territories governed by Protestants, church property
-            inside Lutheran lands, and the rights of subjects whose confession
-            differs from their ruler&apos;s. The emperor is expected to judge within
-            the constitution, not simply command it from above.
+            Three unsettled questions lie under almost every quarrel: church
+            lands ruled by Protestants, church property within Lutheran states,
+            and the rights of subjects whose religion differs from their
+            prince&apos;s. The emperor is expected to judge these according to the
+            constitution, and not simply to give orders.
           </p>
           <p>
-            Ferdinand&apos;s own political schooling comes from his years as
-            archduke of Inner Austria, where Catholic restoration advanced by
-            narrow readings of old concessions, favored appointments, Jesuit
-            personnel, and a reform commission backed by troops. Bohemia is not
-            Inner Austria: its estates preserve older claims of election,
-            charter, privilege, and consent, and they can treat religious policy
-            as a question of sworn liberty.
+            Ferdinand learned to govern as archduke of Inner Austria. There he
+            restored the Catholic faith by reading old concessions narrowly,
+            appointing Catholics and Jesuits to office, and sending out a reform
+            commission with soldiers behind it. Bohemia is not Inner Austria. Its
+            estates hold older rights of election, charter and consent, and they
+            treat religion as a matter of liberties sworn to them by their kings.
           </p>
         </section>
         <div className="prelude-ledger" aria-label="What to watch in play">
           <div>
             <strong>What every choice costs</strong>
-            <span>Imperial command and Catholic confidence are bought against estate trust, a solvent treasury, and the patience of foreign courts. Each measure moves several at once.</span>
+            <span>The emperor's authority and the Catholic party's confidence are bought with the trust of the estates, the money in the treasury, and the patience of foreign courts. Each measure moves several of these at once.</span>
           </div>
           <div>
-            <strong>The price of borrowed arms</strong>
-            <span>Bavaria, the League, and a Wallenstein win battles the crown cannot — but armies on loan set their own terms, and every visible victory gives Sweden or France a reason to enter.</span>
+            <strong>Borrowed armies</strong>
+            <span>Bavaria, the League and Wallenstein can win battles the crown cannot. Their armies come on their own terms, and every victory gives Sweden or France another reason to come in.</span>
           </div>
           <div>
             <strong>No safe extreme</strong>
-            <span>Rule by force alone and the estates and Europe turn against you; rule by concession alone and Catholic confidence and the dynasty fall away. A reign survives only between the two.</span>
+            <span>Rule by force alone, and the estates and the rest of Europe turn against you. Rule by concession alone, and the Catholic party and your own house desert you. A reign survives only between the two.</span>
           </div>
         </div>
         <button className="choice-button start-role" type="button" onClick={onContinue}>
@@ -472,9 +470,9 @@ function MechanicsPrimer({
         <p className="portrait-epithet">{role.name} · {role.epithet}</p>
         <h2>How a reign is won or lost</h2>
         <p className="portrait-dek">
-          Your reign is measured along {numberWord(axes.length)} pressures. Every
-          useful choice eases some and worsens others — there is no costless
-          move, only which problem you would rather have.
+          Your reign is measured by {numberWord(axes.length)} pressures. Every
+          choice eases some of them and worsens others. You must decide which
+          troubles you would rather have.
         </p>
 
         <dl className="primer-axes">
@@ -505,13 +503,13 @@ function MechanicsPrimer({
         <div className="primer-rules">
           <p>
             <span className="primer-rules__label">Collapse</span>
-            Push a pressure past its breaking point and it collapses.
+            Push a pressure past its breaking point and it gives way.
             {terminalAxisNames.length > 0 ? (
               <>
                 {" "}
-                Let <strong>{joinWithAnd(terminalAxisNames)}</strong> break and the
-                reign ends outright; the others can be survived in ruin — until too
-                many give way at once.
+                If <strong>{joinWithAnd(terminalAxisNames)}</strong> breaks, the
+                reign ends outright. The others can break and the reign go on in
+                ruin, until too many give way at once.
               </>
             ) : (
               " Some collapses end everything; others can be survived in ruin."
@@ -519,8 +517,9 @@ function MechanicsPrimer({
           </p>
           <p>
             <span className="primer-rules__label">The verdict</span>
-            When your reign closes, your road is laid against the one history
-            actually took — every turn you departed from the record is counted.
+            When your reign ends, your course is set beside the one history
+            took, and every time you departed from it is counted. At some turns
+            a different choice leads to a different war.
           </p>
         </div>
 
@@ -692,7 +691,7 @@ function EventCard({
               onClick={() => onChoose(card.id, option.id)}
             >
               {availability.available ? null : (
-                <span>Not credible in this situation</span>
+                <span>Not possible now</span>
               )}
               {availability.available ? option.label : availability.reason}
             </button>
@@ -1011,7 +1010,7 @@ function AftermathPanel({
       ) : null}
       {departed ? (
         <p className="fork-line closes">
-          History went another way — {departed.label}
+          History went another way: {departed.label}
         </p>
       ) : null}
       {mapChanges.map((change) => (
@@ -1054,23 +1053,23 @@ function DocketLines({ changes }: { changes: GameState["log"][number]["docket_ch
   if (added.length > 2) {
     lines.push({
       kind: "added",
-      text: `A new road opens — ${added.map((c) => c.title).join(", ")} now enter the record.`,
+      text: `Events history never saw now lie ahead: ${added.map((c) => c.title).join(", ")}.`,
     });
   } else {
     added.forEach((c) =>
-      lines.push({ kind: "added", text: `A door opens — ${c.date_label}, ${c.title} now enters the record.` }),
+      lines.push({ kind: "added", text: `New ahead: ${c.title} (${c.date_label}).` }),
     );
   }
   if (removed.length > 2) {
     lines.push({
       kind: "removed",
-      text: `The road history took closes — ${removed.map((c) => c.title).join(", ")} will not come forward in the same form.`,
+      text: `Now these will not happen as they did in history: ${removed.map((c) => c.title).join(", ")}.`,
     });
   } else {
     removed.forEach((c) =>
       lines.push({
         kind: "removed",
-        text: `A door closes — ${c.date_label}, ${c.title} will not come forward in the same form.`,
+        text: `No longer ahead: ${c.title} (${c.date_label}).`,
       }),
     );
   }
@@ -1117,7 +1116,7 @@ function OutcomePanel({
       <p className="situation">{outcome?.inheritance}</p>
       {outcome?.path_signals.length ? (
         <div className="outcome-path">
-          <h3>Marks on the record</h3>
+          <h3>What marked the reign</h3>
           <ul>
             {outcome.path_signals.map((signal) => (
               <li key={signal}>{signal}</li>
@@ -1167,7 +1166,7 @@ function OutcomePanel({
                 }
               >
                 {found ? title : "An ending not yet reached"}
-                {found && title === newEnding ? " — new" : ""}
+                {found && title === newEnding ? " (new)" : ""}
               </li>
             );
           })}
@@ -1196,8 +1195,8 @@ function CounterfactualLedger({ state }: { state: GameState }) {
       <h3>The road not taken</h3>
       <p className="situation">
         {diverged.length === 0
-          ? "At every recorded fork, the reign held to the course history attests — the same road, walked again."
-          : `At ${diverged.length} ${diverged.length === 1 ? "turn" : "turns"} the reign broke from the record — proof, in your own hand, that it could have run otherwise.`}
+          ? "At every turn where history records a choice, you made the same one."
+          : `At ${diverged.length} ${diverged.length === 1 ? "turn" : "turns"} you chose differently from the man himself.`}
       </p>
       {diverged.length > 0 ? (
         <div className="outcome-ledger">
@@ -1205,7 +1204,7 @@ function CounterfactualLedger({ state }: { state: GameState }) {
             <div className="ledger-row diverged" key={`${row.date_label}-${row.title}`}>
               <div className="ledger-head">
                 <span>
-                  {row.date_label} — {row.title}
+                  {row.date_label}: {row.title}
                 </span>
                 <span>Departed from the record</span>
               </div>
@@ -1260,7 +1259,7 @@ function OutcomeList({
         const state = value >= 50 ? variable.high_label : variable.low_label;
         return (
           <li key={key}>
-            {variable.name} — <em>{state}</em>
+            {variable.name}: <em>{state}</em>
           </li>
         );
       })}

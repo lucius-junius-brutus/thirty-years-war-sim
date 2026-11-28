@@ -232,7 +232,7 @@ describe("game engine", () => {
 
     expect(sentenceCount).toBeLessThanOrEqual(2);
     expect(aftermath).not.toMatch(/submission\. Catholic reformers/i);
-    expect(aftermath).toContain("guardian of the settlement");
+    expect(aftermath).toContain("keeper of the settlement");
   });
 
   it("carries prior choices into later dispatch wording", () => {
@@ -256,7 +256,7 @@ describe("game engine", () => {
     expect(nextCard?.briefing).toMatch(/Munich/i);
     expect(nextCard?.briefing).toMatch(/Catholic League|League/i);
     expect(nextCard?.briefing).not.toMatch(/^Because|Because the court has chosen/i);
-    expect(nextCard?.situation).toMatch(/earlier restraint/i);
+    expect(nextCard?.situation).toMatch(/court has been moderate/i);
   });
 
   it("can create or suppress future dispatches from prior choices", () => {
@@ -375,7 +375,7 @@ describe("game engine", () => {
     expect(afterRetainingKlesl.log.at(-1)?.docket_changes).toContainEqual(
       expect.objectContaining({
         kind: "added",
-        title: "The Last Channel",
+        title: "The Last Negotiation",
       }),
     );
   });
@@ -566,7 +566,7 @@ describe("game engine", () => {
         }),
         expect.objectContaining({
           threshold_id: "threshold_devastation_crisis",
-          label: expect.stringMatching(/devastation/i),
+          label: expect.stringMatching(/ruin/i),
         }),
       ]),
     );

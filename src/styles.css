@@ -994,7 +994,7 @@ h3 {
 }
 
 .deferred-line::before {
-  content: "A reckoning long deferred — ";
+  content: "Coming due: ";
   font-style: normal;
   font-family: var(--font-pixel);
   font-size: var(--text-label);
@@ -1798,7 +1798,7 @@ h3 {
 }
 
 .map-line::before {
-  content: "On the map — ";
+  content: "On the map: ";
   font-family: var(--font-pixel);
   font-size: var(--text-label);
   letter-spacing: 1px;

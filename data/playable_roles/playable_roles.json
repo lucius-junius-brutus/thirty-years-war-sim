@@ -64,76 +64,76 @@
     "collapse_endings": {
       "dynastic_security": {
         "title": "The House Brought Low",
-        "legacy": "Habsburg authority has cracked at its foundation: the hereditary lands waver, rivals scent weakness, and the dynasty's grip on its own crowns is no longer assured.",
-        "inheritance": "What began as a war for the faith has become a question of whether the house of Habsburg will keep its crowns at all. The reign breaks off here, its hold on power itself in doubt.",
-        "comparison": "This is the counterfactual Ferdinand always feared and never suffered: the dynasty itself, not merely its policy, brought into question.",
+        "legacy": "The house of Habsburg is shaken at its root. The hereditary lands waver, its rivals see its weakness, and it is no longer sure of keeping its own crowns.",
+        "inheritance": "A war fought for the faith has become a struggle to keep the dynasty's crowns at all. The reign breaks off here.",
+        "comparison": "This is what the real Ferdinand always feared and never suffered: his house itself, and not only his policy, brought into question.",
         "path_signals": [
-          "Dynastic security collapsed"
+          "The dynasty's hold on its crowns broken"
         ]
       },
       "military_dependence": {
         "title": "Captive of the Sword",
-        "legacy": "The emperor has bought his armies and lost his freedom: the men who command the troops now set the terms, and imperial policy moves only at their pace.",
-        "inheritance": "From here the crown moves at the army's sufferance. What the emperor wills and what his commanders permit have become two different things, and the difference is no longer his to decide.",
-        "comparison": "This carries to its end the danger Wilson draws from the contractor armies: the instrument of survival become the master of the state.",
+        "legacy": "The emperor bought his armies and lost his freedom. Their commanders now set the terms, and his policy moves only as fast as they allow.",
+        "inheritance": "From here on the crown rules at the army's pleasure. What the emperor wants and what his generals allow are no longer the same, and he cannot make them so.",
+        "comparison": "This is where the hired armies of the war could lead: the means of survival becoming master of the state.",
         "path_signals": [
-          "The army's commanders outweigh the emperor"
+          "The generals stronger than the emperor"
         ]
       },
       "foreign_intervention_risk": {
         "title": "Europe Decides the Empire's Fate",
-        "legacy": "The imperial quarrel has become a European war. Foreign crowns now treat the Empire as a board for their own ambitions, and no settlement Vienna writes will hold without their leave.",
-        "inheritance": "The war is no longer the emperor's to end. Its terms will be dictated in Paris and Stockholm as much as in Vienna, and Ferdinand has become one player at a table he no longer commands.",
-        "comparison": "This is the war's historical widening carried to its limit: a domestic constitutional dispute drowned in a contest among the great powers.",
+        "legacy": "The emperor's quarrel has become a European war. The foreign crowns use the Empire for their own ends, and no peace Vienna makes will hold without their consent.",
+        "inheritance": "The war is no longer the emperor's to end. Its terms will be settled at Paris and Stockholm as much as at Vienna.",
+        "comparison": "This is how the real war spread, carried to its end: a quarrel about the Empire's laws swallowed by a contest among the great powers.",
         "path_signals": [
-          "Foreign intervention beyond the emperor's control"
+          "The foreign crowns beyond the emperor's control"
         ]
       },
       "devastation": {
         "title": "A Realm Laid Waste",
-        "legacy": "The war has eaten the country it was fought over. Fields lie unsown, towns stand empty, and the contributions that fed the armies have consumed the lands that owed obedience.",
-        "inheritance": "Whatever authority the crown still holds is authority over a depopulated, exhausted land that will take generations to recover — if it recovers at all.",
-        "comparison": "This is the war's true face that the histories remember: dominion bought at the price of the Empire's own substance.",
+        "legacy": "The war has eaten up the country it was fought over. Fields lie unsown and towns stand empty, and the contributions that fed the armies have consumed the lands that paid them.",
+        "inheritance": "Whatever authority the crown still has is over an emptied, exhausted country that will take generations to recover, if it recovers.",
+        "comparison": "This is the war as it is remembered: the Empire ruled at the cost of the Empire itself.",
         "path_signals": [
-          "The lands consumed by the war"
+          "The country laid waste"
         ]
       },
       "fiscal_capacity": {
         "title": "A Bankrupt Crown",
-        "legacy": "The treasury is spent past recovery. Unpaid armies mutter, creditors close in, and the crown's orders travel without the coin to make them obeyed.",
-        "inheritance": "The crown's debts outrun its revenues, and an army that serves only as long as it is fed will not be fed for long. The reign breaks off with the emperor unable to pay for his own commands.",
-        "comparison": "This follows the fiscal logic Wilson stresses: that arrears and insolvency, not battles, dictated what an emperor could actually do.",
+        "legacy": "The treasury is spent beyond repair. Unpaid armies mutter, the creditors close in, and the emperor's orders go out with no money to make them obeyed.",
+        "inheritance": "The crown's debts are greater than its revenues, and an army that serves only while it is fed will not be fed for long. The reign breaks off with the emperor unable to pay for his own commands.",
+        "comparison": "In the real war, too, arrears and bankruptcy decided what an emperor could do more often than battles did.",
         "path_signals": [
-          "The crown spent into insolvency"
+          "The crown bankrupt"
         ]
       },
       "estate_trust": {
         "title": "An Empire Ungovernable",
-        "legacy": "The estates no longer believe the emperor's word protects them, and an authority that must be enforced everywhere can be exercised nowhere.",
-        "inheritance": "The constitution is emptied of trust: every command must now be backed by an army to be obeyed, and there are not armies enough for that. The reign breaks off with the Empire ungoverned beneath its head.",
-        "comparison": "This is the constitutional failure beneath the confessional one: obedience withdrawn not by heresy but by fear of the crown itself.",
+        "legacy": "The estates no longer believe the emperor's word will protect them, and an authority that has to be enforced everywhere cannot be enforced anywhere.",
+        "inheritance": "Every order must now be backed by soldiers to be obeyed, and there are not soldiers enough. The reign breaks off with the Empire ungoverned.",
+        "comparison": "Here the estates refuse to obey because they have come to fear the crown, whatever their religion.",
         "path_signals": [
-          "Estate trust collapsed into open resistance"
+          "The estates in open resistance"
         ]
       },
       "imperial_authority": {
         "title": "Imperial Command Dissolved",
-        "legacy": "The emperor's word no longer carries the force of law. Princes, estates, and cities act as if Vienna's commands were suggestions, and the imperial dignity has become a title without a writ.",
-        "inheritance": "What remains is the form of empire without its substance — an authority that would have to be rebuilt from nothing before it could be exercised again. The reign breaks off, the office hollowed out.",
-        "comparison": "This is the constitutional nightmare the Habsburgs always feared: imperial authority so doubted that the Empire governs itself in spite of its head.",
+        "legacy": "The emperor's word no longer has the force of law. Princes, estates and cities treat his orders as advice, and his title carries no power.",
+        "inheritance": "What is left is the title of emperor without its power, which would have to be rebuilt from nothing. The reign breaks off here.",
+        "comparison": "This is what the Habsburgs always dreaded: an emperor so little regarded that the Empire governs itself without him.",
         "path_signals": [
-          "Imperial command no longer obeyed"
+          "The emperor's orders no longer obeyed"
         ]
       }
     },
     "outcome_endings": [
       {
         "title": "The War That Never Was",
-        "legacy": "He died emperor of a strained, quarrelsome, unburned Empire. Bohemia kept its Letter of Majesty, the Palatine kept his hat, and the phrase 'the Thirty Years' War' was never coined, because there was no war to name.",
-        "inheritance": "Ferdinand III inherits a Catholic dynasty over a half-Protestant Empire, a Counter-Reformation unfinished, and some eight million Germans who in history died and here did not.",
-        "comparison": "History's Ferdinand chose the scaffold over the table in 1618 and won a war that outlived him by eleven years. This one paid for peace in the coin he valued most — the faith's advance — and kept the Empire whole.",
+        "legacy": "He died emperor of a quarrelsome Empire that had not been laid waste. Bohemia kept its Letter of Majesty and the Elector Palatine his electorate. No one spoke of a Thirty Years' War, because there had been none.",
+        "inheritance": "Ferdinand III inherits a Catholic dynasty ruling a half-Protestant Empire, the Catholic restoration left unfinished, and millions of subjects who in history died in the war and here lived.",
+        "comparison": "In 1618 the real Ferdinand chose the scaffold over the conference table, and won a war that went on eleven years after his death. This Ferdinand gave up the faster restoration of the faith, which he cared for above all, and kept the Empire whole.",
         "path_signals": [
-          "The Bohemian rising settled at the table",
+          "The Bohemian rising settled by treaty",
           "Sweden never came"
         ],
         "match": [
@@ -147,11 +147,11 @@
       },
       {
         "title": "A Peace Postponed",
-        "legacy": "He averted the war of 1618 only to meet a different one in 1630, from the north, with no veteran army and no Bohemian victory behind him. The Empire was spared a decade of war — not the war itself.",
-        "inheritance": "Ferdinand III inherits a younger, smaller war than history's, and an Empire less ravaged and less obedient than the one history gave him.",
-        "comparison": "History's war began in Prague. This one began at Peenemünde, twelve years later — and every year of that delay was a harvest that was gathered.",
+        "legacy": "He avoided war in 1618 and met it in 1630, from the north, with no veteran army and no victory in Bohemia behind him. The Empire was spared twelve years of war, though not the war itself.",
+        "inheritance": "Ferdinand III inherits a shorter and smaller war than the real one, and an Empire less ruined, and less obedient, than the one his father left in history.",
+        "comparison": "The real war began at Prague in 1618. This one began at Peenemünde in 1630, and the harvests of the twelve years between were gathered in peace.",
         "path_signals": [
-          "The Bohemian rising settled at the table",
+          "The Bohemian rising settled by treaty",
           "Sweden landed in 1630"
         ],
         "match": [
@@ -165,11 +165,11 @@
       },
       {
         "title": "The Compromise Emperor",
-        "legacy": "He made the bargain of 1618 hold and governed by the Letter of Majesty he had once meant to unpick. Catholics called him timid; Protestants never quite trusted him; the Empire endured him.",
-        "inheritance": "Ferdinand III inherits an Empire at peace and a Counter-Reformation postponed.",
-        "comparison": "History's Ferdinand would not concede what this one did. The price of his victories was thirty years of war; the price of this restraint was the faith's slower advance.",
+        "legacy": "He kept the settlement of 1618 and ruled Bohemia by the Letter of Majesty he had once meant to undo. The Catholics thought him timid and the Protestants never quite trusted him, and the Empire stayed at peace.",
+        "inheritance": "Ferdinand III inherits an Empire at peace, and a Catholic restoration put off for another day.",
+        "comparison": "The real Ferdinand would never have conceded so much. His victories cost thirty years of war, and this Ferdinand's restraint cost the faith a slower advance.",
         "path_signals": [
-          "The Bohemian rising settled at the table"
+          "The Bohemian rising settled by treaty"
         ],
         "match": [
           {
@@ -181,9 +181,9 @@
       },
       {
         "title": "The Swede Turned Back",
-        "legacy": "At Breitenfeld the tercios held, and the Lion of the North went home with his guns lost. No Lützen, no Gollersdorf, no murder at Eger: the Empire's war became a war with France, fought from strength.",
-        "inheritance": "Ferdinand III inherits a victorious Habsburg Empire facing a France that has learned it must fight in its own name.",
-        "comparison": "History's Ferdinand had to recall Wallenstein and then have him killed. This one kept an army in being and Saxony out of the Swede's camp — and Breitenfeld went the other way.",
+        "legacy": "At Breitenfeld the tercios held, and the King of Sweden went home without his guns. There was no Lützen, no recall of Wallenstein and no murder at Eger, and the Empire met France from a position of strength.",
+        "inheritance": "Ferdinand III inherits a victorious Empire facing a France that must now fight in its own name.",
+        "comparison": "The real Ferdinand had to recall Wallenstein and then have him killed. This one kept an army in being and kept Saxony out of the Swedish camp, and Breitenfeld went the other way.",
         "path_signals": [
           "Victory at Breitenfeld"
         ],
@@ -203,9 +203,9 @@
       },
       {
         "title": "Master of the Empire",
-        "legacy": "Breitenfeld won, the Swede broken, Saxony humbled: for a few years no prince in Germany could say no to Vienna. Then France came in its own name, and the bill for mastery arrived.",
-        "inheritance": "Ferdinand III inherits more power than any emperor since Charles V, and the coalition such power always summons.",
-        "comparison": "History denied Ferdinand this moment by an afternoon's fighting near Leipzig. Granted it, he found that victory widened the war rather than ending it.",
+        "legacy": "With Breitenfeld won, the Swedes beaten and Saxony humbled, for a few years no prince in Germany could refuse the emperor anything. Then France came into the war in its own name.",
+        "inheritance": "Ferdinand III inherits more power than any emperor since Charles V, and the enemies that such power raises.",
+        "comparison": "An afternoon's fighting near Leipzig denied the real Ferdinand this. This Ferdinand had it, and found that victory made the war larger.",
         "path_signals": [
           "Victory at Breitenfeld"
         ],
@@ -219,11 +219,11 @@
       },
       {
         "title": "Army Recovered, Trust Spent",
-        "legacy": "The crown regains command from Wallenstein only after proving that its greatest servant can also become its most dangerous power center.",
-        "inheritance": "Ferdinand III inherits an imperial army that can still fight, but officers and princes now watch Vienna's promises with sharpened suspicion.",
-        "comparison": "This follows the historical warning Wilson draws from Wallenstein: military capacity solved immediate weakness while creating an authority beside the emperor.",
+        "legacy": "The emperor got his army back from Wallenstein, but only after it had been shown that his greatest servant could become a power in his own right.",
+        "inheritance": "Ferdinand III inherits an army that can still fight, and officers and princes who now trust Vienna's promises a good deal less.",
+        "comparison": "So it went in history. Wallenstein's army saved the emperor from weakness, and set up a second authority beside him that could only be removed by murder.",
         "path_signals": [
-          "Wallenstein first empowered, then broken"
+          "Wallenstein raised up, then destroyed"
         ],
         "match": [
           {
@@ -242,12 +242,12 @@
       },
       {
         "title": "Hard Victory, Unquiet Empire",
-        "legacy": "Punishment in Bohemia, the Edict of Restitution, and narrow peace terms give Ferdinand a visible Catholic victory while keeping Protestant and princely fear alive.",
-        "inheritance": "Ferdinand III receives stronger Habsburg rights, but also a wider coalition of enemies and allies who have learned to fear imperial overreach.",
-        "comparison": "This is closest to the hard edge of the historical course: victories were real, but they enlarged the war's political field rather than closing it.",
+        "legacy": "The punishment of Bohemia, the Edict of Restitution and a narrow peace gave Ferdinand a Catholic victory everyone could see, and kept the Protestants and the princes afraid.",
+        "inheritance": "Ferdinand III inherits greater rights for his house, and more enemies, and allies who have learned to fear what an emperor can do.",
+        "comparison": "This is close to the harder side of what really happened. The victories were real, and each one drew more powers into the war.",
         "path_signals": [
-          "Bohemian punishment made exemplary",
-          "Restitution pressed as imperial command"
+          "Bohemia punished as an example",
+          "Restitution enforced by imperial decree"
         ],
         "match": [
           {
@@ -266,12 +266,12 @@
       },
       {
         "title": "A Settlement Bought by Restraint",
-        "legacy": "Ferdinand has traded some punishment and restoration for concession, preserving more room for settlement while disappointing those who expected complete Catholic recovery.",
-        "inheritance": "Ferdinand III inherits fewer enemies committed beyond recall, but also a court and Catholic party less certain that victory has been fully used.",
-        "comparison": "This course departs from the harsher historical pattern by accepting that imperial authority may survive through bargains rather than exemplary punishment alone.",
+        "legacy": "Ferdinand gave up some punishment and some of the restoration in return for concessions. More could be settled by treaty, and those who wanted a complete Catholic recovery were disappointed.",
+        "inheritance": "Ferdinand III inherits fewer enemies who cannot be won back, and a Catholic party that thinks the victory was not fully used.",
+        "comparison": "The real Ferdinand was harsher. This one accepted that the emperor's authority might be kept by bargains as well as by examples.",
         "path_signals": [
-          "Broad amnesty or proxy settlement used to keep doors open",
-          "Restitution treated as negotiable peace business"
+          "A wide pardon, or a settlement by proxy",
+          "The church claims used as terms for peace"
         ],
         "match": [
           {
@@ -290,9 +290,9 @@
       },
       {
         "title": "Victory Turns Against Itself",
-        "legacy": "The crown survives, but too many supports have become liabilities: fiscal strain, distrust, military dependence, devastation, or foreign alarm now answer every gain.",
-        "inheritance": "Ferdinand III receives authority in name, but the practical tools of rule have grown brittle.",
-        "comparison": "This keeps the historical tragedy visible: useful victories could harden the conditions that made peace harder.",
+        "legacy": "The crown survives, but too much of what held it up has given way: the treasury, the trust of the estates, the army, the country, or the patience of foreign courts.",
+        "inheritance": "Ferdinand III inherits the emperor's title, and very little that will make it obeyed.",
+        "comparison": "Here, as in history, each victory made the next peace harder to reach.",
         "match": [
           {
             "min_dangers": 4
@@ -301,9 +301,9 @@
       },
       {
         "title": "A Narrowly Governable Peace",
-        "legacy": "Ferdinand leaves a realm still divided, yet more of its princes and estates can imagine obedience without immediate ruin.",
-        "inheritance": "Ferdinand III receives a stronger hand than history usually allowed, though not a quiet Empire.",
-        "comparison": "This is a better-than-historical consolidation, bounded by the same constitutional, fiscal, and confessional pressures Wilson emphasizes.",
+        "legacy": "Ferdinand leaves the Empire still divided, but more of its princes and estates can now imagine obeying him without being ruined.",
+        "inheritance": "Ferdinand III inherits a stronger hand than the real one had, though not a quiet Empire.",
+        "comparison": "This is a better outcome than history's, within the same limits of law, money and religion.",
         "match": [
           {
             "min_strengths": 5,
@@ -313,9 +313,9 @@
       },
       {
         "title": "The Empire Draws Europe In",
-        "legacy": "Imperial success has become a summons to outsiders. What began as authority within the Empire now looks like a European balance problem.",
-        "inheritance": "Ferdinand III receives a crown whose German victories have invited Swedish, French, Dutch, or Spanish calculations into every settlement.",
-        "comparison": "This follows the war's historical widening, where domestic settlement and foreign security could no longer be separated.",
+        "legacy": "The emperor's successes have brought foreign powers into the Empire. What began as a question of his authority has become a question for all Europe.",
+        "inheritance": "Ferdinand III inherits a crown whose victories in Germany have brought Sweden, France, the Dutch and Spain into every settlement.",
+        "comparison": "So the real war spread, until no peace inside the Empire could be made without the foreign crowns.",
         "match": [
           {
             "pressures": [
@@ -329,9 +329,9 @@
       },
       {
         "title": "Dynasty Secured, Peace Deferred",
-        "legacy": "Ferdinand dies with the succession guarded and the imperial cause still standing, but the means of survival have left unsettled claims in every quarter of the Empire.",
-        "inheritance": "Ferdinand III receives a crown strengthened by victory and burdened by war finance, armed allies, confessional grievance, and estates that have learned to bargain under arms.",
-        "comparison": "The broad line still resembles the historical reign: recovery after Bohemia, enlarged imperial ambition, dependence on armed contractors, Swedish and French pressure, and no final peace before Ferdinand II's death."
+        "legacy": "Ferdinand died with the succession secured and the imperial cause still standing. The means by which he survived left claims unsettled in every part of the Empire.",
+        "inheritance": "Ferdinand III inherits a crown made stronger by victory, and burdened by war debts, armed allies, religious grievances, and estates who have learned to bargain with weapons in their hands.",
+        "comparison": "This is much like the real reign: recovery after Bohemia, greater ambitions, dependence on hired generals, pressure from Sweden and France, and no peace before Ferdinand II died."
       }
     ],
     "outcome_path_signals": [
@@ -347,14 +347,14 @@
           "electoral_transfer_transferred",
           "electoral_transfer_delayed"
         ],
-        "signal": "The Palatine electorate remains a constitutional wound"
+        "signal": "The Palatine electorate still in dispute"
       },
       {
         "any_of_tags": [
           "restitution_edict_issued",
           "restitution_diet_interpretation"
         ],
-        "signal": "Ecclesiastical restitution shapes the late reign"
+        "signal": "The restitution of church lands shaped the later reign"
       },
       {
         "any_of_tags": [
@@ -395,19 +395,19 @@
     },
     "crest": "imperial-seal.svg",
     "epithet": "The Unbending",
-    "portrait_dek": "An untried archduke of Styria, heir to a Habsburg inheritance split by faith, with almost no army of his own and the unshakable conviction that God wills a Catholic Empire.",
+    "portrait_dek": "An archduke of Styria with no experience of war and almost no army, heir to the lands of a house divided by religion, and certain that God wills the Empire to be Catholic.",
     "portrait_beats": [
       {
         "label": "The position",
-        "text": "Bohemia and the hereditary lands, a fractured Empire, and a Catholic cause you mean to restore — backed by devotion far more than by soldiers."
+        "text": "Bohemia, the Austrian lands, and a divided Empire. You mean to restore the Catholic faith in all of them, and you have more devotion than soldiers."
       },
       {
         "label": "The conviction",
-        "text": "That compromise on the faith is itself a sin, and that every revolt is to be answered, in the end, by force."
+        "text": "That to compromise on the faith is a sin, and that every revolt must in the end be answered by force."
       },
       {
         "label": "The risk",
-        "text": "That you win too well — and teach all Germany that any liberty can be swept away by the emperor's pen."
+        "text": "That you win too completely, and teach every prince in Germany that the emperor can take away any liberty with a stroke of his pen."
       }
     ],
     "historical_outcome": "Army Recovered, Trust Spent"
@@ -470,76 +470,76 @@
     "collapse_endings": {
       "dynastic_security": {
         "title": "The Winter King",
-        "legacy": "A single winter undoes him: the crown of Bohemia is lost, the Palatinate overrun, and the electoral dignity given away to Bavaria. He becomes a king without a kingdom and an elector without a vote.",
-        "inheritance": "What he keeps is the claim itself. He carries it into exile for a son to redeem, as Charles Louis one day will - but the man who threw the dice does not live to see it.",
-        "comparison": "This is the historical fate of the Winter King: a secure inheritance gambled on a crown and lost, with the cause kept barely alive in exile.",
+        "legacy": "In a single winter he loses everything: the crown of Bohemia, the Palatinate, overrun by Spain and Bavaria, and his electoral dignity, given to Maximilian. He is a king without a kingdom and an elector without a vote.",
+        "inheritance": "He keeps only the claim, and takes it into exile for his son. Charles Louis will win part of it back in 1648, sixteen years after his father's death.",
+        "comparison": "This is what happened to the real Winter King. He staked secure lands on a crown and lost both, and his cause lived on only in exile.",
         "path_signals": [
-          "The Palatinate and the electoral dignity lost"
+          "The Palatinate and the electorate lost"
         ]
       },
       "imperial_authority": {
         "title": "Outlawed and Forgotten",
-        "legacy": "The imperial ban makes him a non-person in the Empire's law. Stripped of standing, he becomes a name princes are careful not to be seen beside.",
-        "inheritance": "His heirs inherit an attainder before they inherit a claim; the cause must be rebuilt from outlawry itself.",
-        "comparison": "This carries the ban to its end: not merely defeated, but written out of the constitution he appealed to.",
+        "legacy": "The imperial ban has put him outside the law of the Empire. Princes take care not to be seen with him.",
+        "inheritance": "His heirs inherit an outlaw's name before they inherit any claim.",
+        "comparison": "Here the ban does its full work. He is beaten, and put outside the constitution he appealed to as well.",
         "path_signals": [
-          "Branded an outlaw beyond the law's protection"
+          "Outlawed, with no protection in law"
         ]
       },
       "military_dependence": {
         "title": "Owned by the Sword",
-        "legacy": "The captains he hired to win his crown now wage their own war in his name, ravaging where they please and obeying when it suits them. The cause moves at the freebooters' pace, not his.",
-        "inheritance": "What passes on is a reputation for armies that plundered the very lands they claimed to free.",
-        "comparison": "This is the contractor's war turned against its paymaster: the instrument become the master.",
+        "legacy": "The captains he hired to win his crown now make war in his name for their own profit, plundering where they please and obeying when it suits them.",
+        "inheritance": "His name is remembered for armies that plundered the lands they said they had come to free.",
+        "comparison": "The hired soldiers have become the masters of the man who hired them.",
         "path_signals": [
-          "The mercenary captains wage the war in his name"
+          "The mercenaries fight for themselves in his name"
         ]
       },
       "foreign_intervention_risk": {
         "title": "A Pawn Discarded",
-        "legacy": "His fate has passed wholly into foreign hands, and those hands let go. Courted while useful by England, the Dutch, and the northern crowns, he is set down the moment their calculations change.",
-        "inheritance": "The cause survives only as a card in other powers' games, played or pocketed as suits them.",
-        "comparison": "This is the exile's true danger: to become an instrument of others, and then surplus to their needs.",
+        "legacy": "His fortunes are wholly in foreign hands, and those hands let go. England, the Dutch and the northern crowns made use of him while he was useful, and dropped him when their plans changed.",
+        "inheritance": "His cause lives on only as something other powers may take up or set aside as it suits them.",
+        "comparison": "This is the exile's danger: to become another court's tool, and then to be no longer needed.",
         "path_signals": [
-          "Reduced to a pawn of foreign courts, then dropped"
+          "Used by foreign courts, then dropped"
         ]
       },
       "estate_trust": {
         "title": "Abandoned by His Own",
-        "legacy": "The estates and princes who might have carried his cause look instead to their own safety. Even the Protestants who once cheered him now keep their distance from a man they call reckless.",
-        "inheritance": "He bequeaths a cause his own side learned to disown.",
-        "comparison": "This is the adventurer's ruin: undone less by the enemy than by the friends who will not follow.",
+        "legacy": "The estates and princes who might have carried his cause look to their own safety instead. Even the Protestants who once cheered him now keep away from him and call him reckless.",
+        "inheritance": "He leaves a cause that his own side has disowned.",
+        "comparison": "He is ruined less by his enemies than by his friends, who will no longer follow him.",
         "path_signals": [
           "Disowned by the estates and princes of his own side"
         ]
       },
       "devastation": {
         "title": "A Country Burned for a Crown",
-        "legacy": "The Palatinate and Bohemia are eaten by the war he brought them. Whatever claim he still holds is a claim to ashes.",
-        "inheritance": "His heirs inherit a wasted patrimony that will take generations to restore.",
-        "comparison": "This is the war's true price laid at the claimant's door: lands ruined in the reaching for a crown.",
+        "legacy": "The war he brought on has eaten up the Palatinate and Bohemia. Whatever he still claims is a claim to ruins.",
+        "inheritance": "His heirs inherit a wasted country that will take generations to restore.",
+        "comparison": "The ruin of the war is laid at his door: lands destroyed in the reaching for a crown.",
         "path_signals": [
-          "The lands consumed by the war he began"
+          "His lands laid waste by the war he began"
         ]
       },
       "fiscal_capacity": {
         "title": "The Penniless Pretender",
-        "legacy": "The money runs out before the cause does. Unpaid soldiers melt away, creditors close the doors, and a king cannot buy bread for his own court.",
-        "inheritance": "What remains is a claim no one will finance.",
-        "comparison": "This follows the fiscal logic of the war: insolvency, not the enemy, decides what a prince can do.",
+        "legacy": "The money runs out before the cause does. Unpaid soldiers desert, the creditors refuse him, and a king cannot buy bread for his own court.",
+        "inheritance": "He leaves a claim that no one will pay for.",
+        "comparison": "In this war, more princes were undone by debt than by their enemies.",
         "path_signals": [
-          "The cause collapses for want of money"
+          "The cause abandoned for want of money"
         ]
       }
     },
     "outcome_endings": [
       {
         "title": "A Protestant Kingdom of Bohemia",
-        "legacy": "The Habsburgs came twice and were turned back twice. An elected Calvinist king rules a Bohemia that kept its charter, and the Catholic reconquest of central Europe stops at the Bohemian forest.",
-        "inheritance": "His heirs inherit a kingdom, an electoral vote — perhaps two — and a Europe in which the Reformation's frontier runs a hundred miles further east than history drew it.",
-        "comparison": "History gave Frederick one winter. Here the preparations he neglected — the Union's regiments, Bethlen's horse, a neutral Saxony, paid soldiers — carried the day on the White Mountain and after.",
+        "legacy": "The Habsburgs came twice and were beaten back twice. An elected Calvinist king rules Bohemia under its charter, and the Catholic reconquest of central Europe stops at the Bohemian forest.",
+        "inheritance": "His heirs inherit a kingdom and one electoral vote, perhaps two, in a Europe where the Protestant lands reach a hundred miles further east than they did in history.",
+        "comparison": "The real Frederick reigned one winter. Here the things he neglected, the Union's regiments, Bethlen's horse, a neutral Saxony and paid soldiers, won the day at the White Mountain and afterwards.",
         "path_signals": [
-          "The Habsburg counterstroke turned back"
+          "The Habsburgs beaten back in 1623"
         ],
         "match": [
           {
@@ -557,11 +557,11 @@
       },
       {
         "title": "Two Crowns, One Peace",
-        "legacy": "Bohemia is his, but not all of it, and not for nothing. A peace of exhaustion leaves an elected king in Prague and the Habsburgs in Brno and Breslau, glaring at one another across a new frontier.",
-        "inheritance": "His heirs inherit a smaller kingdom that survived — and a border that will need defending for a generation.",
-        "comparison": "History's Frederick lost everything in an hour. This one traded the edges of the kingdom to keep its heart.",
+        "legacy": "Bohemia is his, though not all of it. A peace of exhaustion leaves an elected king at Prague and the Habsburgs at Brünn and Breslau, watching each other across a new frontier.",
+        "inheritance": "His heirs inherit a smaller kingdom that survived, and a border that will need defending for a generation.",
+        "comparison": "The real Frederick lost everything in an hour. This one gave up Moravia and Silesia and kept Bohemia.",
         "path_signals": [
-          "Bohemia partitioned by a peace of exhaustion"
+          "Bohemia divided by a peace of exhaustion"
         ],
         "match": [
           {
@@ -580,9 +580,9 @@
       {
         "title": "The Winter King Who Saw Spring",
         "defeat": true,
-        "legacy": "He did what history says he could not: won on the White Mountain. Then he lost the kingdom anyway, three years later and more slowly, to the armies Spain and Bavaria rebuilt while he governed.",
-        "inheritance": "His heirs inherit an exile's claim — but also the memory that the Habsburgs could be beaten.",
-        "comparison": "A victory is a beginning, not a settlement. History's defeat came quickly; this one came late, and cost more lives.",
+        "legacy": "He won at the White Mountain, which history says he could not do. Three years later he lost the kingdom all the same, to the armies Spain and Bavaria rebuilt while he governed.",
+        "inheritance": "His heirs inherit an exile's claim, and the knowledge that the Habsburgs can be beaten.",
+        "comparison": "The real Frederick was beaten in an hour. This one was beaten three years later, and more men died first.",
         "path_signals": [
           "Bohemia overrun after a victory"
         ],
@@ -596,11 +596,11 @@
       },
       {
         "title": "The Conscience of the Empire",
-        "legacy": "The elector who would not take a stolen crown kept his lands, his hat and his word — and became the man both camps sent for when they needed a Protestant who could be trusted. Bohemia fell without him; the Palatinate never did.",
-        "inheritance": "Charles Louis inherits an undiminished electorate and a father's name that means restraint rather than ruin.",
-        "comparison": "History's Frederick gambled everything on Bohemia and lost it. This one refused the stake, and the Rhine was spared a war that history fought across it for thirty years.",
+        "legacy": "He would not take a crown from its king, and he kept his lands, his electorate and his good name. Both parties sent for him when they needed a Protestant they could trust. Bohemia fell without him, and the Palatinate never did.",
+        "inheritance": "Charles Louis inherits the electorate whole, and a father remembered for his prudence.",
+        "comparison": "The real Frederick staked everything on Bohemia and lost it. This one would not stake it, and the Rhineland was spared the thirty years of war that history fought over it.",
         "path_signals": [
-          "The electoral dignity kept without a war"
+          "The electorate kept without a war"
         ],
         "match": [
           {
@@ -624,11 +624,11 @@
       {
         "title": "Stripped Without a War",
         "defeat": true,
-        "legacy": "He declined a crown to keep his electoral hat, and lost the hat anyway — to lawyers rather than armies, on a pretext his own caution had not quite removed.",
-        "inheritance": "His heirs inherit the Palatinate without its dignity: the very loss history inflicted, arrived at by a gentler road.",
-        "comparison": "History stripped Frederick after a rebellion. Here the Bavarian wanted the hat regardless; prudence delayed his appetite but did not starve it.",
+        "legacy": "He refused a crown to keep his electorate, and lost the electorate anyway, to lawyers rather than soldiers, on a pretext his caution had not quite removed.",
+        "inheritance": "His heirs inherit the Palatinate without its electoral dignity, which is what history took from them too.",
+        "comparison": "In history Frederick was stripped of the electorate for rebellion. Here Maximilian wanted it regardless, and Frederick's prudence only made him wait.",
         "path_signals": [
-          "The electoral dignity lost to Bavaria"
+          "The electorate given to Bavaria"
         ],
         "match": [
           {
@@ -642,11 +642,11 @@
       {
         "title": "The Rhine Burns Anyway",
         "defeat": true,
-        "legacy": "He refused the Bohemian crown and Spain took his homeland regardless. The Spanish Road ran where it always ran, and the Palatinate stood across it.",
-        "inheritance": "His heirs inherit a title and a ruined country under Spanish garrisons.",
-        "comparison": "History's lesson, reached from the other side: the Palatinate's danger was never only Frederick's ambition, but its place on the map.",
+        "legacy": "He refused the crown of Bohemia, and Spain took his country all the same. The Spanish Road ran where it had always run, and the Palatinate lay across it.",
+        "inheritance": "His heirs inherit a title, and a ruined country held by Spanish garrisons.",
+        "comparison": "The Palatinate's danger was never only Frederick's ambition. It lay on the road between Italy and Flanders.",
         "path_signals": [
-          "The Lower Palatinate under Spanish garrisons"
+          "The Lower Palatinate held by Spain"
         ],
         "match": [
           {
@@ -659,11 +659,11 @@
       },
       {
         "title": "Elector Under the Swedish Star",
-        "legacy": "He refused one foreign adventure and joined another — but as an elector with an army, not an exile with a claim. The Rhine became a Swedish front, and the Palatinate paid in fire for its prince's alliance.",
-        "inheritance": "His heirs inherit their lands and a seat at Sweden's table, and the bill for both.",
-        "comparison": "History's Frederick followed Gustavus as a supplicant and died at Mainz. This one rode beside him.",
+        "legacy": "He refused one foreign venture and joined another, but as an elector with an army, not an exile with a claim. The war came to the Rhine, and the Palatinate paid for its prince's alliance.",
+        "inheritance": "His heirs inherit their lands and a place in Sweden's councils, and the cost of both.",
+        "comparison": "The real Frederick followed Gustavus as a suppliant and died at Mainz. This one rode beside him.",
         "path_signals": [
-          "Allied with Sweden as a sitting elector"
+          "Allied with Sweden while still an elector"
         ],
         "match": [
           {
@@ -676,9 +676,9 @@
       },
       {
         "title": "The Crown Held",
-        "legacy": "Against every expectation, Bohemia holds. A Protestant king sits secure in Prague, the estates behind him and the emperor checked. The gamble has paid off.",
-        "inheritance": "His heirs inherit not an exile's claim but a kingdom, and a Protestant cause that won where history says it could only lose.",
-        "comparison": "This is the ahistorical best case the Winter King never reached: the crown not merely seized but kept.",
+        "legacy": "Bohemia holds. A Protestant king reigns at Prague with the estates behind him, and the emperor cannot dislodge him.",
+        "inheritance": "His heirs inherit a kingdom, not an exile's claim, and the Protestant cause has won where history says it lost.",
+        "comparison": "The real Winter King never came near this: he took the crown, and here he kept it.",
         "path_signals": [
           "Bohemia held against the emperor"
         ],
@@ -706,11 +706,11 @@
       },
       {
         "title": "The Elector Who Knew When to Stop",
-        "legacy": "He keeps the Palatinate and the electoral dignity intact, declining or letting go of the Bohemian gamble before it could ruin him. The cause is deferred, not destroyed.",
-        "inheritance": "His heirs inherit a secure inheritance and an unspent claim - the patience the Winter King lacked.",
-        "comparison": "This is the path history offered and Frederick refused: prudence over a crown.",
+        "legacy": "He keeps the Palatinate and his electorate, having refused or given up the Bohemian venture before it could ruin him. The cause is put off, and not lost.",
+        "inheritance": "His heirs inherit secure lands and a claim not yet spent, thanks to a patience the real Winter King did not have.",
+        "comparison": "This is the course that was open to Frederick in 1619, and that he did not take.",
         "path_signals": [
-          "The Palatinate and dignity kept whole"
+          "The Palatinate and the electorate kept"
         ],
         "match": [
           {
@@ -725,11 +725,11 @@
       },
       {
         "title": "A Negotiated Survival",
-        "legacy": "Bohemia is lost, but not everything with it. By bargaining rather than fighting to the last, he keeps his lands and title and walks away battered but standing.",
-        "inheritance": "His heirs inherit a diminished but intact patrimony, and a claim that did not have to be rebuilt from nothing.",
-        "comparison": "This is the better defeat the historical Frederick never managed: a settlement instead of a catastrophe.",
+        "legacy": "Bohemia is lost, but not everything with it. Because he bargained instead of fighting to the end, he keeps his lands and his title.",
+        "inheritance": "His heirs inherit smaller lands, but whole ones, and a claim that does not have to be rebuilt from nothing.",
+        "comparison": "The real Frederick never managed this: a treaty in place of a catastrophe.",
         "path_signals": [
-          "Lands and title preserved by settlement"
+          "Lands and title kept by treaty"
         ],
         "match": [
           {
@@ -744,9 +744,9 @@
       },
       {
         "title": "More Than History Allowed",
-        "legacy": "He does not win, but he does not fall as far as the Winter King did. Something of the cause, the lands, or the standing survives the storm he raised.",
-        "inheritance": "His heirs inherit more than an exile's hope - which, for this gamble, is itself an achievement.",
-        "comparison": "This keeps the tragedy visible while granting that a steadier hand could have salvaged more from it."
+        "legacy": "He does not win, but he does not fall as far as the Winter King did. Something of his cause, his lands or his standing survives.",
+        "inheritance": "His heirs inherit more than an exile's hopes.",
+        "comparison": "A steadier hand could have saved more than the real Frederick did, though not everything."
       }
     ],
     "outcome_path_signals": [
@@ -760,13 +760,13 @@
         "any_of_tags": [
           "imperial_ban_incurred"
         ],
-        "signal": "The imperial ban hangs over the house"
+        "signal": "The house under the imperial ban"
       },
       {
         "any_of_tags": [
           "electorate_lost"
         ],
-        "signal": "The electoral dignity passed to Bavaria"
+        "signal": "The electorate given to Bavaria"
       },
       {
         "any_of_tags": [
@@ -796,7 +796,7 @@
         "any_of_tags": [
           "bohemia_survives_1620"
         ],
-        "signal": "The Bohemian revolt saved by Palatine arms"
+        "signal": "The Bohemian revolt saved by the Palatine army"
       }
     ],
     "woodcuts": {
@@ -809,19 +809,19 @@
     },
     "crest": "frederick-seal.svg",
     "epithet": "The Winter King",
-    "portrait_dek": "Elector Palatine. Head of the Protestant Union. Son-in-law to the King of England. And the offer of a crown that could cost him everything.",
+    "portrait_dek": "Elector Palatine, head of the Protestant Union, and son-in-law to the King of England. The Bohemians have offered him a crown, and accepting it could cost him everything he has.",
     "portrait_beats": [
       {
         "label": "The position",
-        "text": "Secure, envied, and well-married — the brightest of the Protestant princes, with the most to lose."
+        "text": "Secure, envied and well married, the first of the Protestant princes of Germany, with more to lose than any of them."
       },
       {
         "label": "The temptation",
-        "text": "A kingdom in Bohemia, held out by rebels, if you will only reach out and seize it."
+        "text": "The crown of Bohemia, offered by rebels, if you will take it."
       },
       {
         "label": "The risk",
-        "text": "The imperial ban, exile, and a forfeit electorate — everything, staked on a single throw of the dice."
+        "text": "The imperial ban, exile, and the loss of your electorate, all staked on one venture."
       }
     ],
     "historical_outcome": "The Winter King",

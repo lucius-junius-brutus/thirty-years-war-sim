@@ -88,3 +88,18 @@ validates ids).
   Bavaria, John George, or Gustavus Adolphus) to use the map's northern half.
 - Light randomness on contests (e.g. ±1 "fortune of war") behind a setting, for
   players who want uncertainty; deterministic remains the default.
+
+## 5. House voice (prose pass)
+
+All player-facing text was rewritten in one light period-chronicle voice:
+`scripts/voice/chronicle-pass.json`, applied by `scripts/voice/apply-voice.mjs`
+(field paths defined in `voice-fields.mjs`). Rules: plain words and short
+sentences; past tense for what history records ("Ferdinand signed at Munich in
+October 1619"), present tense for the situation in front of the player; no dashes
+as punctuation, no "not X but Y" turns, no closing morals, no abstractions doing
+the work of people, places, money and soldiers.
+
+**Order matters:** the older card scripts (`apply-cards.mjs`, the character
+scripts, `alt-history-branches.mjs`) write their own prose. Run `apply-voice.mjs`
+after any of them, or the old wording comes back. The script fails loudly if a
+field path no longer exists.

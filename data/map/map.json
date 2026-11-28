@@ -152,7 +152,7 @@
               "bohemian_compromise"
             ]
           },
-          "note": "The Prague Compromise: Bohemia returns to obedience under the Letter of Majesty.",
+          "note": "The Prague settlement: Bohemia returns to obedience under the Letter of Majesty.",
           "set": {
             "bohemia": "habsburg"
           },
@@ -174,7 +174,7 @@
               "bohemian_compromise"
             ]
           },
-          "note": "Moravia and Silesia join the Bohemian Confederation; the Upper Austrian estates stand with them. Frederick of the Palatinate is crowned in Prague.",
+          "note": "Moravia and Silesia join the Bohemian Confederation, and the Upper Austrian estates stand with them. Frederick of the Palatinate is crowned at Prague.",
           "set": {
             "bohemia": "palatinate",
             "moravia": "bohemian_estates",
@@ -221,7 +221,7 @@
               "bavarian_dependence_medium"
             ]
           },
-          "note": "Maximilian's army occupies Upper Austria, held in pawn for the League's costs.",
+          "note": "Maximilian's army occupies Upper Austria, which is pledged to him for the League's costs.",
           "set": {
             "upper_austria": "bavaria"
           }
@@ -233,7 +233,7 @@
               "card_1620_white_mountain_aftermath"
             ]
           },
-          "note": "White Mountain: the Bohemian army is broken outside Prague. Bohemia, Moravia and Silesia return to Habsburg rule.",
+          "note": "The White Mountain: the Bohemian army is broken outside Prague, and Bohemia, Moravia and Silesia return to Habsburg rule.",
           "set": {
             "bohemia": "habsburg",
             "moravia": "habsburg",
@@ -281,7 +281,7 @@
               "card_1622_palatine_settlement"
             ]
           },
-          "note": "Tilly takes Heidelberg; the Palatinate east of the Rhine falls to the League.",
+          "note": "Tilly takes Heidelberg, and the Palatinate east of the Rhine falls to the League.",
           "set": {
             "lower_palatinate": "bavaria"
           },
@@ -355,7 +355,7 @@
               "lower_saxon_neutrality_recognized"
             ]
           },
-          "note": "Tilly routs the Danes at Lutter; the League and Wallenstein sweep north to the Baltic.",
+          "note": "Tilly routs the Danes at Lutter, and the League and Wallenstein march north to the Baltic.",
           "set": {
             "lower_saxony": "bavaria"
           },
@@ -410,7 +410,7 @@
               "mecklenburg_admin_only"
             ]
           },
-          "note": "Mecklenburg is handed to Wallenstein.",
+          "note": "Mecklenburg is given to Wallenstein.",
           "set": {
             "mecklenburg": "wallenstein"
           },
@@ -429,7 +429,7 @@
               "card_1629_lubeck_peace"
             ]
           },
-          "note": "The Peace of Lübeck: Denmark recovers its lands and leaves the war. Upper Austria returns to the emperor.",
+          "note": "The Peace of Lübeck: Denmark recovers its lands and leaves the war, and Upper Austria is returned to the emperor.",
           "set": {
             "holstein": "denmark",
             "upper_austria": "habsburg"
@@ -449,7 +449,7 @@
               "restitution_edict_issued"
             ]
           },
-          "note": "The Edict of Restitution: commissioners reclaim Magdeburg and the north German church lands.",
+          "note": "The Edict of Restitution: commissioners take back Magdeburg and the church lands of the north.",
           "set": {
             "magdeburg": "ecclesiastical"
           },
@@ -503,7 +503,7 @@
               "leipzig_rejected"
             ]
           },
-          "note": "Tilly's army storms and burns Magdeburg; twenty thousand die.",
+          "note": "Tilly's army storms and burns Magdeburg, and twenty thousand die.",
           "devastate": {
             "magdeburg": 3
           },
@@ -544,7 +544,7 @@
               }
             ]
           },
-          "note": "The Swedes and Saxons sweep south after Breitenfeld into Franconia, the Rhineland and Bavaria.",
+          "note": "After Breitenfeld the Swedes and Saxons march south into Franconia, the Rhineland and Bavaria.",
           "set": {
             "franconia": "sweden",
             "rhine_electorates": "sweden",
@@ -580,7 +580,7 @@
               "breitenfeld_won"
             ]
           },
-          "note": "Breitenfeld: Tilly's tercios hold and the Swedes fall back on the Baltic.",
+          "note": "Breitenfeld: Tilly's army holds, and the Swedes fall back toward the Baltic.",
           "set": {
             "saxony": "saxony"
           },
@@ -666,7 +666,7 @@
               "spanish_axis_1633"
             ]
           },
-          "note": "France invades Lorraine; Spanish and imperial armies gather on the Rhine.",
+          "note": "France invades Lorraine, and Spanish and imperial armies gather on the Rhine.",
           "set": {
             "lorraine": "france"
           },
@@ -681,7 +681,7 @@
               "card_1633_wallenstein_peace"
             ]
           },
-          "note": "Lützen: Gustavus Adolphus falls in the fog; Wallenstein withdraws to Bohemia.",
+          "note": "Lützen: Gustavus Adolphus is killed in the fog, and Wallenstein withdraws into Bohemia.",
           "markers": [
             {
               "at": "lutzen",
@@ -716,7 +716,7 @@
               "breitenfeld_won"
             ]
           },
-          "note": "Nördlingen: the Swedish army is destroyed; the south is cleared and the Swedes pushed back to the north.",
+          "note": "Nördlingen: the Swedish army is destroyed, and the Swedes are driven out of the south.",
           "set": {
             "franconia": "ecclesiastical",
             "rhine_electorates": "ecclesiastical",
@@ -796,7 +796,7 @@
               "onate_honored"
             ]
           },
-          "note": "Alsace passes to Spain under the Oñate compact; the Spanish Road runs open.",
+          "note": "Alsace passes to Spain under the Oñate compact, and the Spanish Road is open.",
           "set": {
             "alsace": "spain"
           },
@@ -899,7 +899,7 @@
               "mantua_sequestered"
             ]
           },
-          "note": "Imperial commissioners hold Mantua pending judgement.",
+          "note": "Imperial commissioners hold Mantua until the case is judged.",
           "set": {
             "mantua": "habsburg"
           },
@@ -962,7 +962,7 @@
               "alt_league_army"
             ]
           },
-          "note": "War comes to the Baltic coast after all.",
+          "note": "The war comes to the Baltic coast after all.",
           "contested": [
             "mecklenburg",
             "brandenburg"
@@ -1154,7 +1154,7 @@
               "white_mountain_lost"
             ]
           },
-          "note": "White Mountain: your army is broken in an hour. Bohemia, Moravia and Silesia fall to the emperor.",
+          "note": "The White Mountain: your army is broken in an hour, and Bohemia, Moravia and Silesia fall to the emperor.",
           "set": {
             "bohemia": "habsburg",
             "moravia": "habsburg",
@@ -1179,7 +1179,7 @@
               "sought_terms_early"
             ]
           },
-          "note": "You treat for terms on the eve of battle; Bohemia passes back to the emperor.",
+          "note": "You treat on the eve of battle, and Bohemia passes back to the emperor.",
           "set": {
             "bohemia": "habsburg",
             "moravia": "habsburg",
@@ -1193,7 +1193,7 @@
               "white_mountain_won"
             ]
           },
-          "note": "White Mountain: the imperial army is broken and falls back from Prague.",
+          "note": "The White Mountain: the imperial army is beaten and falls back from Prague.",
           "devastate": {
             "bohemia": 1
           },
@@ -1212,7 +1212,7 @@
               "white_mountain_stalemate"
             ]
           },
-          "note": "White Mountain ends in a bloody draw; both armies go into winter quarters.",
+          "note": "The White Mountain ends in a drawn battle, and both armies go into winter quarters.",
           "devastate": {
             "bohemia": 1
           },
@@ -1269,7 +1269,7 @@
               "card_fred_heidelberg"
             ]
           },
-          "note": "Tilly storms Heidelberg; the Palatine library is carried off to Rome.",
+          "note": "Tilly storms Heidelberg, and the Palatine library is carried off to Rome.",
           "set": {
             "lower_palatinate": "bavaria"
           },
@@ -1291,7 +1291,7 @@
               "rhine_war_continues"
             ]
           },
-          "note": "Mansfeld and Christian of Brunswick fight for the Palatinate — and live off it.",
+          "note": "Mansfeld and Christian of Brunswick fight for the Palatinate, and live off it.",
           "devastate": {
             "lower_palatinate": 2,
             "hesse": 1
@@ -1332,7 +1332,7 @@
               "crown_relinquished_early"
             ]
           },
-          "note": "You renounce Bohemia; Spain restores the Lower Palatinate.",
+          "note": "You renounce Bohemia, and Spain gives back the Lower Palatinate.",
           "set": {
             "lower_palatinate": "palatinate"
           }
@@ -1344,7 +1344,7 @@
               "card_fred_danish"
             ]
           },
-          "note": "Christian IV of Denmark enters the war — and is routed at Lutter.",
+          "note": "Christian IV of Denmark enters the war, and is routed at Lutter.",
           "contested": [
             "lower_saxony"
           ],
@@ -1480,7 +1480,7 @@
               "bohemia_survives_1620"
             ]
           },
-          "note": "The relief of Prague: the Bohemian revolt survives the winter.",
+          "note": "Prague is relieved, and the Bohemian revolt survives the winter.",
           "markers": [
             {
               "at": "prague",
@@ -1499,7 +1499,7 @@
               "bohemia_survives_1620"
             ]
           },
-          "note": "White Mountain: the Bohemian army is broken without you.",
+          "note": "The White Mountain: the Bohemian army is broken without you.",
           "set": {
             "bohemia": "habsburg",
             "moravia": "habsburg",
@@ -1751,7 +1751,7 @@
               "counterstroke_beaten"
             ]
           },
-          "note": "The Habsburg counterstroke is turned back on the Eger.",
+          "note": "The Habsburgs are turned back on the Eger.",
           "markers": [
             {
               "at": "eger",
@@ -1767,7 +1767,7 @@
               "partition_peace"
             ]
           },
-          "note": "Moravia and Silesia return to the Habsburgs; Bohemia stays yours.",
+          "note": "Moravia and Silesia go back to the Habsburgs, and Bohemia stays yours.",
           "set": {
             "moravia": "habsburg",
             "silesia": "habsburg"
@@ -1787,7 +1787,7 @@
               "kingdom_overrun"
             ]
           },
-          "note": "Bohemia is overrun at last.",
+          "note": "Bohemia is overrun.",
           "set": {
             "bohemia": "habsburg",
             "moravia": "habsburg",

@@ -3,8 +3,8 @@
     "id": "dossier_peace_of_augsburg",
     "title": "Peace of Augsburg",
     "dossier_type": "treaty",
-    "summary": "A settlement reached at the imperial Diet of Augsburg in 1555 that ended the first phase of armed conflict between Catholic and Lutheran estates in the Holy Roman Empire. It recognized Lutheranism alongside Catholicism and established that each territorial ruler could determine the religion of his own lands, with dissenting subjects granted only the right to emigrate. Calvinism and other Reformed confessions were left unrecognized.",
-    "why_it_matters": "Augsburg held the Empire's confessional peace for two generations, but it left explosive questions open: the status of church lands held by Protestants, the rights of Protestant subjects under Catholic prince-bishops, and the exclusion of the Reformed. Above all the disputed Ecclesiastical Reservation became a legal fault line along which the Empire fractured after 1600.",
+    "summary": "The settlement made at the Diet of Augsburg in 1555, which ended the first wars between the Catholic and Lutheran estates of the Empire. It recognised the Lutheran religion beside the Catholic, and let each ruler decide the religion of his own lands; subjects who dissented might only emigrate. The Calvinists and other Reformed churches were not recognised.",
+    "why_it_matters": "Augsburg kept the religious peace of the Empire for two generations, but it left hard questions open: who should hold church lands that Protestants had taken, what rights Protestants had under Catholic bishops, and where the Calvinists stood. The disputed Ecclesiastical Reservation was the point at which the Empire began to split after 1600.",
     "source_refs": [
       "src_wilson_europes_tragedy",
       "src_primary_augsburg_peace_1555_reference_translation"
@@ -15,8 +15,8 @@
     "id": "dossier_letter_of_majesty",
     "title": "Letter of Majesty",
     "dossier_type": "document",
-    "summary": "A charter signed by Emperor Rudolf II on 9 July 1609, forced from him by the Protestant Bohemian estates during his succession struggle with his brother Matthias. It granted the lords, knights, and royal towns the free choice of their Christian confession and the right to build churches and schools, and let each group elect ten 'Defensors' to safeguard these rights — in effect a parallel government beside the Habsburg administration. The Bohemian Catholics, led by Chancellor Lobkowitz, refused to sign it.",
-    "why_it_matters": "The Letter of Majesty was the legal foundation of Protestant liberty in Bohemia and the document the rebels of 1618 claimed to be defending. Disputes over its scope — above all whether it protected Protestant worship on Catholic-owned land — triggered the Defenestration of Prague and the Bohemian Revolt.",
+    "summary": "A charter signed by the Emperor Rudolf II on 9 July 1609, forced from him by the Protestant estates of Bohemia while he quarrelled with his brother Matthias. It gave the lords, knights and royal towns free choice of religion and the right to build churches and schools, and let each estate elect ten Defensors to protect these rights, which amounted to a second government beside the king's. The Catholic lords, led by the Chancellor Lobkowitz, refused to sign it.",
+    "why_it_matters": "The Letter of Majesty was the legal ground of Protestant liberty in Bohemia, and the rebels of 1618 said they were defending it. The quarrel over how far it reached, and above all whether it protected Protestant churches on Catholic land, led to the Defenestration of Prague and the Bohemian revolt.",
     "source_refs": [
       "src_wilson_europes_tragedy",
       "src_public_letter_of_majesty_1609_cz_wikisource"
@@ -27,8 +27,8 @@
     "id": "dossier_ferdinand_ii",
     "title": "Ferdinand II",
     "dossier_type": "person",
-    "summary": "Ferdinand II (1578–1637) was a Habsburg prince educated by the Jesuits who ruled Inner Austria as archduke from 1596, was elected King of Bohemia in 1617 and of Hungary in 1618, and became Holy Roman Emperor in 1619. A devout Catholic convinced that his authority rested on defending the faith, he pursued a vigorous Counter-Reformation and the recovery of imperial power.",
-    "why_it_matters": "Ferdinand's election in Bohemia and his determination to roll back Protestant gains precipitated the Bohemian Revolt of 1618 and the wider Thirty Years War. His reign saw the Habsburg cause win repeated victories that nonetheless kept widening the war, drawing in Denmark, Sweden, and finally France.",
+    "summary": "Ferdinand II (1578–1637), a Habsburg prince educated by the Jesuits, was archduke of Inner Austria from 1596, was accepted as King of Bohemia in 1617 and of Hungary in 1618, and was elected emperor in 1619. He was a devout Catholic who believed his authority rested on the defence of the faith, and he worked steadily for the restoration of Catholicism and of the emperor's power.",
+    "why_it_matters": "Ferdinand's accession in Bohemia and his determination to reverse the Protestants' gains brought on the Bohemian revolt of 1618 and the wider war. Under him the Habsburgs won victory after victory, and each one drew more powers into the war: Denmark, then Sweden, and at last France.",
     "source_refs": [
       "src_wilson_europes_tragedy"
     ],
@@ -38,8 +38,8 @@
     "id": "dossier_inner_austria",
     "title": "Inner Austria",
     "dossier_type": "place",
-    "summary": "A group of five Habsburg provinces in the south-eastern Empire — Styria, Carinthia, Carniola, Gorizia, and the Adriatic lands — governed from Graz and named after Styria, the most populous. Bordering the Ottoman frontier, Inner Austria became a separate Habsburg branch under Archduke Charles II in the 1564 partition of the dynasty's lands. By the 1570s the great majority of its nobility and towns had adopted Lutheranism; only five of Styria's 135 noble families remained Catholic.",
-    "why_it_matters": "Inner Austria was the political schooling of Ferdinand II, who ruled it as archduke from 1596. His systematic Counter-Reformation there — reform commissions, the expulsion of Protestant clergy and teachers, and the backing of troops — became the model he later tried to extend to Bohemia and the wider Empire.",
+    "summary": "Five Habsburg provinces in the south-east of the Empire, Styria, Carinthia, Carniola, Gorizia and the Adriatic lands, governed from Graz. They bordered the Turks, and became a separate branch of the dynasty's lands under the Archduke Charles II in 1564. By the 1570s most of their nobles and towns were Lutheran; in Styria only five noble families of a hundred and thirty-five had stayed Catholic.",
+    "why_it_matters": "Inner Austria was where Ferdinand II learned to govern, as its archduke from 1596. The methods he used there, reform commissions, the expulsion of Protestant pastors and schoolmasters, and soldiers to back them, were the methods he later tried in Bohemia and the Empire.",
     "source_refs": [
       "src_wilson_europes_tragedy"
     ],
@@ -49,8 +49,8 @@
     "id": "dossier_khlesl",
     "title": "Cardinal Klesl",
     "dossier_type": "person",
-    "summary": "Melchior Klesl (1552–1630) was a cardinal and the chief minister of Emperor Matthias. The son of a Protestant Viennese baker, he converted to Catholicism and rose through the Church to direct Habsburg policy, favouring a cautious, conciliatory line toward the Protestant estates in the hope of preserving imperial authority by negotiation.",
-    "why_it_matters": "Klesl's policy of moderation set him against the hardline archdukes led by Ferdinand. In July 1618, soon after the Bohemian Revolt began, Ferdinand and Archduke Maximilian had Klesl arrested and imprisoned, removing the last powerful advocate of compromise and clearing the way for a harder answer to the revolt.",
+    "summary": "Melchior Klesl (1552–1630), cardinal and first minister of the Emperor Matthias. The son of a Protestant baker of Vienna, he became a Catholic, rose in the Church, and came to direct the policy of the house of Austria. He favoured patience with the Protestant estates, hoping to keep the emperor's authority by negotiation.",
+    "why_it_matters": "His moderation set him against the archdukes, led by Ferdinand, who wanted a harder line. In July 1618, soon after the Bohemian revolt began, Ferdinand and the Archduke Maximilian had him arrested and imprisoned, which removed the last powerful voice for compromise at court.",
     "source_refs": [
       "src_wilson_europes_tragedy"
     ],
@@ -60,8 +60,8 @@
     "id": "dossier_maximilian_bavaria",
     "title": "Maximilian of Bavaria",
     "dossier_type": "person",
-    "summary": "Maximilian I of Bavaria (1573–1651) was Duke and, from 1623, Elector of Bavaria, and the foremost Catholic prince of the Empire after the emperor. Jesuit-educated and a formidable administrator, he made Bavaria a solvent, well-armed state and led the Catholic League from its founding in 1609.",
-    "why_it_matters": "Maximilian's army won the Battle of White Mountain in 1620 and rescued Ferdinand II's cause, making Bavaria indispensable. In return he obtained the Upper Palatinate and Frederick V's electoral title in 1623 — a reward that punished rebellion but also unsettled the imperial constitution and left the emperor dependent on an over-mighty ally.",
+    "summary": "Maximilian I of Bavaria (1573–1651), duke and, from 1623, elector, and after the emperor the greatest Catholic prince of the Empire. He was educated by the Jesuits and was a careful administrator who made Bavaria solvent and well armed. He led the Catholic League from its foundation in 1609.",
+    "why_it_matters": "Maximilian's army won the battle of the White Mountain in 1620 and saved Ferdinand II's cause, and the emperor could not afterwards do without him. In return he took the Upper Palatinate and Frederick V's electoral title in 1623, which punished the rebels but unsettled the constitution of the Empire and left the emperor dependent on an ally grown too strong.",
     "source_refs": [
       "src_wilson_europes_tragedy",
       "src_vales_munich_treaty_1619"
@@ -72,8 +72,8 @@
     "id": "dossier_munich_treaty",
     "title": "Treaty of Munich",
     "dossier_type": "treaty",
-    "summary": "An agreement concluded on 8 October 1619 between Ferdinand II and Maximilian of Bavaria that committed the Catholic League's army to suppressing the Bohemian Revolt. Ferdinand recognized the League and requested its aid; in return Maximilian, as the emperor's auxiliary, was promised full compensation for Bavaria's costs and given part of Austria as security until repaid.",
-    "why_it_matters": "The treaty gave Ferdinand the army he lacked — he called it taking 'the Bavarian devil to drive out the Bohemian Beelzebub' — but mortgaged the victory in advance. It was the legal basis for all later Bavarian action and for Maximilian's claims on the Upper Palatinate and the electoral title.",
+    "summary": "The agreement made on 8 October 1619 between Ferdinand II and Maximilian of Bavaria, by which the army of the Catholic League was to put down the Bohemian revolt. Ferdinand recognised the League and asked for its help. In return Maximilian was promised repayment of all Bavaria's costs, with Upper Austria held in pledge until he was paid.",
+    "why_it_matters": "The treaty gave Ferdinand the army he did not have. He said he was taking the Bavarian devil to drive out the Bohemian Beelzebub. It was the legal ground for everything Bavaria did afterwards, and for Maximilian's claims to the Upper Palatinate and the electoral title.",
     "source_refs": [
       "src_wilson_europes_tragedy",
       "src_vales_munich_treaty_1619"
@@ -84,8 +84,8 @@
     "id": "dossier_frederick_v",
     "title": "Frederick V",
     "dossier_type": "person",
-    "summary": "Frederick V (1596–1632) was the Calvinist Elector Palatine and head of the Protestant Union. In 1619 the rebel Bohemian estates offered him their crown; his acceptance, against much advice, made him king of Bohemia for a single winter. Married to Elizabeth Stuart, daughter of James I of England, he counted on English and Protestant support that never adequately came.",
-    "why_it_matters": "Frederick's acceptance of the Bohemian crown turned a provincial revolt into a European crisis. His defeat at White Mountain in 1620 cost him Bohemia, his Palatine lands, and ultimately his electoral title; mocked as the 'Winter King,' he became a stateless symbol whose cause drew foreign powers into the war.",
+    "summary": "Frederick V (1596–1632), Calvinist Elector Palatine and head of the Protestant Union. In 1619 the rebel Bohemian estates offered him their crown, and he took it against much advice, so becoming king of Bohemia for one winter. He was married to Elizabeth Stuart, daughter of James I of England, and counted on English and Protestant help that never came in sufficient measure.",
+    "why_it_matters": "By taking the crown of Bohemia Frederick turned a provincial revolt into a European crisis. His defeat at the White Mountain in 1620 cost him Bohemia, then his lands in the Palatinate, and in the end his electoral title. Mocked as the Winter King, he lived in exile, and his cause gave foreign powers a reason to enter the war.",
     "source_refs": [
       "src_wilson_europes_tragedy"
     ],
@@ -95,8 +95,8 @@
     "id": "dossier_john_george_saxony",
     "title": "John George I of Saxony",
     "dossier_type": "person",
-    "summary": "John George I (1585–1656) was the Lutheran Elector of Saxony and the senior Protestant prince of the Empire. Conservative and legalistic, he distrusted the Calvinist Palatinate and prized imperial order, repeatedly preferring negotiation and loyalty to the emperor over confessional solidarity.",
-    "why_it_matters": "Saxony's weight could make or break a Protestant cause. In 1620 John George invaded Lusatia for Ferdinand, helping isolate the Bohemian rebels; in 1635 his Peace of Prague with the emperor split the Protestant camp. His willingness to deal with Vienna repeatedly denied the anti-Habsburg coalition its natural leader.",
+    "summary": "John George I (1585–1656), Lutheran Elector of Saxony and the first of the Protestant princes of the Empire. He was cautious and attached to the law, mistrusted the Calvinists of the Palatinate, and valued the order of the Empire. Time and again he chose negotiation and loyalty to the emperor over solidarity with his fellow Protestants.",
+    "why_it_matters": "Saxony's weight could make or break a Protestant cause. In 1620 John George occupied Lusatia for Ferdinand, which helped cut off the Bohemian rebels. In 1635 his Peace of Prague with the emperor divided the Protestants. His readiness to deal with Vienna left the enemies of the Habsburgs without their natural leader.",
     "source_refs": [
       "src_wilson_europes_tragedy"
     ],
@@ -106,8 +106,8 @@
     "id": "dossier_wallenstein",
     "title": "Albrecht von Wallenstein",
     "dossier_type": "person",
-    "summary": "Albrecht von Wallenstein (1583–1634) was a Bohemian nobleman who converted to Catholicism, married into wealth, and grew immensely rich on the confiscated estates of the Bohemian rebels. In 1625 he offered to raise and largely finance a great army for Ferdinand II, becoming the emperor's generalissimo and the most powerful military entrepreneur of the war.",
-    "why_it_matters": "Wallenstein gave Ferdinand an imperial army independent of Bavaria and the League — funded by levying 'contributions' on the lands his troops occupied, the system that let war feed war. His power, wealth, and ambition grew so great that the princes forced his dismissal in 1630; recalled in crisis, he was assassinated in 1634 on suspicion of treating with the enemy.",
+    "summary": "Albrecht von Wallenstein (1583–1634), a Bohemian nobleman who became a Catholic, married a rich widow, and grew very rich on the confiscated estates of the Bohemian rebels. In 1625 he offered to raise and largely pay for a great army for Ferdinand II, and became the emperor's commander-in-chief and the greatest military contractor of the war.",
+    "why_it_matters": "Wallenstein gave Ferdinand an army of his own, independent of Bavaria and the League, paid for by contributions levied on the lands where it was quartered. His power, wealth and ambition grew so great that the electors forced his dismissal in 1630. He was recalled in 1632, and in 1634 he was murdered at Eger on suspicion of treating with the enemy.",
     "source_refs": [
       "src_wilson_europes_tragedy"
     ],
@@ -117,8 +117,8 @@
     "id": "dossier_edict_of_restitution",
     "title": "Edict of Restitution",
     "dossier_type": "document",
-    "summary": "An imperial edict issued by Ferdinand II on 6 March 1629, at the height of his power. It ordered the restoration of all ecclesiastical lands secularized by Protestants since the 1552 Treaty of Passau — two archbishoprics, twelve bishoprics, and scores of monasteries — recognized only Catholics and adherents of the unaltered Augsburg Confession (excluding Calvinists), and empowered imperial commissioners to enforce it.",
-    "why_it_matters": "The Edict was the most sweeping assertion of imperial and Catholic authority of the war. Issued by decree rather than agreed in the Diet, it frightened Lutheran and Catholic princes alike about the reach of imperial power, undid the basis for compromise, and helped provoke the Swedish intervention. It was effectively suspended by the Peace of Prague in 1635.",
+    "summary": "A decree issued by Ferdinand II on 6 March 1629, at the height of his power. It ordered that all church lands taken by Protestants since the Treaty of Passau in 1552 be restored, two archbishoprics, twelve bishoprics and a great many abbeys among them. It recognised only Catholics and the Lutherans of the original Augsburg Confession, and so excluded the Calvinists, and imperial commissioners were sent to carry it out.",
+    "why_it_matters": "The Edict was the boldest use of imperial and Catholic authority in the whole war. Because it was issued by decree and not agreed in the Diet, it frightened Lutheran and Catholic princes alike about how far the emperor's power might reach. It destroyed the grounds for compromise and helped bring the Swedes into Germany. The Peace of Prague suspended it in 1635.",
     "source_refs": [
       "src_wilson_europes_tragedy",
       "src_public_restitutionsedikt_1629"
@@ -129,8 +129,8 @@
     "id": "dossier_peace_of_lubeck",
     "title": "Peace of Lübeck",
     "dossier_type": "treaty",
-    "summary": "The treaty signed at Lübeck in May 1629 ending the war between Ferdinand II and Christian IV of Denmark. On surprisingly lenient terms — urged in part by Wallenstein — Christian recovered his German duchies in return for renouncing his interventions in the Empire and abandoning the north German Protestants he had led.",
-    "why_it_matters": "Lübeck removed Denmark from the war and left the emperor's armies dominant on the Baltic. But its lenient terms toward Denmark, set beside the harsh Edict of Restitution issued the same year, taught the Protestant estates that imperial moderation abroad masked enforcement at home — and the imperial reach to the Baltic was precisely what drew Sweden in.",
+    "summary": "The treaty signed at Lübeck in May 1629 that ended the war between Ferdinand II and Christian IV of Denmark. On terms gentler than expected, which Wallenstein had urged, Christian recovered his German duchies and promised to stay out of the affairs of the Empire, abandoning the north German Protestants he had led.",
+    "why_it_matters": "Lübeck took Denmark out of the war and left the emperor's armies masters of the Baltic coast. The Protestants noticed that the emperor was gentle with Denmark in the same year as he issued the harsh Edict of Restitution at home. And the imperial presence on the Baltic was the very thing that brought Sweden into the war.",
     "source_refs": [
       "src_wilson_europes_tragedy"
     ],
@@ -140,8 +140,8 @@
     "id": "dossier_regensburg_congress",
     "title": "Regensburg Electoral Congress",
     "dossier_type": "institution",
-    "summary": "An electoral congress held at Regensburg from July to November 1630, attended by Ferdinand II and the prince-electors. Ferdinand sought the election of his son as King of the Romans and aid for the Spanish war; the electors, alarmed at his growing power, refused both and demanded the dismissal of his over-mighty general, Wallenstein.",
-    "why_it_matters": "At Regensburg the electors forced Ferdinand to sacrifice Wallenstein and denied him the succession he wanted — just as Gustavus Adolphus landed in Pomerania. The congress marked the limits of imperial power at its height and, by removing Wallenstein on the eve of the Swedish onslaught, helped open the war's disastrous foreign phase.",
+    "summary": "A meeting of the electors at Regensburg from July to November 1630, attended by Ferdinand II. He wanted his son elected King of the Romans and help for Spain's war. The electors, alarmed at his power, refused both, and demanded that he dismiss his general, Wallenstein.",
+    "why_it_matters": "At Regensburg the electors made Ferdinand give up Wallenstein and refused him the succession he wanted, just as Gustavus Adolphus landed in Pomerania. It showed the limits of the emperor's power when that power was greatest, and by removing Wallenstein on the eve of the Swedish invasion it helped bring on the worst years of the war.",
     "source_refs": [
       "src_wilson_europes_tragedy"
     ],
@@ -151,8 +151,8 @@
     "id": "dossier_peace_of_prague",
     "title": "Peace of Prague",
     "dossier_type": "treaty",
-    "summary": "A settlement reached on 30 May 1635 between Ferdinand II and Elector John George of Saxony, joined by Brandenburg and most Lutheran territories. It suspended the Edict of Restitution for forty years, returned many estates to obedience, and placed their armies under imperial command to expel foreign forces from the Empire.",
-    "why_it_matters": "The Peace of Prague was Ferdinand's bid to end the war by uniting the German estates behind him against France and Sweden, and it largely drained the conflict of its confessional character. But his exclusion of certain princes and exiles from the amnesty kept a dissatisfied minority in arms, and France and Sweden fought on, prolonging the war for thirteen more years.",
+    "summary": "The settlement of 30 May 1635 between Ferdinand II and John George of Saxony, afterwards accepted by Brandenburg and most of the Lutheran states. It suspended the Edict of Restitution for forty years, brought many estates back to obedience, and put their armies under the emperor's command to drive the foreign armies out of the Empire.",
+    "why_it_matters": "With the Peace of Prague Ferdinand tried to end the war by uniting the German estates behind him against France and Sweden, and it took much of the religious quarrel out of the war. But certain princes and exiles were left out of the pardon and stayed in arms, and France and Sweden fought on for thirteen years more.",
     "source_refs": [
       "src_wilson_europes_tragedy"
     ],
@@ -162,8 +162,8 @@
     "id": "dossier_imperial_ban",
     "title": "The Imperial Ban",
     "dossier_type": "concept",
-    "summary": "The imperial ban (Reichsacht) was the Holy Roman Empire's highest secular sanction, declaring a person an outlaw stripped of rights and lands, whom any subject might lawfully pursue and punish. Its imposition on a prince — let alone an elector — was meant to follow due process and the consent of the imperial estates.",
-    "why_it_matters": "Ferdinand placed Frederick V under the imperial ban in January 1621 with only a few hand-picked electors consulted, not the full Diet. The procedure alarmed even Catholic princes: if an elector could be outlawed by imperial fiat, no estate's rights were secure, and the question of due process shadowed every later imperial act.",
+    "summary": "The imperial ban (Reichsacht) was the heaviest sentence the Empire could pass. It made a man an outlaw, stripped of his rights and lands, whom anyone might lawfully pursue. Before it was laid on a prince, still more on an elector, there was supposed to be a proper hearing and the consent of the estates.",
+    "why_it_matters": "Ferdinand banned Frederick V in January 1621 after consulting only a few chosen electors, not the Diet. The way it was done alarmed even Catholic princes, since if an elector could be outlawed by the emperor's decree, no estate's rights were safe.",
     "source_refs": [
       "src_wilson_europes_tragedy",
       "src_public_reichsacht_frederick_1621"
@@ -174,8 +174,8 @@
     "id": "dossier_bohemian_estates",
     "title": "Bohemian Estates",
     "dossier_type": "institution",
-    "summary": "The representative assembly of the Kingdom of Bohemia, composed of the lords (high nobility), the knights (lesser nobility), and the royal towns. The Estates claimed the right to elect or confirm the king and to consent to taxation, and after 1609 a Protestant majority used the Letter of Majesty to assert broad religious and political liberties.",
-    "why_it_matters": "The Estates' insistence that the Bohemian crown was elective and conditional, and that royal promises bound the king, set them against Ferdinand II's belief in hereditary Habsburg right. Their revolt in 1618 and their offer of the crown to Frederick V in 1619 opened the Thirty Years War.",
+    "summary": "The parliament of the Kingdom of Bohemia, made up of the lords, the knights and the royal towns. The estates claimed the right to elect or accept the king and to consent to taxes, and after 1609 their Protestant majority used the Letter of Majesty to claim wide liberties in religion and government.",
+    "why_it_matters": "The estates held that the crown of Bohemia was elective, that the king ruled on conditions, and that his promises bound him. Ferdinand II held that the crown was his by hereditary right. Their revolt in 1618, and their offer of the crown to Frederick V in 1619, began the Thirty Years' War.",
     "source_refs": [
       "src_wilson_europes_tragedy",
       "src_public_bohemian_reasons_reject_ferdinand_1619"
@@ -186,8 +186,8 @@
     "id": "dossier_protestant_union",
     "title": "Protestant Union",
     "dossier_type": "institution",
-    "summary": "A defensive alliance of Protestant princes and imperial cities formed at Auhausen on 14 May 1608, days after the imperial Diet broke up without agreement. Led by the Palatinate under Christian of Anhalt, it merged earlier south-west German defence groups but never enrolled more than about half the Empire's Protestant territories; the Lutheran elector of Saxony refused to join, keeping the north-east away. To avoid being condemned as illegal, the Union presented itself as an adjunct of the imperial public peace.",
-    "why_it_matters": "The Union was the first standing confessional alliance of the pre-war crisis and provoked the rival Catholic League a year later. Weak, factional, and dependent on the Palatine network, it nonetheless hardened the Empire's division into two armed camps.",
+    "summary": "A defensive alliance of Protestant princes and imperial cities made at Auhausen on 14 May 1608, a few days after the Diet broke up without agreement. It was led by the Palatinate and by Christian of Anhalt, and never took in more than about half the Protestant states of the Empire; the Lutheran Elector of Saxony refused to join, and kept the north-east out of it. So as not to be condemned as unlawful, the Union called itself a support of the Empire's public peace.",
+    "why_it_matters": "The Union was the first standing religious alliance in the years before the war, and it provoked the Catholic League a year later. It was weak and quarrelsome and depended on the Palatinate, but it divided the Empire into two armed parties.",
     "source_refs": [
       "src_wilson_europes_tragedy"
     ],
@@ -197,8 +197,8 @@
     "id": "dossier_catholic_league",
     "title": "Catholic League",
     "dossier_type": "institution",
-    "summary": "An alliance of Catholic imperial estates formed in 1609, about a year after the Protestant Union, under the leadership of Duke Maximilian I of Bavaria. It grew out of the ecclesiastical electors' wish to defend the Catholic reading of the Peace of Augsburg. The name 'League' (Liga) was popularized by Protestant propaganda likening it to the militant French Catholic Ligue.",
-    "why_it_matters": "The League gave the Catholic estates an army and treasury of their own under Bavarian command. When Ferdinand II had no forces of his own in 1619–20, it was Maximilian and the League who supplied the troops that crushed the Bohemian Revolt — at the price of Bavarian claims on command, compensation, and ultimately the Palatine electorate.",
+    "summary": "An alliance of Catholic estates made in 1609, about a year after the Protestant Union, under Duke Maximilian I of Bavaria. It began with the wish of the three church electors to defend the Catholic reading of the Peace of Augsburg. The Protestants called it the League, after the militant Catholic League of France, and the name stuck.",
+    "why_it_matters": "The League gave the Catholic estates an army and a treasury of their own under Bavarian command. When Ferdinand II had no army in 1619 and 1620, it was Maximilian and the League who supplied the troops that put down the Bohemian revolt, and Bavaria claimed the command, its costs, and in the end the Palatine electorate in return.",
     "source_refs": [
       "src_wilson_europes_tragedy"
     ],
@@ -208,8 +208,8 @@
     "id": "dossier_swedish_crown",
     "title": "The Swedish Crown",
     "dossier_type": "institution",
-    "summary": "Under Gustavus Adolphus and his chancellor Axel Oxenstierna, the Swedish Crown rose in the early seventeenth century into a formidable military power seeking security and dominance around the Baltic. Lutheran, well-organized, and reliant on French subsidies, Sweden intervened in the Empire from 1630.",
-    "why_it_matters": "Sweden became the principal foreign sponsor of the anti-imperial cause and stayed at war in Germany until the Peace of Westphalia in 1648. Its intervention turned a German conflict into a European one and ensured that no purely imperial settlement — such as the Peace of Prague — could end the war.",
+    "summary": "Under Gustavus Adolphus and his chancellor Axel Oxenstierna, Sweden became a great military power in the early seventeenth century, seeking security and mastery around the Baltic. It was Lutheran, well governed, and paid in part by France, and it entered the war in the Empire in 1630.",
+    "why_it_matters": "Sweden became the chief foreign backer of the emperor's enemies and stayed at war in Germany until the Peace of Westphalia in 1648. Its intervention made a German war into a European one, and meant that no peace made inside the Empire alone, such as the Peace of Prague, could end it.",
     "source_refs": [
       "src_wilson_europes_tragedy"
     ],
@@ -219,8 +219,8 @@
     "id": "dossier_french_crown",
     "title": "The French Crown",
     "dossier_type": "institution",
-    "summary": "The French Crown under King Louis XIII and his chief minister Cardinal Richelieu pursued raison d'état: the containment of Habsburg power, even at the price of a Catholic kingdom subsidizing and then joining the Protestant enemies of the Catholic emperor. France funded Sweden and the Dutch before declaring open war on Spain in 1635.",
-    "why_it_matters": "France's open entry in 1635, just as the Peace of Prague threatened to end the war on imperial terms, ensured the conflict would continue. By the Peace of Westphalia in 1648, French intervention had checked the Habsburgs and made France the dominant power in western Europe.",
+    "summary": "France under Louis XIII and his first minister Cardinal Richelieu put reasons of state first, above all the need to hold back the house of Habsburg, even if that meant a Catholic kingdom paying, and later joining, the Protestant enemies of the Catholic emperor. France paid subsidies to Sweden and the Dutch before declaring war on Spain in 1635.",
+    "why_it_matters": "France came openly into the war in 1635, just when the Peace of Prague might have ended it on the emperor's terms, and so the war went on. By the Peace of Westphalia in 1648 France had checked the Habsburgs and become the leading power in western Europe.",
     "source_refs": [
       "src_wilson_europes_tragedy"
     ],
@@ -230,8 +230,8 @@
     "id": "dossier_danish_crown",
     "title": "The Danish Crown",
     "dossier_type": "institution",
-    "summary": "The Danish Crown under Christian IV (1577–1648), King of Denmark-Norway and also Duke of Holstein — and thus himself a prince of the Lower Saxon imperial circle. Wealthy from the Sound tolls and ambitious for secularized north German bishoprics for his sons, Christian intervened in the Empire in 1625 as the elected colonel of the Lower Saxon Circle, backed by English and Dutch subsidies, to halt the Catholic and imperial advance toward the Baltic.",
-    "why_it_matters": "Christian's intervention opened the war's Danish phase and carried it into northern Germany. His defeat by Tilly and Wallenstein led to the Peace of Lübeck in 1629 and left the imperial armies dominant on the Baltic coast — a dominance that in turn alarmed Sweden into the intervention that would nearly undo Ferdinand.",
+    "summary": "Christian IV (1577–1648), King of Denmark and Norway and also Duke of Holstein, and so a prince of the Lower Saxon Circle of the Empire. Rich from the tolls of the Sound and wanting the north German bishoprics for his sons, he entered the war in 1625 as the elected colonel of the Lower Saxon Circle, with English and Dutch money, to stop the Catholic and imperial armies reaching the Baltic.",
+    "why_it_matters": "Christian's intervention began the Danish period of the war and carried it into north Germany. His defeat by Tilly and Wallenstein led to the Peace of Lübeck in 1629, and left the emperor's armies masters of the Baltic coast, which in turn alarmed Sweden into the war that nearly ruined Ferdinand.",
     "source_refs": [
       "src_wilson_europes_tragedy"
     ],
@@ -242,8 +242,8 @@
     "review_status": "reviewed",
     "title": "Ecclesiastical Reservation",
     "dossier_type": "concept",
-    "summary": "A clause of the 1555 Peace of Augsburg (the reservatum ecclesiasticum) providing that any Catholic prelate — a bishop, abbot, or other church ruler — who converted to Protestantism must surrender his office and its lands, so that the territory remained Catholic. Lutherans had objected to the clause and argued it was not truly part of the Peace; a separate declaration by Emperor Ferdinand I further allowed nobles in such ecclesiastical territories to remain Lutheran.",
-    "why_it_matters": "The Reservation was meant to stop the imperial Church from being secularized piece by piece. In practice Protestant nobles continued to take over church lands as 'administrators,' and after 1582 the growing number of ecclesiastical territories under Protestant control threatened the Catholic majority in the imperial Diet. Whether the Reservation bound Protestants who had never accepted it became one of the most dangerous disputes in imperial law.",
+    "summary": "A clause of the Peace of Augsburg of 1555, by which any Catholic prelate, bishop, abbot or other ruler in the Church who became a Protestant must give up his office and its lands, so that they stayed Catholic. The Lutherans objected to it and said it was never truly part of the peace, and a separate declaration of the Emperor Ferdinand I allowed nobles in such church lands to remain Lutheran.",
+    "why_it_matters": "The Reservation was meant to stop the church lands of the Empire being turned Protestant one by one. In practice Protestant nobles went on taking them over as 'administrators', and after 1582 there were so many church lands under Protestant control that the Catholic majority in the Diet was in danger. Whether the Reservation bound Protestants who had never accepted it was one of the most dangerous questions in the law of the Empire.",
     "source_refs": [
       "src_wilson_europes_tragedy",
       "src_primary_augsburg_peace_1555_reference_translation"
@@ -254,8 +254,8 @@
     "review_status": "reviewed",
     "title": "The Defensors",
     "dossier_type": "institution",
-    "summary": "A committee created by the Bohemian Letter of Majesty of 1609 to safeguard Protestant religious rights. Each of the three estates — lords, knights, and royal towns — elected ten Defensors, forming a standing Protestant body that operated alongside, and often against, the Catholic-led royal administration under Chancellor Lobkowitz.",
-    "why_it_matters": "The Defensors gave Bohemian Protestants an institutional base independent of the crown. It was through the Defensors that Count Thurn organized the resistance of 1618, summoning the assemblies that led directly to the Defenestration of Prague.",
+    "summary": "A committee set up by the Bohemian Letter of Majesty of 1609 to protect the rights of the Protestants. Each of the three estates, the lords, the knights and the royal towns, elected ten Defensors, and together they formed a standing Protestant body that worked beside, and often against, the Catholic royal government under the Chancellor Lobkowitz.",
+    "why_it_matters": "The Defensors gave the Bohemian Protestants a body of their own, independent of the crown. It was through them that Count Thurn organised the resistance of 1618, calling the assemblies that led to the Defenestration of Prague.",
     "source_refs": [
       "src_wilson_europes_tragedy"
     ]
@@ -265,8 +265,8 @@
     "review_status": "reviewed",
     "title": "Count Thurn",
     "dossier_type": "person",
-    "summary": "Count Heinrich Matthias von Thurn (1567–1640) was a Bohemian nobleman of north-Italian descent and a leading Protestant militant. A commander in the Long Turkish War, he was named a commander of the Protestant militia under the Letter of Majesty and given the post of Castellan of Karlstein, keeper of the Bohemian crown jewels. In 1617 Ferdinand had that post taken from him, sharpening his hostility.",
-    "why_it_matters": "Thurn organized and led the Defenestration of Prague in May 1618 and became the chief military leader of the early Bohemian Revolt, even threatening Vienna in 1619. Most accounts judge him an inept strategist driven more by ambition and grievance than by religious conviction.",
+    "summary": "Count Heinrich Matthias von Thurn (1567–1640), a Bohemian nobleman of north Italian family and a leader of the militant Protestants. He had commanded in the long war against the Turks, was made a commander of the Protestant militia under the Letter of Majesty, and was keeper of Karlstein, where the crown jewels of Bohemia were kept. Ferdinand had that office taken from him in 1617, which made him all the more hostile.",
+    "why_it_matters": "Thurn planned and led the Defenestration of Prague in May 1618, and was the chief general of the Bohemian revolt in its first years, coming as far as the walls of Vienna in 1619. Most accounts think him a poor general, moved more by ambition and grievance than by religion.",
     "source_refs": [
       "src_wilson_europes_tragedy"
     ]
@@ -276,8 +276,8 @@
     "review_status": "reviewed",
     "title": "Defenestration of Prague",
     "dossier_type": "concept",
-    "summary": "The throwing of two Catholic regents — Jaroslav Martinitz and Vilém Slavata — and their secretary from a window of the Hradschin castle on 23 May 1618 by a Protestant assembly led by Count Thurn. It deliberately echoed a Hussite defenestration of 1419. All three men survived the roughly seventeen-metre fall; Catholic writers later claimed the Virgin had caught them, Protestants that they landed in a dung-heap.",
-    "why_it_matters": "The act is the conventional starting point of the Thirty Years War. It turned a dispute over the Letter of Majesty into open revolt, committed the Bohemian estates to resistance against Habsburg rule, and forced Vienna to decide whether the affair was a riot, a lawsuit, or a war.",
+    "summary": "On 23 May 1618 a Protestant assembly led by Count Thurn threw two of the Catholic regents of Bohemia, Jaroslav Martinitz and Vilém Slavata, and their secretary out of a window of the Hradschin castle. It was done in imitation of a Hussite defenestration in 1419. All three survived a fall of about seventeen metres. Catholic writers later said the Virgin had caught them, and Protestants that they had landed on a dung heap.",
+    "why_it_matters": "It is the usual starting point of the Thirty Years' War. It turned a quarrel over the Letter of Majesty into open revolt, bound the Bohemian estates to resist the Habsburgs, and left Vienna to decide whether it was a riot, a lawsuit or a war.",
     "source_refs": [
       "src_wilson_europes_tragedy",
       "src_primary_apologia_1618_bsb11213319"
@@ -288,8 +288,8 @@
     "review_status": "reviewed",
     "title": "Count Tilly",
     "dossier_type": "person",
-    "summary": "Johann Tserclaes, Count of Tilly (1559–1632), was a Brabant-born, Jesuit-educated soldier who commanded the army of the Catholic League from 1610. Austere, disciplined, and devoutly Catholic, he was the leading Catholic general of the war's first half.",
-    "why_it_matters": "Tilly won the Battle of White Mountain in 1620 and a string of victories that broke the Bohemian and Palatine causes and later the Danish intervention. His sack of Protestant Magdeburg in 1631 became a byword for atrocity; his defeat and death at the hands of the Swedes marked the turning of the war.",
+    "summary": "Johann Tserclaes, Count of Tilly (1559–1632), was a soldier from Brabant, educated by the Jesuits, who commanded the army of the Catholic League from 1610. He was severe, disciplined and devout, and the chief Catholic general of the first half of the war.",
+    "why_it_matters": "Tilly won at the White Mountain in 1620 and then a run of victories that broke the Bohemian and Palatine causes and later the Danes. His storming of Protestant Magdeburg in 1631, in which most of the city died, became a byword for cruelty. His defeat by the Swedes at Breitenfeld, and his death the next year, marked the turning of the war.",
     "source_refs": [
       "src_wilson_europes_tragedy"
     ]
@@ -299,8 +299,8 @@
     "review_status": "reviewed",
     "title": "Battle of White Mountain",
     "dossier_type": "concept",
-    "summary": "Fought on 8 November 1620 on a chalk ridge about eight kilometres west of Prague, this was the first major battle of the Thirty Years War and the most decisive. The combined imperial and Catholic League army under Maximilian of Bavaria and Tilly routed the Bohemian Confederate forces under Christian of Anhalt in little more than an hour.",
-    "why_it_matters": "White Mountain destroyed the Bohemian Revolt at a stroke. Frederick V fled, the estates' rebellion collapsed, and Ferdinand II was left free to remake Bohemia by execution, confiscation, and forced re-Catholicization — a victory so complete that it shaped the kingdom for three centuries.",
+    "summary": "Fought on 8 November 1620 on a chalk ridge about eight kilometres west of Prague, the first great battle of the Thirty Years' War and the most decisive. The imperial army and the army of the Catholic League, under Maximilian of Bavaria and Tilly, routed the Bohemian army under Christian of Anhalt in little more than an hour.",
+    "why_it_matters": "The White Mountain ended the Bohemian revolt at a blow. Frederick V fled, the rebellion collapsed, and Ferdinand II was free to remake Bohemia by execution, confiscation and the forced return of the Catholic faith. Its effects on the kingdom lasted three centuries.",
     "source_refs": [
       "src_wilson_europes_tragedy"
     ]
@@ -310,8 +310,8 @@
     "review_status": "reviewed",
     "title": "The Prince-Electors",
     "dossier_type": "institution",
-    "summary": "The seven rulers entitled to elect the Holy Roman Emperor: the archbishops of Mainz, Cologne, and Trier; the King of Bohemia; the Count Palatine of the Rhine; the Duke of Saxony; and the Margrave of Brandenburg. Their college, balanced between Catholic and Protestant members, also claimed a special voice in the gravest affairs of the Empire.",
-    "why_it_matters": "Because the emperor was elected, the electors' votes and goodwill were indispensable, and any change to their number or membership touched the constitution itself. Ferdinand's transfer of the Palatine electoral title to Bavaria in 1623, and his later dealings with Saxony and Brandenburg, repeatedly turned on keeping the electors content.",
+    "summary": "The seven princes who elected the emperor: the archbishops of Mainz, Cologne and Trier, the King of Bohemia, the Count Palatine of the Rhine, the Duke of Saxony and the Margrave of Brandenburg. Their college, divided between Catholic and Protestant members, also claimed a special voice in the gravest affairs of the Empire.",
+    "why_it_matters": "Because the emperor was elected, he needed the electors' votes and their goodwill, and any change in their number or membership touched the constitution itself. Ferdinand's transfer of the Palatine electorate to Bavaria in 1623, and his later dealings with Saxony and Brandenburg, all turned on keeping the electors content.",
     "source_refs": [
       "src_wilson_europes_tragedy"
     ]
@@ -321,8 +321,8 @@
     "review_status": "reviewed",
     "title": "The Blood Court",
     "dossier_type": "concept",
-    "summary": "The public execution of twenty-seven leaders of the Bohemian Revolt in Prague's Old Town Square on 21 June 1621. Ferdinand II had signed twenty-eight death warrants on 23 May, the third anniversary of the Defenestration, pardoning five; the condemned were three lords, seven knights, and seventeen burghers. Twelve heads and the rector's tongue were displayed on the town gates, where they remained until the Saxons removed them in 1631.",
-    "why_it_matters": "The Blood Court was the visible face of Ferdinand's treatment of the revolt as treason. Wilson judges it 'undoubtedly unnecessary and a mistake': small in numbers beside other repressions of the age, it nonetheless turned the executed rebels into martyrs and hardened Protestant memory across the Empire for a generation.",
+    "summary": "The public execution of twenty-seven leaders of the Bohemian revolt in the Old Town Square at Prague on 21 June 1621. Ferdinand II had signed twenty-eight death warrants on 23 May, the third anniversary of the Defenestration, and pardoned some of the condemned. Those executed were three lords, seven knights and seventeen burghers. Twelve heads and the rector's tongue were set up on the bridge tower, where they stayed until the Saxons took them down in 1631.",
+    "why_it_matters": "The executions showed that Ferdinand treated the revolt as treason. They were few beside other repressions of the age, but even Catholics thought them unnecessary, and they made the dead into martyrs whom Protestants across the Empire remembered for a generation.",
     "source_refs": [
       "src_wilson_europes_tragedy"
     ]
@@ -332,8 +332,8 @@
     "review_status": "reviewed",
     "title": "The Spanish Road",
     "dossier_type": "concept",
-    "summary": "The overland military corridor by which Spain moved troops and silver from its territories in Lombardy, through Savoy, Franche-Comté, and the Rhineland, to the army fighting the Dutch Revolt in the Netherlands. Vulnerable and politically sensitive, it made the Rhine valley a vital Spanish interest.",
-    "why_it_matters": "When the war reached the Rhenish Palatinate, Frederick V's lands lay athwart the Spanish Road. Spanish forces under Spinola occupied the Lower Palatinate in 1620 to secure the corridor, fusing Ferdinand's German war with Spain's war against the Dutch and turning a Bohemian quarrel into a question of European strategy.",
+    "summary": "The overland route by which Spain sent soldiers and silver from Lombardy, through Savoy, Franche-Comté and the Rhineland, to its army fighting the Dutch in the Netherlands. It was easily cut and much disputed, and it made the valley of the Rhine a vital interest of Spain.",
+    "why_it_matters": "When the war reached the Palatinate, Frederick V's lands lay across the Spanish Road. A Spanish army under Spinola occupied the Lower Palatinate in 1620 to secure the route, and so Ferdinand's German war became bound up with Spain's war against the Dutch.",
     "source_refs": [
       "src_wilson_europes_tragedy"
     ]
@@ -343,8 +343,8 @@
     "review_status": "reviewed",
     "title": "Ernst von Mansfeld",
     "dossier_type": "person",
-    "summary": "Ernst von Mansfeld (c.1580–1626) was a Catholic-born mercenary general who became the most persistent military entrepreneur of the early war, fighting for the Protestant cause though driven as much by profit and survival. Outlawed after the Bohemian campaign, he kept armies in the field by living off the land.",
-    "why_it_matters": "Mansfeld, with Christian of Brunswick, carried the Palatine war on after White Mountain, denying Ferdinand a clean victory and spreading the conflict across the Empire. His self-financing armies, sustained by plunder and contribution, became the model for the destructive 'war feeds war' system that ravaged Germany.",
+    "summary": "Ernst von Mansfeld (about 1580–1626), a mercenary general, born a Catholic, who kept armies in the field longer than anyone in the early years of the war. He fought for the Protestant cause, though as much for profit and to survive as for religion, and after the Bohemian campaign, outlawed, he kept his men alive by living off the country.",
+    "why_it_matters": "With Christian of Brunswick, Mansfeld carried on the Palatine war after the White Mountain, which denied Ferdinand a clean victory and spread the fighting across the Empire. His armies, paid by plunder and contributions, showed how a war could be made to feed itself, and much of Germany was ruined that way.",
     "source_refs": [
       "src_wilson_europes_tragedy"
     ]
@@ -354,8 +354,8 @@
     "review_status": "reviewed",
     "title": "Christian of Brunswick",
     "dossier_type": "person",
-    "summary": "Christian of Brunswick-Wolfenbüttel (1599–1626), Protestant administrator of Halberstadt, was a young, reckless cavalry commander who fought for Frederick V's cause as a freebooting ally of Mansfeld. Known as 'the mad Halberstadter,' he paid his troops by plundering church lands and struck coins inscribed 'God's friend, priests' enemy.'",
-    "why_it_matters": "Christian's campaigns in Westphalia and the Lower Saxon lands kept the Palatine war alive after White Mountain and helped widen it toward the north German circle, where it would soon draw in Denmark.",
+    "summary": "Christian of Brunswick-Wolfenbüttel (1599–1626), Protestant administrator of the bishopric of Halberstadt, a young and reckless cavalry commander who fought for Frederick V alongside Mansfeld. Called the mad Halberstadter, he paid his men by plundering church lands and struck coins inscribed 'God's friend, the priests' enemy'.",
+    "why_it_matters": "Christian's campaigns in Westphalia and Lower Saxony kept the Palatine war going after the White Mountain and helped carry it into the north, where it soon brought in Denmark.",
     "source_refs": [
       "src_wilson_europes_tragedy"
     ]
@@ -365,8 +365,8 @@
     "review_status": "reviewed",
     "title": "Contributions",
     "dossier_type": "concept",
-    "summary": "Regular payments in money and supplies extracted by armies from the territories they occupied or threatened, in place of pay from their own government. Systematized by Wallenstein in the 1620s, the method let commanders maintain huge forces the imperial treasury could never have funded directly — making war, in effect, pay for itself.",
-    "why_it_matters": "The contribution system freed Ferdinand from the cost of his own army but loosed it upon the population: friend and foe alike were taxed at sword-point to feed the soldiers. It let the war grow far larger and longer than any state's finances could otherwise sustain, and it spread the devastation that defines the conflict's memory.",
+    "summary": "Regular payments in money and goods taken by armies from the lands they occupied or threatened, in place of pay from their own government. Wallenstein made a system of it in the 1620s, which let commanders keep far larger armies than the imperial treasury could ever have paid for.",
+    "why_it_matters": "The contribution freed Ferdinand from paying for his own army, and set that army on the people. Friend and enemy alike were taxed at the point of the sword to feed the soldiers. It let the war grow larger and last longer than any state's revenues could have borne, and it caused most of the ruin for which the war is remembered.",
     "source_refs": [
       "src_wilson_europes_tragedy"
     ]
@@ -376,8 +376,8 @@
     "review_status": "reviewed",
     "title": "The Imperial Circles",
     "dossier_type": "institution",
-    "summary": "The imperial circles (Reichskreise) were ten regional groupings of territories in the Holy Roman Empire, created to organize defence, taxation, coinage, and the keeping of the public peace. Each circle had its own assembly and could raise troops; the Lower Saxon Circle, in the north, counted the Danish king among its members in his capacity as Duke of Holstein.",
-    "why_it_matters": "The circles let a region act collectively, blurring the line between local self-defence and resistance to the emperor. When the Lower Saxon Circle elected Christian IV of Denmark its colonel and raised an army in 1625, an imperial institution became the vehicle for a foreign king's war against the emperor.",
+    "summary": "The imperial circles (Reichskreise) were ten regional groupings of the states of the Empire, set up to see to defence, taxes, coinage and the keeping of the peace. Each had its own assembly and could raise troops. The King of Denmark sat in the Lower Saxon Circle as Duke of Holstein.",
+    "why_it_matters": "A circle could act as a body, and it was hard to say where its own defence ended and resistance to the emperor began. When the Lower Saxon Circle made Christian IV of Denmark its colonel and raised an army in 1625, a lawful institution of the Empire became the means of a foreign king's war against the emperor.",
     "source_refs": [
       "src_wilson_europes_tragedy"
     ]
@@ -387,8 +387,8 @@
     "review_status": "reviewed",
     "title": "Gustavus Adolphus",
     "dossier_type": "person",
-    "summary": "Gustavus Adolphus (1594–1632), King of Sweden, was the most celebrated soldier of the age, a reformer of armies and tactics who had made Sweden a Baltic power. In July 1630 he landed in Pomerania with a disciplined army, partly subsidized by France, to defend the Protestant cause and Swedish security against the victorious emperor.",
-    "why_it_matters": "Gustavus's intervention transformed the war. His victory at Breitenfeld in 1631 shattered the imperial-Catholic ascendancy and carried Swedish armies deep into Germany; his death at Lützen in 1632 removed the one leader who might have imposed a Protestant settlement. The 'foreign period' he opened would last another sixteen years.",
+    "summary": "Gustavus Adolphus (1594–1632), King of Sweden, the most famous soldier of his age, who reformed armies and tactics and had made Sweden a Baltic power. In July 1630 he landed in Pomerania with a disciplined army, partly paid by France, to defend the Protestant cause and the safety of Sweden against the victorious emperor.",
+    "why_it_matters": "Gustavus changed the war. His victory at Breitenfeld in 1631 broke the power of the emperor and the Catholic League and carried Swedish armies deep into Germany. His death at Lützen in 1632 took away the one leader who might have imposed a Protestant peace. The foreign phase of the war that he began lasted sixteen years more.",
     "source_refs": [
       "src_wilson_europes_tragedy"
     ]
@@ -398,8 +398,8 @@
     "review_status": "reviewed",
     "title": "Battle of Lützen",
     "dossier_type": "concept",
-    "summary": "A battle fought on 16 November 1632 near Lützen in Saxony between the Swedish army of Gustavus Adolphus and the imperial army of Wallenstein. The Swedes held the field, but Gustavus Adolphus was killed in the fighting.",
-    "why_it_matters": "Lützen removed the one commander capable of welding the Protestant cause into a coherent whole. Sweden fought on under Oxenstierna and its generals, but without Gustavus the war drifted toward stalemate and the exhausting 'foreign period' that the Peace of Prague would try, and fail, to end.",
+    "summary": "A battle fought on 16 November 1632 near Lützen in Saxony between the Swedish army of Gustavus Adolphus and the imperial army of Wallenstein. The Swedes held the field, but Gustavus Adolphus was killed.",
+    "why_it_matters": "Lützen took away the one commander who could hold the Protestant side together. Sweden fought on under Oxenstierna and its generals, but without Gustavus the war drifted into a long stalemate that the Peace of Prague tried and failed to end.",
     "source_refs": [
       "src_wilson_europes_tragedy"
     ]
@@ -409,8 +409,8 @@
     "review_status": "reviewed",
     "title": "Battle of Nördlingen",
     "dossier_type": "concept",
-    "summary": "A battle fought on 6 September 1634 near the imperial city of Nördlingen, where a combined imperial and Spanish army under Ferdinand's son (the future Ferdinand III) and the Spanish Cardinal-Infante decisively defeated the main Swedish army, reversing the Swedish ascendancy that had followed Breitenfeld.",
-    "why_it_matters": "Nördlingen restored the imperial position in southern Germany, brought Saxony and most Lutheran estates to terms in the Peace of Prague, and let Ferdinand negotiate from strength. But it also alarmed France into open war — so the victory that made an imperial peace possible also guaranteed it would not be the end of the war.",
+    "summary": "A battle fought on 6 September 1634 near the imperial city of Nördlingen, in which an imperial and Spanish army under Ferdinand's son, the future Ferdinand III, and the Spanish Cardinal-Infante destroyed the main Swedish army and ended the Swedish supremacy that had followed Breitenfeld.",
+    "why_it_matters": "Nördlingen restored the emperor's position in the south, brought Saxony and most of the Lutheran states to make the Peace of Prague, and let Ferdinand treat from strength. It also alarmed France into open war, so the victory that made an imperial peace possible also made sure that it would not end the war.",
     "source_refs": [
       "src_wilson_europes_tragedy"
     ]
@@ -419,8 +419,8 @@
     "id": "dossier_bethlen_gabor",
     "title": "Bethlen Gabor",
     "dossier_type": "person",
-    "summary": "Gabriel Bethlen, Calvinist Prince of Transylvania (1613-1629), an Ottoman vassal who repeatedly invaded Royal Hungary against the Habsburgs.",
-    "why_it_matters": "Bethlen's eastern offensives were the most effective military pressure on Vienna during the Bohemian war, but his Ottoman backing made him a compromising ally for a cause that claimed to defend Christendom's Protestants.",
+    "summary": "Gabriel Bethlen, Calvinist Prince of Transylvania from 1613 to 1629, who held his principality under the Sultan and invaded Royal Hungary against the Habsburgs several times.",
+    "why_it_matters": "Bethlen's campaigns in the east pressed Vienna harder than anything else during the Bohemian war, but because the Turk stood behind him he was an awkward ally for a cause that said it was defending Christian liberties.",
     "source_refs": [
       "src_wilson_europes_tragedy"
     ],
@@ -430,8 +430,8 @@
     "id": "dossier_treaty_of_ulm",
     "title": "Treaty of Ulm (1620)",
     "dossier_type": "treaty",
-    "summary": "In July 1620 the Protestant Union and the Catholic League agreed, under French mediation, not to attack one another's lands in the Empire. The Union kept its army on the Rhine; the League's army was freed to march on Bohemia.",
-    "why_it_matters": "It isolated Bohemia. The Union's neutrality, not any single battle, made White Mountain possible — and its leader was the man Bohemia had crowned.",
+    "summary": "In July 1620 the Protestant Union and the Catholic League agreed, with French mediation, not to attack each other's lands in the Empire. The Union kept its army on the Rhine, and the League's army was free to march on Bohemia.",
+    "why_it_matters": "It left Bohemia alone. The Union's neutrality did as much as any battle to make the White Mountain possible, and the Union's head was the man Bohemia had made its king.",
     "source_refs": [
       "src_wilson_europes_tragedy"
     ],
@@ -441,8 +441,8 @@
     "id": "dossier_twelve_years_truce",
     "title": "The Twelve Years' Truce",
     "dossier_type": "treaty",
-    "summary": "The 1609 truce between Spain and the Dutch Republic, due to expire in April 1621. Madrid's army of Flanders needed the land corridor up the Rhine — through the Palatinate — to resume the war.",
-    "why_it_matters": "It explains why Spain cared so much about the Rhineland: the Palatinate sat across the Spanish Road whatever Frederick did in Bohemia.",
+    "summary": "The truce of 1609 between Spain and the Dutch Republic, which was to run out in April 1621. To renew the war Spain's army of Flanders needed the road up the Rhine, through the Palatinate.",
+    "why_it_matters": "It explains why Spain cared so much about the Rhineland. The Palatinate lay across the Spanish Road whatever Frederick did in Bohemia.",
     "source_refs": [
       "src_wilson_europes_tragedy"
     ],
@@ -452,8 +452,8 @@
     "id": "dossier_onate_treaty",
     "title": "The Oñate Treaty (1617)",
     "dossier_type": "treaty",
-    "summary": "A secret Habsburg family compact: Philip III renounced his claims to the Austrian succession in Ferdinand's favour, and Ferdinand promised Spain the imperial fiefs in Alsace and northern Italy that guarded the Spanish Road.",
-    "why_it_matters": "Spanish support for Ferdinand was bought, not given. A Ferdinand who avoided war in Bohemia would still owe Madrid its price.",
+    "summary": "A secret compact within the house of Habsburg, made in 1617. Philip III of Spain gave up his claims to the Austrian succession in Ferdinand's favour, and Ferdinand promised Spain the imperial fiefs in Alsace and northern Italy that guarded the Spanish Road.",
+    "why_it_matters": "Spain's support for Ferdinand had been paid for. Even a Ferdinand who avoided war in Bohemia would still owe Madrid its price.",
     "source_refs": [
       "src_wilson_europes_tragedy"
     ],
@@ -463,8 +463,8 @@
     "id": "dossier_mantuan_succession",
     "title": "The Mantuan Succession",
     "dossier_type": "concept",
-    "summary": "When the last Gonzaga duke of Mantua died in 1627, France backed the Duke of Nevers and Spain contested it. Mantua and Montferrat were imperial fiefs, so the emperor was judge — and in 1629–30 he sent an army over the Alps.",
-    "why_it_matters": "It drew imperial troops away from Germany at the worst moment and handed Richelieu his reason to fund Sweden.",
+    "summary": "When the last Gonzaga duke of Mantua died at the end of 1627, France backed the Duke of Nevers as his heir and Spain opposed him. Mantua and Montferrat were fiefs of the Empire, so the emperor was judge, and in 1629 and 1630 he sent an army over the Alps.",
+    "why_it_matters": "It drew imperial troops away from Germany at the worst moment, and gave Richelieu his reason to pay Sweden to go to war.",
     "source_refs": [
       "src_wilson_europes_tragedy"
     ],
@@ -474,8 +474,8 @@
     "id": "dossier_breitenfeld",
     "title": "Battle of Breitenfeld (1631)",
     "dossier_type": "concept",
-    "summary": "On 17 September 1631, north of Leipzig, Gustavus Adolphus and the Saxon army destroyed Tilly's veteran Catholic army. The Saxons broke; the Swedes did not.",
-    "why_it_matters": "The first great Protestant field victory of the war. It undid a decade of Catholic gains in a single afternoon and opened southern Germany to Sweden.",
+    "summary": "On 17 September 1631, north of Leipzig, Gustavus Adolphus and the Saxon army destroyed Tilly's veteran Catholic army. The Saxons ran, but the Swedes held.",
+    "why_it_matters": "It was the first great Protestant victory in the field in the war. It undid ten years of Catholic gains in an afternoon and opened southern Germany to the Swedes.",
     "source_refs": [
       "src_wilson_europes_tragedy"
     ],

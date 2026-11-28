@@ -43,14 +43,14 @@ describe("Empire in Ashes app", () => {
     expect(screen.getByText(/holy roman empire/i)).toBeInTheDocument();
     expect(screen.queryByText(/Wilson/i)).not.toBeInTheDocument();
     expect(screen.queryByText(/ferdinand ii enters the game/i)).not.toBeInTheDocument();
-    expect(screen.queryByText(/a peace built on silence/i)).not.toBeInTheDocument();
+    expect(screen.queryByRole("heading", { name: /the peace of augsburg/i })).not.toBeInTheDocument();
     expect(screen.queryByText(/briefing for ferdinand/i)).not.toBeInTheDocument();
     expect(screen.queryByText(/your inheritance/i)).not.toBeInTheDocument();
     expect(screen.queryByText(/you enter these papers/i)).not.toBeInTheDocument();
 
     fireEvent.click(screen.getByRole("button", { name: /enter the first decision/i }));
 
-    expect(screen.getByText(/a peace built on silence/i)).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: /the peace of augsburg/i })).toBeInTheDocument();
     // The advisor-council conceit is gone: no "report received" or "course proposed".
     expect(screen.queryByText(/report received/i)).not.toBeInTheDocument();
     expect(screen.queryByText(/course proposed/i)).not.toBeInTheDocument();
@@ -68,12 +68,12 @@ describe("Empire in Ashes app", () => {
     expect(screen.queryByRole("button", { name: /designer view/i })).not.toBeInTheDocument();
 
     fireEvent.click(
-      screen.getByRole("button", { name: /Augsburg as a living compact/i }),
+      screen.getByRole("button", { name: /Augsburg to be a compact/i }),
     );
 
     expect(screen.getByText(/aftermath/i)).toBeInTheDocument();
-    expect(screen.queryByText(/two armed camps/i)).not.toBeInTheDocument();
-    expect(screen.getAllByText(/guardian of the settlement/i).length).toBeGreaterThan(0);
+    expect(screen.queryByText(/union and league/i)).not.toBeInTheDocument();
+    expect(screen.getAllByText(/keeper of the settlement/i).length).toBeGreaterThan(0);
     const aftermathDeltas = container.querySelector(".aftermath-deltas");
     expect(aftermathDeltas).toBeInTheDocument();
     expect(aftermathDeltas?.textContent).toMatch(/Estate Trust|Imperial Authority|Confessional/i);
@@ -83,10 +83,10 @@ describe("Empire in Ashes app", () => {
 
     fireEvent.click(screen.getByRole("button", { name: /proceed to the next decision/i }));
 
-    expect(screen.getByText(/two armed camps/i)).toBeInTheDocument();
-    expect(screen.getByText(/earlier restraint/i)).toBeInTheDocument();
+    expect(screen.getByText(/union and league/i)).toBeInTheDocument();
+    expect(screen.getByText(/court has been moderate/i)).toBeInTheDocument();
     expect(screen.queryByText(/because the court has chosen/i)).not.toBeInTheDocument();
-    expect(screen.getByText(/Tolerate the leagues as lawful insurance/i)).toBeInTheDocument();
+    expect(screen.getByText(/Suffer the leagues to stand/i)).toBeInTheDocument();
     expect(screen.queryByText(/aftermath/i)).not.toBeInTheDocument();
   });
 
@@ -100,7 +100,7 @@ describe("Empire in Ashes app", () => {
 
     const dossier = screen.getByRole("dialog", { name: /dossier/i });
     expect(dossier).toBeInTheDocument();
-    expect(screen.getByText(/Lutheranism alongside Catholicism/i)).toBeInTheDocument();
+    expect(screen.getByText(/Lutheran religion beside the Catholic/i)).toBeInTheDocument();
     expect(screen.getByText(/Why it matters/i)).toBeInTheDocument();
 
     // It is dismissible.

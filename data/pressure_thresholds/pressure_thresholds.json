@@ -8,7 +8,7 @@
       "pressure": "imperial_authority",
       "min": 75
     },
-    "label": "Imperial commands carry unusual weight",
+    "label": "The emperor's orders are obeyed",
     "summary": "The emperor can issue orders that more estates treat as lawful business rather than naked pressure.",
     "memory_tags": [
       "threshold_imperial_authority_high"
@@ -27,7 +27,7 @@
       "pressure": "imperial_authority",
       "max": 25
     },
-    "label": "Imperial command is doubted",
+    "label": "The emperor's orders are questioned",
     "summary": "Orders from court arrive as claims to be bargained over rather than commands to be obeyed.",
     "memory_tags": [
       "threshold_imperial_authority_crisis"
@@ -47,7 +47,7 @@
       "pressure": "confessional_legitimacy",
       "min": 78
     },
-    "label": "Catholic networks answer readily",
+    "label": "The Catholic party answers readily",
     "summary": "Catholic petitioners, clergy, and allied courts are more willing to supply counsel, money, and legitimacy.",
     "memory_tags": [
       "threshold_confessional_legitimacy_high"
@@ -66,7 +66,7 @@
       "pressure": "confessional_legitimacy",
       "max": 28
     },
-    "label": "Catholic confidence thins",
+    "label": "The Catholic party loses heart",
     "summary": "Allies who expected visible restoration begin asking whether victory is being spent too cautiously.",
     "memory_tags": [
       "threshold_confessional_legitimacy_low"
@@ -85,7 +85,7 @@
       "pressure": "estate_trust",
       "min": 70
     },
-    "label": "Estates will still lend credit to settlement",
+    "label": "The estates will still treat with him",
     "summary": "Moderate estates can carry imperial terms home without appearing to surrender every privilege.",
     "memory_tags": [
       "threshold_estate_trust_high"
@@ -104,7 +104,7 @@
       "pressure": "estate_trust",
       "max": 24
     },
-    "label": "Estate confidence is breaking",
+    "label": "The estates no longer trust him",
     "summary": "Petitions demand written guarantees before obedience can be trusted again.",
     "memory_tags": [
       "threshold_estate_trust_crisis"
@@ -124,7 +124,7 @@
       "pressure": "fiscal_capacity",
       "min": 65
     },
-    "label": "The treasury can still bargain",
+    "label": "There is money in the treasury",
     "summary": "Ready money and credit let the crown refuse some demands that would otherwise be unavoidable.",
     "memory_tags": [
       "threshold_fiscal_capacity_high"
@@ -143,7 +143,7 @@
       "pressure": "fiscal_capacity",
       "max": 22
     },
-    "label": "Army finance is in crisis",
+    "label": "The army cannot be paid",
     "summary": "Arrears, contributions, and creditor claims narrow the court's choices before policy is even debated.",
     "memory_tags": [
       "threshold_fiscal_capacity_crisis"
@@ -163,7 +163,7 @@
       "pressure": "military_dependence",
       "max": 35
     },
-    "label": "Command remains comparatively free",
+    "label": "The emperor commands his own army",
     "summary": "The court has more room to bargain without immediately satisfying Bavaria, Wallenstein, or another military creditor.",
     "memory_tags": [
       "threshold_military_dependence_low"
@@ -182,7 +182,7 @@
       "pressure": "military_dependence",
       "min": 78
     },
-    "label": "Armed servants can demand their price",
+    "label": "The generals name their price",
     "summary": "The emperor's military instruments begin to look like power centers with claims of their own.",
     "memory_tags": [
       "threshold_military_dependence_crisis"
@@ -202,7 +202,7 @@
       "pressure": "foreign_intervention_risk",
       "max": 30
     },
-    "label": "Foreign courts lack an easy pretext",
+    "label": "The foreign courts have no pretext",
     "summary": "Rebels and exiles find it harder to turn imperial dispute into a European cause.",
     "memory_tags": [
       "threshold_foreign_intervention_low"
@@ -221,7 +221,7 @@
       "pressure": "foreign_intervention_risk",
       "min": 78
     },
-    "label": "Foreign courts have their opening",
+    "label": "The foreign courts have their pretext",
     "summary": "Sweden, France, the Dutch, England, or Denmark can describe intervention as protection, balance, or recovery of right.",
     "memory_tags": [
       "threshold_foreign_intervention_crisis"
@@ -241,7 +241,7 @@
       "pressure": "dynastic_security",
       "min": 75
     },
-    "label": "The succession has room to breathe",
+    "label": "The succession is safe",
     "summary": "A more secure dynasty can afford concessions that would otherwise look like weakness.",
     "memory_tags": [
       "threshold_dynastic_security_high"
@@ -260,7 +260,7 @@
       "pressure": "dynastic_security",
       "max": 25
     },
-    "label": "Dynastic security is endangered",
+    "label": "The succession is in danger",
     "summary": "The crown must treat settlement, election, and inheritance as immediate survival questions.",
     "memory_tags": [
       "threshold_dynastic_security_crisis"
@@ -280,7 +280,7 @@
       "pressure": "devastation",
       "max": 28
     },
-    "label": "The lands can still bear negotiation",
+    "label": "The country is not yet ruined",
     "summary": "Towns and estates have not yet been driven so far into ruin that every settlement is a tax grievance.",
     "memory_tags": [
       "threshold_devastation_low"
@@ -299,7 +299,7 @@
       "pressure": "devastation",
       "min": 78
     },
-    "label": "Devastation is becoming a political fact",
+    "label": "The country is being ruined",
     "summary": "Billeting, contribution, flight, and hunger become arguments against the war's continuation.",
     "memory_tags": [
       "threshold_devastation_crisis"
@@ -435,7 +435,7 @@
       "pressure": "fiscal_capacity",
       "min": 65
     },
-    "label": "The cause can still pay its way",
+    "label": "There is money for the war",
     "summary": "Credit and contribution let him keep an army in the field.",
     "memory_tags": [
       "threshold_frederick_fiscal_capacity_high"

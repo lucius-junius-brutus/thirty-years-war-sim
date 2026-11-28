@@ -155,7 +155,7 @@ export function MapPanel({
                 <strong>In question</strong>
                 {focus.map((id) => (
                   <button type="button" key={id} onClick={() => setSelected(id)}>
-                    {regionName(id)} — {factionName(shown.control[id])}
+                    {regionName(id)}: {factionName(shown.control[id])}
                   </button>
                 ))}
               </div>
@@ -301,7 +301,7 @@ function MapSvg({
               onClick={() => onSelect(region.id)}
             >
               <title>
-                {region.name} — {factionName(faction)}
+                {region.name}: {factionName(faction)}
               </title>
             </path>
           );
