@@ -425,5 +425,60 @@
       "src_wilson_europes_tragedy"
     ],
     "review_status": "needs_review"
+  },
+  {
+    "id": "dossier_treaty_of_ulm",
+    "title": "Treaty of Ulm (1620)",
+    "dossier_type": "treaty",
+    "summary": "In July 1620 the Protestant Union and the Catholic League agreed, under French mediation, not to attack one another's lands in the Empire. The Union kept its army on the Rhine; the League's army was freed to march on Bohemia.",
+    "why_it_matters": "It isolated Bohemia. The Union's neutrality, not any single battle, made White Mountain possible — and its leader was the man Bohemia had crowned.",
+    "source_refs": [
+      "src_wilson_europes_tragedy"
+    ],
+    "review_status": "needs_review"
+  },
+  {
+    "id": "dossier_twelve_years_truce",
+    "title": "The Twelve Years' Truce",
+    "dossier_type": "treaty",
+    "summary": "The 1609 truce between Spain and the Dutch Republic, due to expire in April 1621. Madrid's army of Flanders needed the land corridor up the Rhine — through the Palatinate — to resume the war.",
+    "why_it_matters": "It explains why Spain cared so much about the Rhineland: the Palatinate sat across the Spanish Road whatever Frederick did in Bohemia.",
+    "source_refs": [
+      "src_wilson_europes_tragedy"
+    ],
+    "review_status": "needs_review"
+  },
+  {
+    "id": "dossier_onate_treaty",
+    "title": "The Oñate Treaty (1617)",
+    "dossier_type": "treaty",
+    "summary": "A secret Habsburg family compact: Philip III renounced his claims to the Austrian succession in Ferdinand's favour, and Ferdinand promised Spain the imperial fiefs in Alsace and northern Italy that guarded the Spanish Road.",
+    "why_it_matters": "Spanish support for Ferdinand was bought, not given. A Ferdinand who avoided war in Bohemia would still owe Madrid its price.",
+    "source_refs": [
+      "src_wilson_europes_tragedy"
+    ],
+    "review_status": "needs_review"
+  },
+  {
+    "id": "dossier_mantuan_succession",
+    "title": "The Mantuan Succession",
+    "dossier_type": "concept",
+    "summary": "When the last Gonzaga duke of Mantua died in 1627, France backed the Duke of Nevers and Spain contested it. Mantua and Montferrat were imperial fiefs, so the emperor was judge — and in 1629–30 he sent an army over the Alps.",
+    "why_it_matters": "It drew imperial troops away from Germany at the worst moment and handed Richelieu his reason to fund Sweden.",
+    "source_refs": [
+      "src_wilson_europes_tragedy"
+    ],
+    "review_status": "needs_review"
+  },
+  {
+    "id": "dossier_breitenfeld",
+    "title": "Battle of Breitenfeld (1631)",
+    "dossier_type": "concept",
+    "summary": "On 17 September 1631, north of Leipzig, Gustavus Adolphus and the Saxon army destroyed Tilly's veteran Catholic army. The Saxons broke; the Swedes did not.",
+    "why_it_matters": "The first great Protestant field victory of the war. It undid a decade of Catholic gains in a single afternoon and opened southern Germany to Sweden.",
+    "source_refs": [
+      "src_wilson_europes_tragedy"
+    ],
+    "review_status": "needs_review"
   }
 ]

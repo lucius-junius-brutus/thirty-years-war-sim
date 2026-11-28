@@ -135,6 +135,7 @@ export interface CollapseEndingRecord {
 // present fields must hold (AND).
 export interface OutcomeConditionRecord {
   all_of_tags?: string[]; // every tag present
+  none_of_tags?: string[]; // no tag present
   any_of_tags?: string[][]; // each group: at least one present (AND across groups)
   min_dangers?: number;
   max_dangers?: number;
@@ -151,6 +152,9 @@ export interface OutcomeEndingRecord {
   inheritance: string;
   comparison: string;
   path_signals?: string[];
+  // A survived-but-beaten ending (the reign runs its course, but the cause is
+  // lost). Not a collapse; counts as a failure for the no-easy-out gate.
+  defeat?: boolean;
   // OR of conditions; the ending matches if any condition holds. Absent/empty = default.
   match?: OutcomeConditionRecord[];
 }
@@ -236,6 +240,45 @@ export interface ScheduledEffectRecord {
   note: string;
 }
 
+// A condition on memory tags (and optionally pressures), all present fields AND'd.
+export interface StateConditionRecord {
+  all_of_tags?: string[];
+  any_of_tags?: string[];
+  none_of_tags?: string[];
+  pressures?: PressureConditionRecord[];
+}
+
+// One thing that tells for or against you in a contested course (a battle, a
+// siege, a vote). Active when its `when` condition holds on the current state.
+export interface ContestFactorRecord {
+  label: string;
+  weight: number;
+  when: StateConditionRecord;
+}
+
+// How a contested course can turn out. Outcomes are tried in order; the first
+// whose `min_score` the tally meets wins. The last should omit `min_score`.
+export interface ContestOutcomeRecord {
+  id: string;
+  label: string;
+  // The odds as the player reads them before committing (e.g. "The odds favour you").
+  prospect: string;
+  min_score?: number;
+  consequence: string;
+  effects?: Partial<PressureMap>;
+  memory_tags?: string[];
+}
+
+// A course whose result is not settled by the choice alone: what came before —
+// allies won, money raised, enemies made — decides it. Deterministic, and shown
+// to the player as the factors in play, so preparation is legible.
+export interface ContestRecord {
+  title: string;
+  base_score?: number;
+  factors: ContestFactorRecord[];
+  outcomes: ContestOutcomeRecord[];
+}
+
 export interface CardOptionRecord {
   id: string;
   label: string;
@@ -249,9 +292,12 @@ export interface CardOptionRecord {
   counterfactual_source_status?: CounterfactualSourceStatus;
   requires_pressures?: PressureConditionRecord[];
   requires_memory_tags?: string[];
+  // At least one of these tags must be present.
+  requires_any_memory_tags?: string[];
   excludes_memory_tags?: string[];
   unavailable_text?: string;
   hidden_when_unavailable?: boolean;
+  contest?: ContestRecord;
 }
 
 export interface CardMemoryVariantRecord {
@@ -323,6 +369,8 @@ export interface CardRecord {
   causal_claim_ids: string[];
   review_status: ReviewStatus;
   requires_memory_tags?: string[];
+  // At least one of these tags must be present (an OR gate for branch cards).
+  requires_any_memory_tags?: string[];
   excludes_memory_tags?: string[];
   requires_pressures?: PressureConditionRecord[];
   memory_variants?: CardMemoryVariantRecord[];

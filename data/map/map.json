@@ -1,0 +1,2073 @@
+{
+  "_doc": "Campaign map state. Each role starts from `base` and applies the `rules` whose `when` holds, in the order they first became true. A `when` condition can test memory tags (all_of_tags / any_of_tags / none_of_tags), cards resolved (`resolved`: all of these card ids), options chosen (`chose`: any of these option ids), or `any_of` a list of such conditions. Rules may `set` region control, mark regions `contested`, raise `devastate` levels (0-3), and drop `markers` at named cities.",
+  "factions": {
+    "habsburg": {
+      "name": "Austrian Habsburgs",
+      "color": "#c39a3e"
+    },
+    "spain": {
+      "name": "Spain",
+      "color": "#9a4b2c"
+    },
+    "bavaria": {
+      "name": "Bavaria & the League",
+      "color": "#4f6fa0"
+    },
+    "ecclesiastical": {
+      "name": "Catholic prince-bishops",
+      "color": "#8a6fa8"
+    },
+    "bohemian_estates": {
+      "name": "Bohemian Confederation",
+      "color": "#c0464b"
+    },
+    "palatinate": {
+      "name": "The Palatinate",
+      "color": "#2e7d6b"
+    },
+    "saxony": {
+      "name": "Electoral Saxony",
+      "color": "#a9ae45"
+    },
+    "protestant": {
+      "name": "Protestant princes",
+      "color": "#86a07a"
+    },
+    "wallenstein": {
+      "name": "Wallenstein",
+      "color": "#5b4636"
+    },
+    "denmark": {
+      "name": "Denmark",
+      "color": "#b4607e"
+    },
+    "sweden": {
+      "name": "Sweden",
+      "color": "#1f4e79"
+    },
+    "france": {
+      "name": "France",
+      "color": "#6d7f99"
+    },
+    "dutch": {
+      "name": "Dutch Republic",
+      "color": "#d98a35"
+    },
+    "transylvania": {
+      "name": "Transylvania",
+      "color": "#7c8f3a"
+    },
+    "ottoman": {
+      "name": "Ottoman Empire",
+      "color": "#8d8676"
+    },
+    "poland": {
+      "name": "Poland-Lithuania",
+      "color": "#a8898c"
+    },
+    "venice": {
+      "name": "Venice",
+      "color": "#b38f7a"
+    },
+    "swiss": {
+      "name": "Swiss Confederation",
+      "color": "#a39b84"
+    },
+    "neutral": {
+      "name": "Neutral states",
+      "color": "#b9ad92"
+    }
+  },
+  "roles": {
+    "role_ferdinand_ii": {
+      "start_label": "1617",
+      "base": {
+        "bohemia": "habsburg",
+        "moravia": "habsburg",
+        "silesia": "habsburg",
+        "upper_austria": "habsburg",
+        "lower_austria": "habsburg",
+        "inner_austria": "habsburg",
+        "tyrol": "habsburg",
+        "salzburg": "ecclesiastical",
+        "bavaria": "bavaria",
+        "upper_palatinate": "palatinate",
+        "franconia": "ecclesiastical",
+        "lower_palatinate": "palatinate",
+        "rhine_electorates": "ecclesiastical",
+        "cologne_westphalia": "ecclesiastical",
+        "hesse": "protestant",
+        "wurttemberg": "protestant",
+        "saxony": "saxony",
+        "thuringia": "protestant",
+        "magdeburg": "protestant",
+        "brandenburg": "protestant",
+        "lower_saxony": "protestant",
+        "mecklenburg": "protestant",
+        "pomerania": "protestant",
+        "holstein": "denmark",
+        "alsace": "habsburg",
+        "lorraine": "neutral",
+        "franche_comte": "spain",
+        "spanish_netherlands": "spain",
+        "dutch_republic": "dutch",
+        "denmark": "denmark",
+        "sweden": "sweden",
+        "ducal_prussia": "protestant",
+        "poland": "poland",
+        "royal_hungary": "habsburg",
+        "transylvania": "transylvania",
+        "ottoman_hungary": "ottoman",
+        "switzerland": "swiss",
+        "milan": "spain",
+        "mantua": "neutral",
+        "venice": "venice",
+        "italy": "neutral",
+        "france": "france"
+      },
+      "rules": [
+        {
+          "id": "f_defenestration",
+          "when": {
+            "resolved": [
+              "card_1618_prague_defenestration"
+            ]
+          },
+          "note": "The Bohemian estates seize Prague and raise an army.",
+          "set": {
+            "bohemia": "bohemian_estates"
+          },
+          "markers": [
+            {
+              "at": "prague",
+              "kind": "revolt",
+              "label": "Defenestration"
+            }
+          ]
+        },
+        {
+          "id": "f_compromise",
+          "when": {
+            "all_of_tags": [
+              "bohemian_compromise"
+            ]
+          },
+          "note": "The Prague Compromise: Bohemia returns to obedience under the Letter of Majesty.",
+          "set": {
+            "bohemia": "habsburg"
+          },
+          "markers": [
+            {
+              "at": "prague",
+              "kind": "treaty",
+              "label": "Prague Compromise"
+            }
+          ]
+        },
+        {
+          "id": "f_confederation",
+          "when": {
+            "resolved": [
+              "card_1619_imperial_election"
+            ],
+            "none_of_tags": [
+              "bohemian_compromise"
+            ]
+          },
+          "note": "Moravia and Silesia join the Bohemian Confederation; the Upper Austrian estates stand with them. Frederick of the Palatinate is crowned in Prague.",
+          "set": {
+            "bohemia": "palatinate",
+            "moravia": "bohemian_estates",
+            "silesia": "bohemian_estates"
+          },
+          "contested": [
+            "upper_austria"
+          ],
+          "markers": [
+            {
+              "at": "prague",
+              "kind": "treaty",
+              "label": "Frederick crowned"
+            }
+          ]
+        },
+        {
+          "id": "f_bethlen",
+          "when": {
+            "resolved": [
+              "card_1619_frankfurt_coronation"
+            ],
+            "none_of_tags": [
+              "bohemian_compromise"
+            ]
+          },
+          "note": "Bethlen Gábor of Transylvania overruns Upper Hungary and marches on Pressburg.",
+          "contested": [
+            "royal_hungary"
+          ],
+          "markers": [
+            {
+              "at": "pressburg",
+              "kind": "army",
+              "label": "Bethlen"
+            }
+          ]
+        },
+        {
+          "id": "f_upper_austria_pawned",
+          "when": {
+            "any_of_tags": [
+              "bavarian_dependence_high",
+              "bavarian_dependence_medium"
+            ]
+          },
+          "note": "Maximilian's army occupies Upper Austria, held in pawn for the League's costs.",
+          "set": {
+            "upper_austria": "bavaria"
+          }
+        },
+        {
+          "id": "f_white_mountain",
+          "when": {
+            "resolved": [
+              "card_1620_white_mountain_aftermath"
+            ]
+          },
+          "note": "White Mountain: the Bohemian army is broken outside Prague. Bohemia, Moravia and Silesia return to Habsburg rule.",
+          "set": {
+            "bohemia": "habsburg",
+            "moravia": "habsburg",
+            "silesia": "habsburg",
+            "royal_hungary": "habsburg"
+          },
+          "devastate": {
+            "bohemia": 1
+          },
+          "markers": [
+            {
+              "at": "prague",
+              "kind": "battle",
+              "label": "White Mountain"
+            }
+          ]
+        },
+        {
+          "id": "f_spinola",
+          "when": {
+            "any_of_tags": [
+              "spanish_coordination_visible",
+              "spanish_coordination_quiet"
+            ]
+          },
+          "note": "Spinola's tercios cross into the Lower Palatinate from the Netherlands.",
+          "set": {
+            "lower_palatinate": "spain"
+          },
+          "devastate": {
+            "lower_palatinate": 1
+          },
+          "markers": [
+            {
+              "at": "mainz",
+              "kind": "army",
+              "label": "Spinola"
+            }
+          ]
+        },
+        {
+          "id": "f_tilly_rhine",
+          "when": {
+            "resolved": [
+              "card_1622_palatine_settlement"
+            ]
+          },
+          "note": "Tilly takes Heidelberg; the Palatinate east of the Rhine falls to the League.",
+          "set": {
+            "lower_palatinate": "bavaria"
+          },
+          "devastate": {
+            "lower_palatinate": 2
+          },
+          "markers": [
+            {
+              "at": "heidelberg",
+              "kind": "sack",
+              "label": "Heidelberg falls"
+            },
+            {
+              "at": "wimpfen",
+              "kind": "battle",
+              "label": "Wimpfen"
+            }
+          ]
+        },
+        {
+          "id": "f_upper_palatinate",
+          "when": {
+            "resolved": [
+              "card_1623_electoral_transfer"
+            ]
+          },
+          "note": "The Upper Palatinate passes to Maximilian of Bavaria.",
+          "set": {
+            "upper_palatinate": "bavaria"
+          },
+          "markers": [
+            {
+              "at": "regensburg",
+              "kind": "treaty",
+              "label": "Electorate transferred"
+            }
+          ]
+        },
+        {
+          "id": "f_danish_war",
+          "when": {
+            "resolved": [
+              "card_1625_lower_saxon_neutrality"
+            ],
+            "none_of_tags": [
+              "lower_saxon_neutrality_recognized"
+            ]
+          },
+          "note": "Christian IV of Denmark leads the Lower Saxon Circle into the war.",
+          "set": {
+            "lower_saxony": "denmark"
+          },
+          "contested": [
+            "lower_saxony"
+          ],
+          "markers": [
+            {
+              "at": "wolfenbuttel",
+              "kind": "army",
+              "label": "Christian IV"
+            }
+          ]
+        },
+        {
+          "id": "f_lutter",
+          "when": {
+            "resolved": [
+              "card_1627_palatine_peace_opening"
+            ],
+            "none_of_tags": [
+              "lower_saxon_neutrality_recognized"
+            ]
+          },
+          "note": "Tilly routs the Danes at Lutter; the League and Wallenstein sweep north to the Baltic.",
+          "set": {
+            "lower_saxony": "bavaria"
+          },
+          "devastate": {
+            "lower_saxony": 1
+          },
+          "markers": [
+            {
+              "at": "lutter",
+              "kind": "battle",
+              "label": "Lutter"
+            },
+            {
+              "at": "dessau",
+              "kind": "battle",
+              "label": "Dessau Bridge"
+            }
+          ]
+        },
+        {
+          "id": "f_wallenstein_north",
+          "when": {
+            "all_of_tags": [
+              "wallenstein_empowered"
+            ],
+            "resolved": [
+              "card_1627_restoration_mandates"
+            ]
+          },
+          "note": "Wallenstein's army occupies Pomerania, Holstein and the Baltic coast.",
+          "set": {
+            "pomerania": "wallenstein",
+            "holstein": "wallenstein",
+            "mecklenburg": "wallenstein"
+          },
+          "devastate": {
+            "pomerania": 1
+          },
+          "markers": [
+            {
+              "at": "stralsund",
+              "kind": "siege",
+              "label": "Stralsund"
+            }
+          ]
+        },
+        {
+          "id": "f_mecklenburg",
+          "when": {
+            "any_of_tags": [
+              "mecklenburg_to_wallenstein",
+              "mecklenburg_admin_only"
+            ]
+          },
+          "note": "Mecklenburg is handed to Wallenstein.",
+          "set": {
+            "mecklenburg": "wallenstein"
+          },
+          "markers": [
+            {
+              "at": "gustrow",
+              "kind": "treaty",
+              "label": "Duke of Mecklenburg"
+            }
+          ]
+        },
+        {
+          "id": "f_lubeck",
+          "when": {
+            "resolved": [
+              "card_1629_lubeck_peace"
+            ]
+          },
+          "note": "The Peace of Lübeck: Denmark recovers its lands and leaves the war. Upper Austria returns to the emperor.",
+          "set": {
+            "holstein": "denmark",
+            "upper_austria": "habsburg"
+          },
+          "markers": [
+            {
+              "at": "lubeck",
+              "kind": "treaty",
+              "label": "Peace of Lübeck"
+            }
+          ]
+        },
+        {
+          "id": "f_edict",
+          "when": {
+            "all_of_tags": [
+              "restitution_edict_issued"
+            ]
+          },
+          "note": "The Edict of Restitution: commissioners reclaim Magdeburg and the north German church lands.",
+          "set": {
+            "magdeburg": "ecclesiastical"
+          },
+          "contested": [
+            "wurttemberg",
+            "brandenburg"
+          ]
+        },
+        {
+          "id": "f_sweden_lands",
+          "when": {
+            "any_of": [
+              {
+                "resolved": [
+                  "card_1631_intervention_crisis"
+                ]
+              },
+              {
+                "resolved": [
+                  "card_1631_breitenfeld"
+                ]
+              },
+              {
+                "resolved": [
+                  "card_1632_recall_wallenstein"
+                ]
+              }
+            ],
+            "none_of_tags": [
+              "bohemian_compromise"
+            ]
+          },
+          "note": "Gustavus Adolphus lands in Pomerania.",
+          "set": {
+            "pomerania": "sweden",
+            "mecklenburg": "sweden"
+          },
+          "markers": [
+            {
+              "at": "peenemunde",
+              "kind": "army",
+              "label": "Swedish landing"
+            }
+          ]
+        },
+        {
+          "id": "f_magdeburg_sack",
+          "when": {
+            "all_of_tags": [
+              "restitution_edict_issued",
+              "leipzig_rejected"
+            ]
+          },
+          "note": "Tilly's army storms and burns Magdeburg; twenty thousand die.",
+          "devastate": {
+            "magdeburg": 3
+          },
+          "markers": [
+            {
+              "at": "magdeburg",
+              "kind": "sack",
+              "label": "Magdeburg burned"
+            }
+          ]
+        },
+        {
+          "id": "f_breitenfeld_lost",
+          "when": {
+            "any_of": [
+              {
+                "all_of_tags": [
+                  "breitenfeld_lost"
+                ]
+              },
+              {
+                "resolved": [
+                  "card_1632_recall_wallenstein"
+                ],
+                "none_of_tags": [
+                  "breitenfeld_fought"
+                ]
+              },
+              {
+                "all_of_tags": [
+                  "tilly_defensive"
+                ]
+              },
+              {
+                "all_of_tags": [
+                  "swedish_talks_1631"
+                ]
+              }
+            ]
+          },
+          "note": "The Swedes and Saxons sweep south after Breitenfeld into Franconia, the Rhineland and Bavaria.",
+          "set": {
+            "franconia": "sweden",
+            "rhine_electorates": "sweden",
+            "magdeburg": "sweden",
+            "thuringia": "sweden",
+            "brandenburg": "sweden"
+          },
+          "contested": [
+            "bavaria"
+          ],
+          "devastate": {
+            "franconia": 2,
+            "bavaria": 2,
+            "thuringia": 1
+          },
+          "markers": [
+            {
+              "at": "leipzig",
+              "kind": "battle",
+              "label": "Breitenfeld"
+            },
+            {
+              "at": "mainz",
+              "kind": "army",
+              "label": "Gustavus at Mainz"
+            }
+          ]
+        },
+        {
+          "id": "f_breitenfeld_won",
+          "when": {
+            "all_of_tags": [
+              "breitenfeld_won"
+            ]
+          },
+          "note": "Breitenfeld: Tilly's tercios hold and the Swedes fall back on the Baltic.",
+          "set": {
+            "saxony": "saxony"
+          },
+          "markers": [
+            {
+              "at": "leipzig",
+              "kind": "battle",
+              "label": "Breitenfeld — imperial victory"
+            }
+          ]
+        },
+        {
+          "id": "f_pursue",
+          "when": {
+            "all_of_tags": [
+              "pursue_to_baltic"
+            ]
+          },
+          "note": "Tilly drives the Swedes from Pomerania.",
+          "set": {
+            "pomerania": "habsburg",
+            "mecklenburg": "habsburg"
+          },
+          "devastate": {
+            "pomerania": 2
+          },
+          "markers": [
+            {
+              "at": "stettin",
+              "kind": "siege",
+              "label": "Stettin"
+            }
+          ]
+        },
+        {
+          "id": "f_punish_saxony",
+          "when": {
+            "all_of_tags": [
+              "punish_saxony"
+            ]
+          },
+          "note": "League regiments quarter in Saxony.",
+          "set": {
+            "saxony": "bavaria"
+          },
+          "devastate": {
+            "saxony": 1
+          }
+        },
+        {
+          "id": "f_swedish_peace",
+          "when": {
+            "all_of_tags": [
+              "swedish_peace_pomerania"
+            ]
+          },
+          "note": "Sweden keeps Stralsund and a Pomeranian foothold by treaty.",
+          "markers": [
+            {
+              "at": "stralsund",
+              "kind": "treaty",
+              "label": "Swedish foothold"
+            }
+          ]
+        },
+        {
+          "id": "f_alsace_concession",
+          "when": {
+            "all_of_tags": [
+              "alsace_concession"
+            ]
+          },
+          "note": "Alsace and Lorraine pass under French protection.",
+          "set": {
+            "alsace": "france",
+            "lorraine": "france"
+          }
+        },
+        {
+          "id": "f_spanish_axis",
+          "when": {
+            "all_of_tags": [
+              "spanish_axis_1633"
+            ]
+          },
+          "note": "France invades Lorraine; Spanish and imperial armies gather on the Rhine.",
+          "set": {
+            "lorraine": "france"
+          },
+          "contested": [
+            "alsace"
+          ]
+        },
+        {
+          "id": "f_lutzen",
+          "when": {
+            "resolved": [
+              "card_1633_wallenstein_peace"
+            ]
+          },
+          "note": "Lützen: Gustavus Adolphus falls in the fog; Wallenstein withdraws to Bohemia.",
+          "markers": [
+            {
+              "at": "lutzen",
+              "kind": "battle",
+              "label": "Lützen"
+            }
+          ]
+        },
+        {
+          "id": "f_eger",
+          "when": {
+            "all_of_tags": [
+              "wallenstein_removed_by_force"
+            ]
+          },
+          "note": "Wallenstein is murdered at Eger by his own officers.",
+          "markers": [
+            {
+              "at": "eger",
+              "kind": "sack",
+              "label": "Wallenstein murdered"
+            }
+          ]
+        },
+        {
+          "id": "f_nordlingen",
+          "when": {
+            "resolved": [
+              "card_1635_prague_peace"
+            ],
+            "none_of_tags": [
+              "breitenfeld_won"
+            ]
+          },
+          "note": "Nördlingen: the Swedish army is destroyed; the south is cleared and the Swedes pushed back to the north.",
+          "set": {
+            "franconia": "ecclesiastical",
+            "rhine_electorates": "ecclesiastical",
+            "thuringia": "protestant",
+            "magdeburg": "saxony",
+            "brandenburg": "protestant"
+          },
+          "devastate": {
+            "wurttemberg": 2
+          },
+          "markers": [
+            {
+              "at": "nordlingen",
+              "kind": "battle",
+              "label": "Nördlingen"
+            }
+          ]
+        },
+        {
+          "id": "f_prague_peace",
+          "when": {
+            "resolved": [
+              "card_1635_prague_peace"
+            ]
+          },
+          "note": "The Peace of Prague: Saxony and most Lutheran princes return to the emperor.",
+          "markers": [
+            {
+              "at": "prague",
+              "kind": "treaty",
+              "label": "Peace of Prague"
+            }
+          ]
+        },
+        {
+          "id": "f_france_enters",
+          "when": {
+            "resolved": [
+              "card_1635_prague_peace"
+            ],
+            "none_of_tags": [
+              "alsace_concession",
+              "bohemian_compromise"
+            ]
+          },
+          "note": "France declares war on Spain and sends armies into Alsace and Lorraine.",
+          "set": {
+            "lorraine": "france"
+          },
+          "contested": [
+            "alsace"
+          ],
+          "markers": [
+            {
+              "at": "breisach",
+              "kind": "siege",
+              "label": "Breisach"
+            }
+          ]
+        },
+        {
+          "id": "f_hessen",
+          "when": {
+            "all_of_tags": [
+              "hessen_lost"
+            ]
+          },
+          "note": "Hesse-Kassel holds out with French and Swedish money.",
+          "contested": [
+            "hesse"
+          ]
+        },
+        {
+          "id": "f_onate",
+          "when": {
+            "all_of_tags": [
+              "onate_honored"
+            ]
+          },
+          "note": "Alsace passes to Spain under the Oñate compact; the Spanish Road runs open.",
+          "set": {
+            "alsace": "spain"
+          },
+          "markers": [
+            {
+              "at": "mainz",
+              "kind": "army",
+              "label": "Spanish Road"
+            }
+          ]
+        },
+        {
+          "id": "f_passage",
+          "when": {
+            "all_of_tags": [
+              "spanish_passage_only"
+            ]
+          },
+          "note": "Spanish columns march through the Rhineland to Flanders.",
+          "markers": [
+            {
+              "at": "mainz",
+              "kind": "army",
+              "label": "Spanish Road"
+            }
+          ]
+        },
+        {
+          "id": "f_league_rhine",
+          "when": {
+            "all_of_tags": [
+              "bavarian_alignment"
+            ]
+          },
+          "note": "League garrisons settle along the Palatine border.",
+          "contested": [
+            "lower_palatinate"
+          ]
+        },
+        {
+          "id": "f_peasants",
+          "when": {
+            "all_of_tags": [
+              "hereditary_recatholicization"
+            ]
+          },
+          "note": "The Upper Austrian peasants rise against the reform commissions.",
+          "contested": [
+            "upper_austria"
+          ],
+          "devastate": {
+            "upper_austria": 1
+          },
+          "markers": [
+            {
+              "at": "linz",
+              "kind": "revolt",
+              "label": "Peasants' War"
+            }
+          ]
+        },
+        {
+          "id": "f_mantua_army",
+          "when": {
+            "all_of_tags": [
+              "mantua_army"
+            ]
+          },
+          "note": "An imperial army takes and sacks Mantua.",
+          "set": {
+            "mantua": "habsburg"
+          },
+          "devastate": {
+            "mantua": 2
+          },
+          "markers": [
+            {
+              "at": "mantua",
+              "kind": "sack",
+              "label": "Mantua sacked"
+            }
+          ]
+        },
+        {
+          "id": "f_mantua_nevers",
+          "when": {
+            "all_of_tags": [
+              "mantua_nevers"
+            ]
+          },
+          "note": "The Duke of Nevers is invested with Mantua.",
+          "set": {
+            "mantua": "france"
+          }
+        },
+        {
+          "id": "f_mantua_seq",
+          "when": {
+            "all_of_tags": [
+              "mantua_sequestered"
+            ]
+          },
+          "note": "Imperial commissioners hold Mantua pending judgement.",
+          "set": {
+            "mantua": "habsburg"
+          },
+          "contested": [
+            "mantua"
+          ]
+        },
+        {
+          "id": "f_garrison_pomerania",
+          "when": {
+            "all_of_tags": [
+              "pomerania_garrisoned"
+            ]
+          },
+          "note": "Imperial regiments garrison the Pomeranian ports.",
+          "set": {
+            "pomerania": "habsburg"
+          }
+        },
+        {
+          "id": "f_swede_lands_alt",
+          "when": {
+            "all_of_tags": [
+              "swedish_landing_alt"
+            ]
+          },
+          "note": "A Swedish army lands at Peenemünde.",
+          "set": {
+            "pomerania": "sweden"
+          },
+          "markers": [
+            {
+              "at": "peenemunde",
+              "kind": "army",
+              "label": "Swedish landing"
+            }
+          ]
+        },
+        {
+          "id": "f_swede_home",
+          "when": {
+            "all_of_tags": [
+              "swede_stays_home"
+            ]
+          },
+          "note": "Gustavus turns east, toward Riga and the Poles.",
+          "markers": [
+            {
+              "at": "konigsberg",
+              "kind": "army",
+              "label": "Gustavus turns east"
+            }
+          ]
+        },
+        {
+          "id": "f_alt_war",
+          "when": {
+            "any_of_tags": [
+              "alt_wallenstein_hired",
+              "alt_league_army"
+            ]
+          },
+          "note": "War comes to the Baltic coast after all.",
+          "contested": [
+            "mecklenburg",
+            "brandenburg"
+          ],
+          "devastate": {
+            "pomerania": 1
+          }
+        },
+        {
+          "id": "f_alt_terms",
+          "when": {
+            "all_of_tags": [
+              "alt_swedish_terms"
+            ]
+          },
+          "note": "Sweden keeps western Pomerania by treaty.",
+          "markers": [
+            {
+              "at": "stettin",
+              "kind": "treaty",
+              "label": "Swedish terms"
+            }
+          ]
+        }
+      ]
+    },
+    "role_frederick_v": {
+      "start_label": "1619",
+      "base": {
+        "bohemia": "bohemian_estates",
+        "moravia": "bohemian_estates",
+        "silesia": "bohemian_estates",
+        "upper_austria": "habsburg",
+        "lower_austria": "habsburg",
+        "inner_austria": "habsburg",
+        "tyrol": "habsburg",
+        "salzburg": "ecclesiastical",
+        "bavaria": "bavaria",
+        "upper_palatinate": "palatinate",
+        "franconia": "ecclesiastical",
+        "lower_palatinate": "palatinate",
+        "rhine_electorates": "ecclesiastical",
+        "cologne_westphalia": "ecclesiastical",
+        "hesse": "protestant",
+        "wurttemberg": "protestant",
+        "saxony": "saxony",
+        "thuringia": "protestant",
+        "magdeburg": "protestant",
+        "brandenburg": "protestant",
+        "lower_saxony": "protestant",
+        "mecklenburg": "protestant",
+        "pomerania": "protestant",
+        "holstein": "denmark",
+        "alsace": "habsburg",
+        "lorraine": "neutral",
+        "franche_comte": "spain",
+        "spanish_netherlands": "spain",
+        "dutch_republic": "dutch",
+        "denmark": "denmark",
+        "sweden": "sweden",
+        "ducal_prussia": "protestant",
+        "poland": "poland",
+        "royal_hungary": "habsburg",
+        "transylvania": "transylvania",
+        "ottoman_hungary": "ottoman",
+        "switzerland": "swiss",
+        "milan": "spain",
+        "mantua": "neutral",
+        "venice": "venice",
+        "italy": "neutral",
+        "france": "france"
+      },
+      "rules": [
+        {
+          "id": "p_upper_austria",
+          "when": {
+            "resolved": [
+              "card_fred_crown_offer"
+            ]
+          },
+          "note": "The Upper Austrian estates make common cause with Bohemia.",
+          "contested": [
+            "upper_austria"
+          ]
+        },
+        {
+          "id": "p_crowned",
+          "when": {
+            "all_of_tags": [
+              "bohemian_crown_accepted"
+            ]
+          },
+          "note": "You are crowned King of Bohemia in St. Vitus Cathedral.",
+          "set": {
+            "bohemia": "palatinate",
+            "moravia": "palatinate",
+            "silesia": "palatinate"
+          },
+          "markers": [
+            {
+              "at": "prague",
+              "kind": "treaty",
+              "label": "Crowned in Prague"
+            }
+          ]
+        },
+        {
+          "id": "p_bethlen",
+          "when": {
+            "all_of_tags": [
+              "bethlen_alliance"
+            ]
+          },
+          "note": "Bethlen Gábor overruns Upper Hungary as your ally.",
+          "set": {
+            "royal_hungary": "transylvania"
+          },
+          "contested": [
+            "royal_hungary"
+          ],
+          "markers": [
+            {
+              "at": "pressburg",
+              "kind": "army",
+              "label": "Bethlen"
+            }
+          ]
+        },
+        {
+          "id": "p_bavaria_austria",
+          "when": {
+            "resolved": [
+              "card_fred_estates"
+            ],
+            "none_of_tags": [
+              "crown_declined"
+            ]
+          },
+          "note": "Maximilian's army occupies Upper Austria and crushes its estates.",
+          "set": {
+            "upper_austria": "bavaria"
+          }
+        },
+        {
+          "id": "p_spinola",
+          "when": {
+            "all_of_tags": [
+              "palatinate_left_exposed"
+            ]
+          },
+          "note": "Spinola invades the Lower Palatinate from the Netherlands.",
+          "set": {
+            "lower_palatinate": "spain"
+          },
+          "devastate": {
+            "lower_palatinate": 1
+          },
+          "markers": [
+            {
+              "at": "mainz",
+              "kind": "army",
+              "label": "Spinola"
+            }
+          ]
+        },
+        {
+          "id": "p_spinola_held",
+          "when": {
+            "chose": [
+              "opt_fred_defend_palatinate"
+            ]
+          },
+          "note": "Your troops race west to meet Spinola on the Rhine.",
+          "contested": [
+            "lower_palatinate"
+          ],
+          "markers": [
+            {
+              "at": "mainz",
+              "kind": "army",
+              "label": "Spinola"
+            }
+          ]
+        },
+        {
+          "id": "p_wm_lost",
+          "when": {
+            "all_of_tags": [
+              "white_mountain_lost"
+            ]
+          },
+          "note": "White Mountain: your army is broken in an hour. Bohemia, Moravia and Silesia fall to the emperor.",
+          "set": {
+            "bohemia": "habsburg",
+            "moravia": "habsburg",
+            "silesia": "habsburg",
+            "upper_austria": "bavaria"
+          },
+          "devastate": {
+            "bohemia": 1
+          },
+          "markers": [
+            {
+              "at": "prague",
+              "kind": "battle",
+              "label": "White Mountain"
+            }
+          ]
+        },
+        {
+          "id": "p_wm_terms",
+          "when": {
+            "all_of_tags": [
+              "sought_terms_early"
+            ]
+          },
+          "note": "You treat for terms on the eve of battle; Bohemia passes back to the emperor.",
+          "set": {
+            "bohemia": "habsburg",
+            "moravia": "habsburg",
+            "silesia": "habsburg"
+          }
+        },
+        {
+          "id": "p_wm_won",
+          "when": {
+            "all_of_tags": [
+              "white_mountain_won"
+            ]
+          },
+          "note": "White Mountain: the imperial army is broken and falls back from Prague.",
+          "devastate": {
+            "bohemia": 1
+          },
+          "markers": [
+            {
+              "at": "prague",
+              "kind": "battle",
+              "label": "White Mountain — victory"
+            }
+          ]
+        },
+        {
+          "id": "p_wm_draw",
+          "when": {
+            "all_of_tags": [
+              "white_mountain_stalemate"
+            ]
+          },
+          "note": "White Mountain ends in a bloody draw; both armies go into winter quarters.",
+          "devastate": {
+            "bohemia": 1
+          },
+          "markers": [
+            {
+              "at": "prague",
+              "kind": "battle",
+              "label": "White Mountain — stalemate"
+            }
+          ]
+        },
+        {
+          "id": "p_prague_held",
+          "when": {
+            "all_of_tags": [
+              "prague_held"
+            ]
+          },
+          "note": "Prague withstands a winter siege.",
+          "devastate": {
+            "bohemia": 1
+          },
+          "markers": [
+            {
+              "at": "prague",
+              "kind": "siege",
+              "label": "Prague holds"
+            }
+          ]
+        },
+        {
+          "id": "p_upper_palatinate",
+          "when": {
+            "resolved": [
+              "card_fred_ban"
+            ]
+          },
+          "note": "Under the imperial ban, Maximilian occupies the Upper Palatinate.",
+          "set": {
+            "upper_palatinate": "bavaria"
+          },
+          "markers": [
+            {
+              "at": "amberg",
+              "kind": "army",
+              "label": "Bavarian occupation"
+            }
+          ]
+        },
+        {
+          "id": "p_heidelberg",
+          "when": {
+            "resolved": [
+              "card_fred_heidelberg"
+            ]
+          },
+          "note": "Tilly storms Heidelberg; the Palatine library is carried off to Rome.",
+          "set": {
+            "lower_palatinate": "bavaria"
+          },
+          "devastate": {
+            "lower_palatinate": 2
+          },
+          "markers": [
+            {
+              "at": "heidelberg",
+              "kind": "sack",
+              "label": "Heidelberg falls"
+            }
+          ]
+        },
+        {
+          "id": "p_rhine_war",
+          "when": {
+            "all_of_tags": [
+              "rhine_war_continues"
+            ]
+          },
+          "note": "Mansfeld and Christian of Brunswick fight for the Palatinate — and live off it.",
+          "devastate": {
+            "lower_palatinate": 2,
+            "hesse": 1
+          },
+          "markers": [
+            {
+              "at": "wimpfen",
+              "kind": "battle",
+              "label": "Wimpfen"
+            },
+            {
+              "at": "stadtlohn",
+              "kind": "battle",
+              "label": "Stadtlohn"
+            }
+          ]
+        },
+        {
+          "id": "p_transfer",
+          "when": {
+            "all_of_tags": [
+              "electorate_lost"
+            ]
+          },
+          "note": "Your electoral dignity is transferred to Maximilian of Bavaria.",
+          "markers": [
+            {
+              "at": "regensburg",
+              "kind": "treaty",
+              "label": "Electorate to Bavaria"
+            }
+          ]
+        },
+        {
+          "id": "p_spanish_terms",
+          "when": {
+            "all_of_tags": [
+              "crown_relinquished_early"
+            ]
+          },
+          "note": "You renounce Bohemia; Spain restores the Lower Palatinate.",
+          "set": {
+            "lower_palatinate": "palatinate"
+          }
+        },
+        {
+          "id": "p_danish",
+          "when": {
+            "resolved": [
+              "card_fred_danish"
+            ]
+          },
+          "note": "Christian IV of Denmark enters the war — and is routed at Lutter.",
+          "contested": [
+            "lower_saxony"
+          ],
+          "markers": [
+            {
+              "at": "lutter",
+              "kind": "battle",
+              "label": "Lutter"
+            }
+          ]
+        },
+        {
+          "id": "p_partial",
+          "when": {
+            "all_of_tags": [
+              "took_partial_restoration"
+            ]
+          },
+          "note": "A partial restoration returns part of the Lower Palatinate.",
+          "set": {
+            "lower_palatinate": "palatinate"
+          },
+          "contested": [
+            "lower_palatinate"
+          ]
+        },
+        {
+          "id": "p_sweden",
+          "when": {
+            "resolved": [
+              "card_fred_swedish"
+            ]
+          },
+          "note": "Gustavus Adolphus sweeps south from Pomerania after Breitenfeld.",
+          "set": {
+            "pomerania": "sweden",
+            "franconia": "sweden",
+            "rhine_electorates": "sweden"
+          },
+          "devastate": {
+            "franconia": 1,
+            "magdeburg": 3
+          },
+          "markers": [
+            {
+              "at": "peenemunde",
+              "kind": "army",
+              "label": "Swedish landing"
+            },
+            {
+              "at": "magdeburg",
+              "kind": "sack",
+              "label": "Magdeburg burned"
+            },
+            {
+              "at": "leipzig",
+              "kind": "battle",
+              "label": "Breitenfeld"
+            }
+          ]
+        },
+        {
+          "id": "p_client",
+          "when": {
+            "all_of_tags": [
+              "gustavus_client"
+            ]
+          },
+          "note": "Swedish troops reoccupy the Lower Palatinate in your name.",
+          "set": {
+            "lower_palatinate": "sweden"
+          }
+        },
+        {
+          "id": "p_death",
+          "when": {
+            "resolved": [
+              "card_fred_death"
+            ]
+          },
+          "note": "You die of fever at Mainz.",
+          "markers": [
+            {
+              "at": "mainz",
+              "kind": "treaty",
+              "label": "Death at Mainz"
+            },
+            {
+              "at": "lutzen",
+              "kind": "battle",
+              "label": "Lützen"
+            }
+          ]
+        },
+        {
+          "id": "p_union_army",
+          "when": {
+            "any_of_tags": [
+              "union_mobilized",
+              "union_renewed"
+            ]
+          },
+          "note": "The Union's army musters on the Neckar.",
+          "markers": [
+            {
+              "at": "heidelberg",
+              "kind": "army",
+              "label": "Union army"
+            }
+          ]
+        },
+        {
+          "id": "p_ulm",
+          "when": {
+            "any_of_tags": [
+              "ulm_signed",
+              "ulm_guarantees"
+            ]
+          },
+          "note": "The Treaty of Ulm: Union and League agree not to fight each other.",
+          "markers": [
+            {
+              "at": "ulm",
+              "kind": "treaty",
+              "label": "Treaty of Ulm"
+            }
+          ]
+        },
+        {
+          "id": "p_bohemia_survives",
+          "when": {
+            "all_of_tags": [
+              "bohemia_survives_1620"
+            ]
+          },
+          "note": "The relief of Prague: the Bohemian revolt survives the winter.",
+          "markers": [
+            {
+              "at": "prague",
+              "kind": "siege",
+              "label": "Prague relieved"
+            }
+          ]
+        },
+        {
+          "id": "p_bohemia_falls",
+          "when": {
+            "resolved": [
+              "card_fred_alt_bohemia_falls"
+            ],
+            "none_of_tags": [
+              "bohemia_survives_1620"
+            ]
+          },
+          "note": "White Mountain: the Bohemian army is broken without you.",
+          "set": {
+            "bohemia": "habsburg",
+            "moravia": "habsburg",
+            "silesia": "habsburg",
+            "upper_austria": "bavaria"
+          },
+          "devastate": {
+            "bohemia": 1
+          },
+          "markers": [
+            {
+              "at": "prague",
+              "kind": "battle",
+              "label": "White Mountain"
+            }
+          ]
+        },
+        {
+          "id": "p_passage",
+          "when": {
+            "all_of_tags": [
+              "spanish_passage_granted"
+            ]
+          },
+          "note": "Spanish columns march down your Rhine to Flanders.",
+          "markers": [
+            {
+              "at": "mainz",
+              "kind": "army",
+              "label": "Spanish Road"
+            }
+          ]
+        },
+        {
+          "id": "p_rhine_held",
+          "when": {
+            "all_of_tags": [
+              "rhine_held"
+            ]
+          },
+          "note": "Spinola turns back from the Rhine crossings.",
+          "markers": [
+            {
+              "at": "mainz",
+              "kind": "battle",
+              "label": "Rhine held"
+            }
+          ]
+        },
+        {
+          "id": "p_occupied",
+          "when": {
+            "all_of_tags": [
+              "palatinate_occupied_spain"
+            ]
+          },
+          "note": "Spinola occupies the Lower Palatinate west of the Rhine.",
+          "set": {
+            "lower_palatinate": "spain"
+          },
+          "devastate": {
+            "lower_palatinate": 2
+          },
+          "markers": [
+            {
+              "at": "mainz",
+              "kind": "army",
+              "label": "Spinola"
+            }
+          ]
+        },
+        {
+          "id": "p_ceded",
+          "when": {
+            "all_of_tags": [
+              "upper_palatinate_ceded"
+            ]
+          },
+          "note": "The Upper Palatinate is ceded to Bavaria.",
+          "set": {
+            "upper_palatinate": "bavaria"
+          }
+        },
+        {
+          "id": "p_stripped",
+          "when": {
+            "all_of_tags": [
+              "electorate_stripped"
+            ]
+          },
+          "note": "Your electoral dignity passes to Bavaria.",
+          "markers": [
+            {
+              "at": "regensburg",
+              "kind": "treaty",
+              "label": "Electorate to Bavaria"
+            }
+          ]
+        },
+        {
+          "id": "p_kept",
+          "when": {
+            "all_of_tags": [
+              "electorate_kept"
+            ],
+            "none_of_tags": [
+              "upper_palatinate_ceded"
+            ]
+          },
+          "note": "The electors refuse to strip you.",
+          "markers": [
+            {
+              "at": "regensburg",
+              "kind": "treaty",
+              "label": "Electorate kept"
+            }
+          ]
+        },
+        {
+          "id": "p_lion",
+          "when": {
+            "resolved": [
+              "card_fred_alt_lion"
+            ]
+          },
+          "note": "Gustavus Adolphus sweeps south from Pomerania after Breitenfeld.",
+          "set": {
+            "pomerania": "sweden",
+            "franconia": "sweden"
+          },
+          "devastate": {
+            "magdeburg": 3
+          },
+          "markers": [
+            {
+              "at": "peenemunde",
+              "kind": "army",
+              "label": "Swedish landing"
+            },
+            {
+              "at": "leipzig",
+              "kind": "battle",
+              "label": "Breitenfeld"
+            }
+          ]
+        },
+        {
+          "id": "p_swedish_front",
+          "when": {
+            "all_of_tags": [
+              "joined_sweden_as_elector"
+            ]
+          },
+          "note": "The Rhine becomes a Swedish front.",
+          "contested": [
+            "rhine_electorates",
+            "lower_palatinate"
+          ],
+          "devastate": {
+            "lower_palatinate": 1
+          }
+        },
+        {
+          "id": "p_vienna_terms",
+          "when": {
+            "all_of_tags": [
+              "vienna_terms"
+            ]
+          },
+          "note": "With Bethlen before Vienna, Ferdinand sues for terms.",
+          "contested": [
+            "lower_austria"
+          ],
+          "markers": [
+            {
+              "at": "vienna",
+              "kind": "siege",
+              "label": "Vienna besieged"
+            }
+          ]
+        },
+        {
+          "id": "p_vienna_repulsed",
+          "when": {
+            "all_of_tags": [
+              "vienna_repulsed"
+            ]
+          },
+          "note": "Your army is repulsed before Vienna.",
+          "devastate": {
+            "lower_austria": 1
+          },
+          "markers": [
+            {
+              "at": "vienna",
+              "kind": "battle",
+              "label": "Repulsed at Vienna"
+            }
+          ]
+        },
+        {
+          "id": "p_dutch",
+          "when": {
+            "all_of_tags": [
+              "dutch_alliance_king"
+            ]
+          },
+          "note": "The Dutch Republic joins your war against Spain.",
+          "markers": [
+            {
+              "at": "breda",
+              "kind": "battle",
+              "label": "Siege of Breda"
+            }
+          ]
+        },
+        {
+          "id": "p_crossings",
+          "when": {
+            "all_of_tags": [
+              "rhine_crossings_ceded"
+            ]
+          },
+          "note": "The Rhine crossings of the Palatinate pass to Spain.",
+          "set": {
+            "lower_palatinate": "spain"
+          }
+        },
+        {
+          "id": "p_recognized",
+          "when": {
+            "all_of_tags": [
+              "kingship_recognized"
+            ]
+          },
+          "note": "The electors recognise you as King of Bohemia.",
+          "markers": [
+            {
+              "at": "regensburg",
+              "kind": "treaty",
+              "label": "King and Elector"
+            }
+          ]
+        },
+        {
+          "id": "p_counter_beaten",
+          "when": {
+            "all_of_tags": [
+              "counterstroke_beaten"
+            ]
+          },
+          "note": "The Habsburg counterstroke is turned back on the Eger.",
+          "markers": [
+            {
+              "at": "eger",
+              "kind": "battle",
+              "label": "The Eger line"
+            }
+          ]
+        },
+        {
+          "id": "p_partition",
+          "when": {
+            "all_of_tags": [
+              "partition_peace"
+            ]
+          },
+          "note": "Moravia and Silesia return to the Habsburgs; Bohemia stays yours.",
+          "set": {
+            "moravia": "habsburg",
+            "silesia": "habsburg"
+          },
+          "markers": [
+            {
+              "at": "brunn",
+              "kind": "treaty",
+              "label": "Partition"
+            }
+          ]
+        },
+        {
+          "id": "p_overrun",
+          "when": {
+            "all_of_tags": [
+              "kingdom_overrun"
+            ]
+          },
+          "note": "Bohemia is overrun at last.",
+          "set": {
+            "bohemia": "habsburg",
+            "moravia": "habsburg",
+            "silesia": "habsburg",
+            "lower_palatinate": "bavaria"
+          },
+          "devastate": {
+            "bohemia": 2
+          },
+          "markers": [
+            {
+              "at": "pilsen",
+              "kind": "battle",
+              "label": "Pilsen"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "focus_terms": [
+    [
+      "Upper Palatinate",
+      "upper_palatinate"
+    ],
+    [
+      "Amberg",
+      "upper_palatinate"
+    ],
+    [
+      "Upper Austria",
+      "upper_austria"
+    ],
+    [
+      "Linz",
+      "upper_austria"
+    ],
+    [
+      "Lower Austria",
+      "lower_austria"
+    ],
+    [
+      "Vienna",
+      "lower_austria"
+    ],
+    [
+      "Bohemia",
+      "bohemia"
+    ],
+    [
+      "Prague",
+      "bohemia"
+    ],
+    [
+      "White Mountain",
+      "bohemia"
+    ],
+    [
+      "Moravia",
+      "moravia"
+    ],
+    [
+      "Silesia",
+      "silesia"
+    ],
+    [
+      "Palatinate",
+      "lower_palatinate"
+    ],
+    [
+      "Heidelberg",
+      "lower_palatinate"
+    ],
+    [
+      "Rhine",
+      "lower_palatinate"
+    ],
+    [
+      "Bavaria",
+      "bavaria"
+    ],
+    [
+      "Maximilian",
+      "bavaria"
+    ],
+    [
+      "Munich",
+      "bavaria"
+    ],
+    [
+      "Regensburg",
+      "bavaria"
+    ],
+    [
+      "Saxony",
+      "saxony"
+    ],
+    [
+      "Saxon",
+      "saxony"
+    ],
+    [
+      "John George",
+      "saxony"
+    ],
+    [
+      "Leipzig",
+      "saxony"
+    ],
+    [
+      "Breitenfeld",
+      "saxony"
+    ],
+    [
+      "Lützen",
+      "saxony"
+    ],
+    [
+      "Denmark",
+      "denmark"
+    ],
+    [
+      "Danish",
+      "denmark"
+    ],
+    [
+      "Christian",
+      "denmark"
+    ],
+    [
+      "Lower Saxon",
+      "lower_saxony"
+    ],
+    [
+      "Lutter",
+      "lower_saxony"
+    ],
+    [
+      "Lübeck",
+      "holstein"
+    ],
+    [
+      "Lubeck",
+      "holstein"
+    ],
+    [
+      "Mecklenburg",
+      "mecklenburg"
+    ],
+    [
+      "Pomerania",
+      "pomerania"
+    ],
+    [
+      "Stralsund",
+      "pomerania"
+    ],
+    [
+      "Baltic",
+      "pomerania"
+    ],
+    [
+      "Swed",
+      "sweden"
+    ],
+    [
+      "Gustavus",
+      "sweden"
+    ],
+    [
+      "Magdeburg",
+      "magdeburg"
+    ],
+    [
+      "Brandenburg",
+      "brandenburg"
+    ],
+    [
+      "Hessen",
+      "hesse"
+    ],
+    [
+      "Hesse",
+      "hesse"
+    ],
+    [
+      "Württemberg",
+      "wurttemberg"
+    ],
+    [
+      "Franconia",
+      "franconia"
+    ],
+    [
+      "Mainz",
+      "rhine_electorates"
+    ],
+    [
+      "Cologne",
+      "cologne_westphalia"
+    ],
+    [
+      "Transylvania",
+      "transylvania"
+    ],
+    [
+      "Bethlen",
+      "transylvania"
+    ],
+    [
+      "Hungary",
+      "royal_hungary"
+    ],
+    [
+      "Styria",
+      "inner_austria"
+    ],
+    [
+      "Inner Austria",
+      "inner_austria"
+    ],
+    [
+      "Alsace",
+      "alsace"
+    ],
+    [
+      "Lorraine",
+      "lorraine"
+    ],
+    [
+      "Mantua",
+      "mantua"
+    ],
+    [
+      "Dutch",
+      "dutch_republic"
+    ],
+    [
+      "Spinola",
+      "spanish_netherlands"
+    ],
+    [
+      "Spanish",
+      "spanish_netherlands"
+    ],
+    [
+      "Spain",
+      "spanish_netherlands"
+    ],
+    [
+      "Madrid",
+      "spanish_netherlands"
+    ],
+    [
+      "France",
+      "france"
+    ],
+    [
+      "French",
+      "france"
+    ],
+    [
+      "Richelieu",
+      "france"
+    ],
+    [
+      "Ulm",
+      "wurttemberg"
+    ],
+    [
+      "Nördlingen",
+      "wurttemberg"
+    ],
+    [
+      "Eger",
+      "bohemia"
+    ],
+    [
+      "Frankfurt",
+      "hesse"
+    ]
+  ]
+}
