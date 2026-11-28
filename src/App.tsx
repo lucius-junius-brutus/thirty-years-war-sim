@@ -1044,44 +1044,24 @@ function AftermathPanel({
   );
 }
 
-// Doors opened and closed by a choice. A branch can open or close a whole arc at
-// once, so more than two in one direction are gathered into a single line.
+// When a choice changes what lies ahead, say so without naming what is coming:
+// a sense that history has turned, not a list of future events.
 function DocketLines({ changes }: { changes: GameState["log"][number]["docket_changes"] }) {
-  const added = changes.filter((change) => change.kind === "added");
-  const removed = changes.filter((change) => change.kind === "removed");
-  const lines: { kind: "added" | "removed"; text: string }[] = [];
-  if (added.length > 2) {
-    lines.push({
-      kind: "added",
-      text: `Events history never saw now lie ahead: ${added.map((c) => c.title).join(", ")}.`,
-    });
-  } else {
-    added.forEach((c) =>
-      lines.push({ kind: "added", text: `New ahead: ${c.title} (${c.date_label}).` }),
-    );
+  const opened = changes.some((change) => change.kind === "added");
+  const closed = changes.some((change) => change.kind === "removed");
+  const big = changes.length > 2;
+  let text: string | null = null;
+  if (big && closed) {
+    text = "Here the course of events leaves the road history took. What follows was never written in any chronicle.";
+  } else if (opened && closed) {
+    text = "Some things that were to come will not come now, and others will that would not have.";
+  } else if (opened) {
+    text = "This will have consequences that history did not see.";
+  } else if (closed) {
+    text = "Something that history records will not now come to pass.";
   }
-  if (removed.length > 2) {
-    lines.push({
-      kind: "removed",
-      text: `Now these will not happen as they did in history: ${removed.map((c) => c.title).join(", ")}.`,
-    });
-  } else {
-    removed.forEach((c) =>
-      lines.push({
-        kind: "removed",
-        text: `No longer ahead: ${c.title} (${c.date_label}).`,
-      }),
-    );
-  }
-  return (
-    <>
-      {lines.map((line) => (
-        <p className={line.kind === "added" ? "fork-line opens" : "fork-line closes"} key={line.text}>
-          {line.text}
-        </p>
-      ))}
-    </>
-  );
+  if (!text) return null;
+  return <p className={closed ? "fork-line closes" : "fork-line opens"}>{text}</p>;
 }
 
 function OutcomePanel({
