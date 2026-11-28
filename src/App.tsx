@@ -1,9 +1,10 @@
-import { ClipboardList, RotateCcw, ScrollText, ShieldAlert, X } from "lucide-react";
+import { ClipboardList, Handshake, Landmark, RotateCcw, ScrollText, ShieldAlert, X } from "lucide-react";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { MapPanel } from "./MapPanel";
 import { gameDatabase } from "./data/gameDatabase";
 import type {
   CardContextLinkRecord,
+  CardOptionRecord,
   CardRecord,
   DossierRecord,
 } from "./domain/types";
@@ -20,11 +21,19 @@ import {
   getRole,
   getRoleAxes,
   getRoleThresholds,
+  changePolicy,
+  normalizeState,
+  previewCouncil,
+  promisesBrokenByOption,
+  promisesMadeByOption,
   resolveContest,
+  rulerMustDecide,
+  runCouncil,
   scoreOutcome,
   type GameState,
+  type PromiseNote,
 } from "./game/engine";
-import { cardFocusRegions, latestMapChanges } from "./game/map";
+import { cardFocusRegions, mapChangesSince } from "./game/map";
 import { clearGame, loadGame, saveGame } from "./game/save";
 import { endingTitlesForRole, loadDiscoveredEndings, recordEnding } from "./game/codex";
 import { resolveWoodcut } from "./game/woodcut";
@@ -61,7 +70,10 @@ function App() {
     if (!storage) {
       return createInitialGameState(gameDatabase, defaultRoleId);
     }
-    return loadGame(storage) ?? createInitialGameState(gameDatabase, defaultRoleId);
+    const saved = loadGame(storage);
+    return saved
+      ? normalizeState(gameDatabase, saved)
+      : createInitialGameState(gameDatabase, defaultRoleId);
   });
   const [screen, setScreen] = useState<
     "role-select" | "primer" | "prelude" | "play"
@@ -70,6 +82,10 @@ function App() {
     return storage && loadGame(storage) ? "play" : "role-select";
   });
   const [showAftermath, setShowAftermath] = useState(false);
+  // Where the aftermath being shown began in the log (a council sitting covers
+  // several entries), and which ordinary matter the ruler has taken in hand.
+  const [aftermathFrom, setAftermathFrom] = useState(0);
+  const [inHand, setInHand] = useState<string | null>(null);
   const [dossier, setDossier] = useState<{
     id: string;
     anchorEl: HTMLElement;
@@ -90,6 +106,11 @@ function App() {
   const card = getCurrentCard(gameDatabase, state);
   const outcome = state.completed ? scoreOutcome(gameDatabase, state) : null;
   const latestEntry = state.log.at(-1);
+  const aftermathEntries = state.log.slice(aftermathFrom);
+  const aftermathDelta = sumDeltas(aftermathEntries);
+  const rulerDecides = card
+    ? Boolean(rulerMustDecide(gameDatabase, state, card)) || inHand === card.id
+    : false;
   const [discovered, setDiscovered] = useState(() => loadDiscoveredEndings(getBrowserStorage()));
   const [newEnding, setNewEnding] = useState<string | null>(null);
   useEffect(() => {
@@ -111,15 +132,31 @@ function App() {
     setDossier({ id: dossierId, anchorEl });
   }
 
-  function commitChoice(cardId: string, optionId: string) {
-    const next = chooseOption(gameDatabase, state, cardId, optionId);
+  function commit(next: GameState, from: number) {
     setState(next);
     setDossier(null);
+    setInHand(null);
     const storage = getBrowserStorage();
     if (storage) {
       saveGame(storage, next);
     }
+    setAftermathFrom(from);
     setShowAftermath(true);
+  }
+
+  function commitChoice(cardId: string, optionId: string) {
+    commit(chooseOption(gameDatabase, state, cardId, optionId), state.log.length);
+  }
+
+  function letCouncilProceed(count: number) {
+    commit(runCouncil(gameDatabase, state, count), state.log.length);
+  }
+
+  function setPolicy(policyId: string, stanceId: string) {
+    const next = changePolicy(gameDatabase, state, policyId, stanceId);
+    setState(next);
+    const storage = getBrowserStorage();
+    if (storage) saveGame(storage, next);
   }
 
   function restart() {
@@ -127,6 +164,7 @@ function App() {
     setState(next);
     setScreen("role-select");
     setShowAftermath(false);
+    setInHand(null);
     setDossier(null);
     const storage = getBrowserStorage();
     if (storage) {
@@ -151,6 +189,7 @@ function App() {
     setState(next);
     setScreen(rolesWithPrelude.has(roleId) ? "prelude" : "play");
     setShowAftermath(false);
+    setInHand(null);
     setDossier(null);
     const storage = getBrowserStorage();
     if (storage) {
@@ -204,8 +243,9 @@ function App() {
           <aside className="side-panel">
             <PressurePanel
               state={state}
-              delta={showAftermath ? latestEntry?.pressure_delta : undefined}
+              delta={showAftermath ? aftermathDelta : undefined}
             />
+            <PromisesPanel state={state} />
             {designerEnabled ? (
               <button
                 className="quiet-button side-toggle"
@@ -223,22 +263,41 @@ function App() {
             {isNarrow ? (
               <PressurePanel
                 state={state}
-                delta={showAftermath ? latestEntry?.pressure_delta : undefined}
+                delta={showAftermath ? aftermathDelta : undefined}
                 compact
               />
             ) : null}
             {showAftermath && latestEntry ? (
-              <AftermathPanel
-                entry={latestEntry}
-                state={state}
-                onContinue={() => setShowAftermath(false)}
-              />
-            ) : card ? (
+              aftermathEntries.length > 1 ? (
+                <CouncilAftermath
+                  entries={aftermathEntries}
+                  from={aftermathFrom}
+                  state={state}
+                  delta={aftermathDelta}
+                  onContinue={() => setShowAftermath(false)}
+                />
+              ) : (
+                <AftermathPanel
+                  entry={latestEntry}
+                  state={state}
+                  onContinue={() => setShowAftermath(false)}
+                />
+              )
+            ) : card && rulerDecides ? (
               <EventCard
                 card={card}
                 state={state}
+                inHand={inHand === card.id}
                 onChoose={commitChoice}
+                onReturn={inHand === card.id ? () => setInHand(null) : undefined}
                 onSelectDossier={openDossier}
+              />
+            ) : card ? (
+              <CouncilPanel
+                state={state}
+                onProceed={letCouncilProceed}
+                onTakeInHand={(cardId) => setInHand(cardId)}
+                onSetPolicy={setPolicy}
               />
             ) : (
               <OutcomePanel
@@ -249,20 +308,21 @@ function App() {
                 newEnding={newEnding}
               />
             )}
+            {isNarrow ? <PromisesPanel state={state} compact /> : null}
             <MapPanel
               key={state.roleId}
               state={state}
               narrow={isNarrow}
               emphasizeChanges={showAftermath}
               focus={
-                showAftermath || !card
+                showAftermath || !card || !rulerDecides
                   ? []
                   : cardFocusRegions(card)
               }
               heading={
                 !card && !showAftermath
                   ? "The Empire at the reign's end"
-                  : `The Empire · ${(showAftermath ? latestEntry?.date_label : card?.date_label) ?? ""}`
+                  : `The Empire · ${(showAftermath || !rulerDecides ? latestEntry?.date_label : card?.date_label) ?? ""}`
               }
             />
           </section>
@@ -516,6 +576,17 @@ function MechanicsPrimer({
             )}
           </p>
           <p>
+            <span className="primer-rules__label">The council</span>
+            You decide the great turning points of the reign yourself. Lesser
+            business goes to your council, which settles it by the standing
+            orders you give. You may take any matter in hand.
+          </p>
+          <p>
+            <span className="primer-rules__label">Your word</span>
+            Some choices pledge your word to a prince, an ally or an estate. A
+            broken promise costs more than the choice alone, and is remembered.
+          </p>
+          <p>
             <span className="primer-rules__label">The verdict</span>
             When your reign ends, your course is set beside the one history
             took, and every time you departed from it is counted. At some turns
@@ -626,14 +697,19 @@ function PressurePanel({
 function EventCard({
   card,
   state,
+  inHand = false,
   onChoose,
+  onReturn,
   onSelectDossier,
 }: {
   card: CardRecord;
   state: GameState;
+  inHand?: boolean;
   onChoose: (cardId: string, optionId: string) => void;
+  onReturn?: () => void;
   onSelectDossier: (dossierId: string, anchorEl: HTMLElement) => void;
 }) {
+  const why = rulerMustDecide(gameDatabase, state, card);
   const options = getOptionsForCard(card, state);
   const forced = getForcedOption(card, state);
   const role = getRole(gameDatabase, state.roleId);
@@ -651,6 +727,22 @@ function EventCard({
         aria-hidden="true"
       />
       <div className="date-ribbon">{card.date_label}</div>
+      {why === "turning_point" ? (
+        <p className="turning-banner">A turning point of the reign</p>
+      ) : why === "oath" ? (
+        <p className="turning-banner peril">Your word is pledged on every side: you must choose whom to fail</p>
+      ) : why === "peril" ? (
+        <p className="turning-banner peril">The council will not decide this alone: the reign is in danger</p>
+      ) : inHand ? (
+        <p className="turning-banner quiet">
+          You have taken this matter in hand
+          {onReturn ? (
+            <button className="link-button" type="button" onClick={onReturn}>
+              Leave it to the council
+            </button>
+          ) : null}
+        </p>
+      ) : null}
       <h2>
         {card.title}
         {offHistory ? <span className="branch-badge">Alternate history</span> : null}
@@ -694,6 +786,7 @@ function EventCard({
                 <span>Not possible now</span>
               )}
               {availability.available ? option.label : availability.reason}
+              {availability.available ? <PromiseChips state={state} option={option} /> : null}
             </button>
           );
           if (!contest || !option.contest) return button;
@@ -972,7 +1065,7 @@ function AftermathPanel({
 }) {
   const roleId = state.roleId;
   const axes = getRoleAxes(gameDatabase, roleId);
-  const mapChanges = latestMapChanges(state);
+  const mapChanges = mapChangesSince(state, state.log.length - 1);
   const playedCard = gameDatabase.cards.find((item) => item.id === entry.card_id);
   const historical = playedCard?.options.find((option) => option.historical_option);
   const departed = historical && historical.id !== entry.option_id ? historical : null;
@@ -1030,6 +1123,7 @@ function AftermathPanel({
           ))}
         </div>
       ) : null}
+      <PromiseNotes notes={entry.promise_notes ?? []} />
       {entry.deferred_notes?.map((note) => (
         <p className="deferred-line" key={note}>
           {note}
@@ -1248,3 +1342,262 @@ function OutcomeList({
 }
 
 export default App;
+
+function sumDeltas(entries: GameState["log"]) {
+  const total: Partial<Record<string, number>> = {};
+  for (const entry of entries) {
+    for (const [key, value] of Object.entries(entry.pressure_delta ?? {})) {
+      total[key] = (total[key] ?? 0) + (value as number);
+    }
+  }
+  for (const key of Object.keys(total)) if (!total[key]) delete total[key];
+  return total;
+}
+
+function partyOf(promises: { party: string }[]) {
+  return joinWithAnd([...new Set(promises.map((promise) => promise.party))]);
+}
+
+function PromiseChips({ state, option }: { state: GameState; option: CardOptionRecord }) {
+  const breaks = promisesBrokenByOption(gameDatabase, state, option);
+  const gives = promisesMadeByOption(gameDatabase, state, option);
+  if (!breaks.length && !gives.length) return null;
+  return (
+    <span className="promise-chips">
+      {breaks.length ? <span className="promise-chip breaks">Breaks your word to {partyOf(breaks)}</span> : null}
+      {gives.length ? <span className="promise-chip gives">Gives your word to {partyOf(gives)}</span> : null}
+    </span>
+  );
+}
+
+function PromiseNotes({ notes }: { notes: PromiseNote[] }) {
+  if (!notes.length) return null;
+  return (
+    <>
+      {notes.map((note) => (
+        <p className={`promise-line ${note.kind}`} key={`${note.kind}-${note.promise_id}`}>
+          <span>
+            {note.kind === "made" ? "Your word given" : note.kind === "kept" ? "Your word kept" : "Your word broken"}
+          </span>
+          {note.text}
+        </p>
+      ))}
+    </>
+  );
+}
+
+function PromisesPanel({ state, compact = false }: { state: GameState; compact?: boolean }) {
+  const records = new Map(
+    (getRole(gameDatabase, state.roleId).promises ?? []).map((promise) => [promise.id, promise]),
+  );
+  const open = state.promises.filter((promise) => promise.status === "open");
+  const kept = state.promises.filter((promise) => promise.status === "kept").length;
+  const broken = state.promises.filter((promise) => promise.status === "broken").length;
+  if (!state.promises.length) {
+    if (compact) return null;
+    return (
+      <section className="promises-panel">
+        <div className="panel-title">
+          <Handshake size={17} />
+          Your word
+        </div>
+        <p className="promises-empty">You have given no promises yet. What you promise will be held against you.</p>
+      </section>
+    );
+  }
+  return (
+    <section className={compact ? "promises-panel promises-panel--compact" : "promises-panel"}>
+      <div className="panel-title">
+        <Handshake size={17} />
+        Your word
+      </div>
+      {open.length ? (
+        <ul>
+          {open.map((promise) => {
+            const record = records.get(promise.id);
+            return (
+              <li key={promise.id}>
+                <strong>{capitalize(record?.party ?? "")}</strong>
+                {compact ? null : <span>{record?.text}</span>}
+              </li>
+            );
+          })}
+        </ul>
+      ) : (
+        <p className="promises-empty">No promise stands open.</p>
+      )}
+      {kept || broken ? (
+        <p className="promises-tally">
+          {kept ? `Kept: ${kept}` : null}
+          {kept && broken ? " · " : null}
+          {broken ? `Broken: ${broken}` : null}
+        </p>
+      ) : null}
+    </section>
+  );
+}
+
+function formatCost(state: GameState, cost: Partial<Record<string, number>>) {
+  const axes = getRoleAxes(gameDatabase, state.roleId);
+  return Object.entries(cost)
+    .map(([key, value]) => `${axes.find((axis) => axis.id === key)?.name ?? key} ${value! > 0 ? "+" : ""}${value}`)
+    .join(", ");
+}
+
+function CouncilPanel({
+  state,
+  onProceed,
+  onTakeInHand,
+  onSetPolicy,
+}: {
+  state: GameState;
+  onProceed: (count: number) => void;
+  onTakeInHand: (cardId: string) => void;
+  onSetPolicy: (policyId: string, stanceId: string) => void;
+}) {
+  const role = getRole(gameDatabase, state.roleId);
+  const items = previewCouncil(gameDatabase, state);
+  const first = items[0];
+  const free = state.log.length === 0;
+  const cost = formatCost(state, role.policy_change_cost ?? {});
+  return (
+    <section className="council-panel" aria-label="Council business">
+      <div className="panel-title">
+        <Landmark size={17} />
+        Business of the council
+      </div>
+      <p className="council-dek">
+        Your councillors will settle these matters by your standing orders. The
+        next great decision of the reign comes after them.
+      </p>
+      <ol className="council-items">
+        {items.map((item, index) => {
+          const gives = promisesMadeByOption(gameDatabase, state, item.option);
+          return (
+            <li key={item.card.id}>
+              <span className="council-date">{item.card.date_label}</span>
+              <span className="council-title">{item.card.title}</span>
+              <span className="council-course">The council will: {item.option.label}</span>
+              {gives.length ? (
+                <span className="promise-chip gives">Gives your word to {partyOf(gives)}</span>
+              ) : null}
+              {index === 0 ? (
+                <button className="link-button" type="button" onClick={() => onTakeInHand(item.card.id)}>
+                  Take this in hand
+                </button>
+              ) : null}
+            </li>
+          );
+        })}
+      </ol>
+      <button
+        className="choice-button continue-button"
+        type="button"
+        onClick={() => onProceed(items.length)}
+        disabled={!first}
+      >
+        <span>Let the council proceed</span>
+        {items.length === 1 ? "Settle this matter" : `Settle these ${numberWord(items.length)} matters`}
+      </button>
+      <div className="standing-orders" aria-label="Standing orders">
+        <div className="orders-title">Standing orders</div>
+        <p className="orders-dek">
+          {free
+            ? "Set them as you like before the reign begins."
+            : `A change of course is noticed at court: ${cost}.`}
+        </p>
+        {(role.policies ?? []).map((policy) => (
+          <fieldset className="order" key={policy.id}>
+            <legend>{policy.name}</legend>
+            {policy.stances.map((stance) => {
+              const selected = state.policies[policy.id] === stance.id;
+              return (
+                <button
+                  type="button"
+                  key={stance.id}
+                  className={selected ? "order-stance is-selected" : "order-stance"}
+                  aria-pressed={selected}
+                  title={stance.summary}
+                  onClick={() => onSetPolicy(policy.id, stance.id)}
+                >
+                  {stance.label}
+                </button>
+              );
+            })}
+            <small>{policy.stances.find((stance) => stance.id === state.policies[policy.id])?.summary}</small>
+          </fieldset>
+        ))}
+      </div>
+    </section>
+  );
+}
+
+function CouncilAftermath({
+  entries,
+  from,
+  state,
+  delta,
+  onContinue,
+}: {
+  entries: GameState["log"];
+  from: number;
+  state: GameState;
+  delta: Partial<Record<string, number>>;
+  onContinue: () => void;
+}) {
+  const axes = getRoleAxes(gameDatabase, state.roleId);
+  const mapChanges = mapChangesSince(state, from);
+  const notes = entries.flatMap((entry) => entry.promise_notes ?? []);
+  const docket = entries.flatMap((entry) => entry.docket_changes ?? []);
+  const deltas = Object.entries(delta)
+    .sort(([, a], [, b]) => Math.abs(b as number) - Math.abs(a as number))
+    .map(([key, value]) => {
+      const variable = axes.find((item) => item.id === key);
+      const rising = (value as number) > 0;
+      const beneficial = variable?.high_is_dangerous ? !rising : rising;
+      return { key, name: variable?.name ?? key, value: value as number, beneficial };
+    });
+  return (
+    <section className="aftermath-panel council-aftermath" aria-label="Aftermath">
+      <div className="panel-title">The council has sat</div>
+      <ol className="council-record">
+        {entries.map((entry) => (
+          <li key={entry.card_id}>
+            <span className="council-date">{entry.date_label}</span>
+            <strong>{entry.title}</strong>
+            <span>{entry.choice}</span>
+          </li>
+        ))}
+      </ol>
+      {mapChanges.map((change) => (
+        <p className="map-line" key={change.rule_id}>
+          {change.note}
+        </p>
+      ))}
+      {deltas.length ? (
+        <div className="aftermath-deltas" aria-label="Pressure shifts">
+          {deltas.map((item) => (
+            <span className={item.beneficial ? "delta-chip up" : "delta-chip down"} key={item.key}>
+              {item.name} {item.value > 0 ? `+${item.value}` : item.value}
+            </span>
+          ))}
+        </div>
+      ) : null}
+      <PromiseNotes notes={notes} />
+      {entries.flatMap((entry) => entry.deferred_notes ?? []).map((note) => (
+        <p className="deferred-line" key={note}>
+          {note}
+        </p>
+      ))}
+      <DocketLines changes={docket} />
+      <button className="choice-button continue-button" type="button" onClick={onContinue}>
+        <span>Continue</span>
+        To the next great decision
+      </button>
+    </section>
+  );
+}
+
+function capitalize(text: string) {
+  return text.charAt(0).toUpperCase() + text.slice(1);
+}

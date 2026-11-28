@@ -12,6 +12,7 @@ import type {
   PressureKey,
   PressureMap,
   PressureThresholdRecord,
+  PromiseRecord,
 } from "../domain/types";
 
 export interface GameLogEntry {
@@ -30,6 +31,24 @@ export interface GameLogEntry {
   deferred_notes: string[];
   // For a contested course: how the tally came out and which result it produced.
   contest?: ContestResolution;
+  // Promises given, kept or broken by this choice.
+  promise_notes?: PromiseNote[];
+  // True when the council settled this by standing policy.
+  by_council?: boolean;
+}
+
+export interface PromiseNote {
+  promise_id: string;
+  kind: "made" | "kept" | "broken";
+  party: string;
+  text: string;
+}
+
+export interface PromiseState {
+  id: string;
+  status: "open" | "kept" | "broken";
+  made_step: number;
+  settled_step?: number;
 }
 
 export interface ContestFactorResult {
@@ -71,6 +90,9 @@ export interface GameState {
   // Deferred consequences awaiting their turn to fire.
   scheduled: ScheduledItem[];
   completed: boolean;
+  // Standing policy stance by policy id (council business is settled by these).
+  policies: Record<string, string>;
+  promises: PromiseState[];
 }
 
 export interface DesignerCardReport {
@@ -132,6 +154,22 @@ export function createInitialGameState(
     log: [],
     scheduled: [],
     completed: false,
+    policies: defaultPolicies(role),
+    promises: [],
+  };
+}
+
+function defaultPolicies(role: PlayableRoleRecord): Record<string, string> {
+  return Object.fromEntries((role.policies ?? []).map((policy) => [policy.id, policy.default]));
+}
+
+// Fill in fields added after a save was written.
+export function normalizeState(database: GameDatabase, state: GameState): GameState {
+  const role = getRole(database, state.roleId);
+  return {
+    ...state,
+    policies: { ...defaultPolicies(role), ...(state.policies ?? {}) },
+    promises: Array.isArray(state.promises) ? state.promises : [],
   };
 }
 
@@ -254,9 +292,15 @@ export function chooseOption(
     ? option.contest!.outcomes.find((item) => item.id === contest.outcome_id)!
     : null;
 
+  const promiseEffects = settlePromises(database, state, option, [
+    ...(option.memory_tags ?? []),
+    ...(contestOutcome?.memory_tags ?? []),
+    ...due.flatMap((item) => item.memory_tags ?? []),
+  ]).effects;
   const choiceEffects = mergeEffects(
     option.effects,
     contestOutcome?.effects ?? {},
+    promiseEffects,
     ...due.map((item) => item.effects ?? {}),
   );
   const pressuresAfterChoice = applyEffects(state.pressures, choiceEffects);
@@ -268,11 +312,13 @@ export function chooseOption(
   );
   const combinedEffects = mergeEffects(choiceEffects, escalation);
   const pressures = applyEffects(pressuresAfterChoice, escalation);
-  const tagsAdded = [
+  const baseTags = [
     ...(option.memory_tags ?? []),
     ...(contestOutcome?.memory_tags ?? []),
     ...due.flatMap((item) => item.memory_tags ?? []),
   ];
+  const promiseResult = settlePromises(database, state, option, baseTags);
+  const tagsAdded = [...baseTags, ...promiseResult.tags];
   const memoryTags = mergeMemoryTags(state.memory_tags, tagsAdded);
   const deferredNotes = due.map((item) => item.note);
 
@@ -307,6 +353,7 @@ export function chooseOption(
     pressures,
     memory_tags: memoryTags,
     scheduled,
+    promises: promiseResult.promises,
     // The run ends when the deck is exhausted, or at once if this choice has
     // driven a pressure past its crisis line into collapse.
     completed:
@@ -330,6 +377,7 @@ export function chooseOption(
         memory_tags_added: [...new Set(tagsAdded)],
         deferred_notes: deferredNotes,
         ...(contest ? { contest } : {}),
+        ...(promiseResult.notes.length ? { promise_notes: promiseResult.notes } : {}),
       },
     ],
   };
@@ -755,6 +803,243 @@ export function scoreOutcome(
     dangers: dangers.map(([key]) => key),
     failure: false,
     defeat: ending.defeat === true,
+  };
+}
+
+// ---------------------------------------------------------------------------
+// Promises
+// ---------------------------------------------------------------------------
+
+export function getRolePromises(database: GameDatabase, roleId: string): PromiseRecord[] {
+  return getRole(database, roleId).promises ?? [];
+}
+
+function promiseBrokenBy(promise: PromiseRecord, optionId: string, tags: string[]) {
+  return (
+    (promise.broken_by_options ?? []).includes(optionId) ||
+    (promise.broken_by_tags ?? []).some((tag) => tags.includes(tag))
+  );
+}
+
+// Open promises the option would break if chosen (judged on its own tags; a
+// contested outcome may break more).
+export function promisesBrokenByOption(
+  database: GameDatabase,
+  state: GameState,
+  option: CardOptionRecord,
+): PromiseRecord[] {
+  const open = new Set(
+    (state.promises ?? []).filter((p) => p.status === "open").map((p) => p.id),
+  );
+  return getRolePromises(database, state.roleId).filter(
+    (promise) =>
+      open.has(promise.id) && promiseBrokenBy(promise, option.id, option.memory_tags ?? []),
+  );
+}
+
+export function promisesMadeByOption(
+  database: GameDatabase,
+  state: GameState,
+  option: CardOptionRecord,
+): PromiseRecord[] {
+  const given = new Set((state.promises ?? []).map((p) => p.id));
+  return getRolePromises(database, state.roleId).filter(
+    (promise) => (option.makes_promises ?? []).includes(promise.id) && !given.has(promise.id),
+  );
+}
+
+function settlePromises(
+  database: GameDatabase,
+  state: GameState,
+  option: CardOptionRecord,
+  tags: string[],
+) {
+  const step = state.log.length + 1;
+  const records = new Map(getRolePromises(database, state.roleId).map((p) => [p.id, p]));
+  const notes: PromiseNote[] = [];
+  let effects: Partial<PressureMap> = {};
+  const extraTags: string[] = [];
+  const promises = (state.promises ?? []).map((entry) => {
+    const promise = records.get(entry.id);
+    if (!promise || entry.status !== "open") return entry;
+    if (promiseBrokenBy(promise, option.id, tags)) {
+      effects = mergeEffects(effects, promise.penalty);
+      extraTags.push(...(promise.penalty_tags ?? []));
+      notes.push({ promise_id: promise.id, kind: "broken", party: promise.party, text: promise.broken_text });
+      return { ...entry, status: "broken" as const, settled_step: step };
+    }
+    if ((promise.kept_by_tags ?? []).some((tag) => tags.includes(tag))) {
+      effects = mergeEffects(effects, promise.reward ?? {});
+      notes.push({
+        promise_id: promise.id,
+        kind: "kept",
+        party: promise.party,
+        text: promise.kept_text ?? `You kept your word to ${promise.party}.`,
+      });
+      return { ...entry, status: "kept" as const, settled_step: step };
+    }
+    return entry;
+  });
+  for (const promiseId of option.makes_promises ?? []) {
+    const promise = records.get(promiseId);
+    if (!promise || promises.some((p) => p.id === promiseId)) continue;
+    promises.push({ id: promiseId, status: "open", made_step: step });
+    notes.push({ promise_id: promiseId, kind: "made", party: promise.party, text: promise.text });
+  }
+  return { promises, notes, effects, tags: extraTags };
+}
+
+// ---------------------------------------------------------------------------
+// Turning points, standing policy and the council
+// ---------------------------------------------------------------------------
+
+export function isTurningPoint(card: CardRecord): boolean {
+  return card.turning_point === true || card.options.some((option) => Boolean(option.contest));
+}
+
+// Would this course alone run the reign over the edge?
+export function optionRisksCollapse(
+  database: GameDatabase,
+  state: GameState,
+  option: CardOptionRecord,
+): boolean {
+  const thresholds = getRoleThresholds(database, state.roleId);
+  if (isCollapsed(state.pressures, thresholds)) return false;
+  return isCollapsed(applyEffects(state.pressures, option.effects), thresholds);
+}
+
+// Pressures already past their crisis line.
+function crisisAxes(database: GameDatabase, state: GameState): Set<PressureKey> {
+  return new Set(
+    getPressureWarnings(state.pressures, getRoleThresholds(database, state.roleId)).map(
+      (warning) => warning.pressure as PressureKey,
+    ),
+  );
+}
+
+// Why the ruler must decide this one in person, or null if the council may.
+export function rulerMustDecide(
+  database: GameDatabase,
+  state: GameState,
+  card: CardRecord,
+): "turning_point" | "peril" | "oath" | null {
+  if (isTurningPoint(card)) return "turning_point";
+  const available = getOptionsForCard(card, state).filter(
+    (option) => getOptionAvailability(option, state).available,
+  );
+  if (available.some((option) => optionRisksCollapse(database, state, option))) return "peril";
+  // Every course breaks someone's promise: only the ruler can choose whom to fail.
+  if (
+    available.length > 0 &&
+    available.every((option) => promisesBrokenByOption(database, state, option).length > 0)
+  ) {
+    return "oath";
+  }
+  return null;
+}
+
+// How the council values a course: general prudence (good pressures up,
+// dangerous ones down, and much more so for anything already in crisis),
+// weighted by the standing policies. It will not break the ruler's word, nor
+// risk the reign, if any other course is open.
+export function councilScore(
+  database: GameDatabase,
+  state: GameState,
+  option: CardOptionRecord,
+): number {
+  const role = getRole(database, state.roleId);
+  const axes = new Map(getRoleAxes(database, state.roleId).map((axis) => [axis.id, axis]));
+  const crisis = crisisAxes(database, state);
+  let score = 0;
+  for (const [key, delta] of Object.entries(option.effects) as [PressureKey, number][]) {
+    const axis = axes.get(key);
+    const signed = axis?.high_is_dangerous ? -delta : delta;
+    score += (crisis.has(key) ? 1.2 : 0.2) * signed;
+  }
+  for (const policy of role.policies ?? []) {
+    const stance = policy.stances.find((item) => item.id === state.policies?.[policy.id]);
+    for (const [key, weight] of Object.entries(stance?.weights ?? {}) as [PressureKey, number][]) {
+      score += weight * (option.effects[key] ?? 0);
+    }
+  }
+  if (promisesBrokenByOption(database, state, option).length) score -= 1000;
+  if (optionRisksCollapse(database, state, option)) score -= 500;
+  return score;
+}
+
+export function councilPick(
+  database: GameDatabase,
+  state: GameState,
+  card: CardRecord,
+): CardOptionRecord | null {
+  const available = getOptionsForCard(card, state).filter(
+    (option) => getOptionAvailability(option, state).available,
+  );
+  if (available.length === 0) return null;
+  return [...available].sort(
+    (a, b) => councilScore(database, state, b) - councilScore(database, state, a),
+  )[0];
+}
+
+export interface CouncilItem {
+  card: CardRecord;
+  option: CardOptionRecord;
+}
+
+// The ordinary business the council will settle before the next turning point
+// (at most `limit` items), each with the course standing policy points to.
+export function previewCouncil(
+  database: GameDatabase,
+  state: GameState,
+  limit = 6,
+): CouncilItem[] {
+  const items: CouncilItem[] = [];
+  let current = state;
+  while (items.length < limit && !current.completed) {
+    const card = getCurrentCard(database, current);
+    if (!card || rulerMustDecide(database, current, card)) break;
+    const option = councilPick(database, current, card);
+    if (!option) break;
+    items.push({ card, option });
+    current = chooseOption(database, current, card.id, option.id);
+  }
+  return items;
+}
+
+// Let the council settle up to `count` items of ordinary business.
+export function runCouncil(
+  database: GameDatabase,
+  state: GameState,
+  count: number,
+): GameState {
+  let current = state;
+  for (let i = 0; i < count && !current.completed; i++) {
+    const card = getCurrentCard(database, current);
+    if (!card || rulerMustDecide(database, current, card)) break;
+    const option = councilPick(database, current, card);
+    if (!option) break;
+    current = chooseOption(database, current, card.id, option.id);
+    const last = current.log[current.log.length - 1];
+    current = { ...current, log: [...current.log.slice(0, -1), { ...last, by_council: true }] };
+  }
+  return current;
+}
+
+// Change a standing policy. Free before the first decision; afterwards the court
+// notices the change of course, at the role's stated cost.
+export function changePolicy(
+  database: GameDatabase,
+  state: GameState,
+  policyId: string,
+  stanceId: string,
+): GameState {
+  if (state.policies?.[policyId] === stanceId) return state;
+  const role = getRole(database, state.roleId);
+  const cost = state.log.length > 0 ? (role.policy_change_cost ?? {}) : {};
+  return {
+    ...state,
+    policies: { ...state.policies, [policyId]: stanceId },
+    pressures: applyEffects(state.pressures, cost),
   };
 }
 

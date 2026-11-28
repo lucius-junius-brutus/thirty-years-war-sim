@@ -103,3 +103,17 @@ the work of people, places, money and soldiers.
 scripts, `alt-history-branches.mjs`) write their own prose. Run `apply-voice.mjs`
 after any of them, or the old wording comes back. The script fails loudly if a
 field path no longer exists.
+
+## Turning points, the council, and promises
+
+Players were checking out: too many choices, each with low stakes. Two mechanics answer it.
+
+**Turning points and the council.** Only the great decisions of the reign come to the player in person: cards marked `turning_point`, and any card with a contested course (`isTurningPoint`). Everything else is council business, settled by three standing orders per role (religion, the treasury, allies; `role.policies`). The council scores each course with a little general prudence (much more for pressures already in crisis), plus the stance weights, and it avoids breaking the ruler's word or running the reign over the edge (`councilScore`). The council panel previews the run of business up to the next turning point (`previewCouncil`, at most 6), and the player can let it proceed (`runCouncil`) or take the first item in hand. Changing an order is free before the first decision and costs `policy_change_cost` afterwards.
+
+A matter comes to the ruler anyway (`rulerMustDecide`) when a course could collapse the reign (`peril`), or when every course breaks a promise (`oath`).
+
+Historical line with default orders: Ferdinand decides about 11 matters in a 40-card reign, and Frederick about 8 of 16.
+
+**Promises.** `role.promises` lists pledges that options make (`makes_promises`). Each promise is kept by tags (with a reward) or broken by tags or options. A broken promise adds its penalty effects and penalty tags on top of the choice. Promises show as chips on options ("Gives your word to…", "Breaks your word to…"), in a "Your word" panel, and as notes in the aftermath. The penalties were tuned so that G1–G3 stay green: on the historical line Ferdinand breaks the Letter of Majesty and the Saxon assurance, and keeps Bavaria's electorate.
+
+Data: `scripts/cards/turning-points-and-promises.mjs`. It is idempotent and only touches structural fields, so it can run before or after the voice pass.

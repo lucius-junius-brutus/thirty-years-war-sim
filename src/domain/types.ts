@@ -165,6 +165,39 @@ export interface OutcomePathSignalRecord {
   signal: string;
 }
 
+// A standing policy the council follows when it settles ordinary business for
+// you. Each stance weights the pressures it favours when picking a course.
+export interface PolicyStanceRecord {
+  id: string;
+  label: string;
+  summary: string;
+  weights: Partial<PressureMap>;
+}
+
+export interface PolicyRecord {
+  id: string;
+  name: string;
+  default: string;
+  stances: PolicyStanceRecord[];
+}
+
+// A promise given to a party by choosing an option (makes_promises). It is kept
+// or broken by later tags or options; breaking it costs the penalty (and may add
+// tags, e.g. an ally who turns away).
+export interface PromiseRecord {
+  id: string;
+  party: string;
+  text: string;
+  kept_by_tags?: string[];
+  broken_by_tags?: string[];
+  broken_by_options?: string[];
+  kept_text?: string;
+  broken_text: string;
+  penalty: Partial<PressureMap>;
+  penalty_tags?: string[];
+  reward?: Partial<PressureMap>;
+}
+
 export interface PlayableRoleRecord {
   id: string;
   actor_id: string;
@@ -198,6 +231,10 @@ export interface PlayableRoleRecord {
   portrait_beats: { label: string; text: string }[];
   // The outcome the historical line should reach (acceptance gate G1). Optional.
   historical_outcome?: string;
+  policies?: PolicyRecord[];
+  // What it costs (once) to change a standing policy mid-reign.
+  policy_change_cost?: Partial<PressureMap>;
+  promises?: PromiseRecord[];
   // For a losing/claimant role, the "no easy out" gate (G2) checks that neither
   // extreme reaches one of these clean-victory outcomes (rather than the default
   // check that both extremes collapse). Optional.
@@ -298,6 +335,8 @@ export interface CardOptionRecord {
   unavailable_text?: string;
   hidden_when_unavailable?: boolean;
   contest?: ContestRecord;
+  // Promises (by id, from the role's promises) given by taking this course.
+  makes_promises?: string[];
 }
 
 export interface CardMemoryVariantRecord {
@@ -377,6 +416,10 @@ export interface CardRecord {
   pressure_variants?: CardPressureVariantRecord[];
   context_links?: CardContextLinkRecord[];
   forced_course?: ForcedCourseRecord;
+  // A decision put to the player in person. Other cards are council business,
+  // settled by standing policy unless the player takes them in hand. Any card
+  // with a contested course is a turning point.
+  turning_point?: boolean;
   options: CardOptionRecord[];
 }
 

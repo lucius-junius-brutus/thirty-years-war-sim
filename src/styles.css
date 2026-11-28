@@ -259,6 +259,7 @@ h1 {
 .role-card,
 .event-card,
 .aftermath-panel,
+.council-panel,
 .prelude-card,
 .outcome-card {
   position: relative;
@@ -274,6 +275,7 @@ h1 {
 }
 
 .pressure-panel,
+.promises-panel,
 .dossier-popover,
 .designer-panel {
   color: var(--paper);
@@ -1899,6 +1901,7 @@ h3 {
 
   .role-card,
   .event-card,
+  .council-panel,
   .prelude-card,
   .outcome-card {
     padding: 20px;
@@ -1913,4 +1916,273 @@ h3 {
   .prelude-ledger div {
     min-height: auto;
   }
+}
+
+/* ---------- the council and standing orders ---------- */
+.council-panel {
+  padding: 24px 26px;
+}
+
+.council-panel .panel-title {
+  color: var(--red-deep);
+}
+
+.council-dek {
+  margin: 0 0 14px;
+  font-size: var(--text-body-lg);
+  line-height: 1.5;
+}
+
+.council-items,
+.council-record {
+  display: grid;
+  gap: 0;
+  margin: 0 0 18px;
+  padding: 0;
+  list-style: none;
+}
+
+.council-items li,
+.council-record li {
+  display: grid;
+  gap: 3px;
+  padding: 10px 0 11px;
+  border-top: 1px solid rgba(24, 17, 14, 0.18);
+}
+
+.council-items li:last-child,
+.council-record li:last-child {
+  border-bottom: 1px solid rgba(24, 17, 14, 0.18);
+}
+
+.council-date {
+  font-family: var(--font-pixel);
+  font-size: var(--text-label-sm);
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--red-deep);
+}
+
+.council-title {
+  font-size: var(--text-heading);
+}
+
+.council-course,
+.council-record li > span:last-child {
+  color: var(--ink-dim);
+  font-style: italic;
+  line-height: 1.4;
+}
+
+.council-record strong {
+  font-weight: 400;
+  font-size: var(--text-heading);
+}
+
+.link-button {
+  justify-self: start;
+  margin-top: 4px;
+  padding: 0;
+  font: inherit;
+  font-size: var(--text-body);
+  color: var(--red-deep);
+  background: none;
+  border: 0;
+  border-bottom: 1px dotted currentColor;
+  cursor: pointer;
+}
+
+.link-button:hover {
+  color: var(--red);
+}
+
+.standing-orders {
+  margin-top: 22px;
+  padding-top: 16px;
+  border-top: 3px double rgba(24, 17, 14, 0.4);
+}
+
+.orders-title {
+  font-family: var(--font-pixel);
+  font-size: var(--text-label);
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--red-deep);
+}
+
+.orders-dek {
+  margin: 4px 0 12px;
+  color: var(--ink-dim);
+  font-style: italic;
+}
+
+.order {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0 0 12px;
+  padding: 0;
+  border: 0;
+}
+
+.order legend {
+  width: 100%;
+  margin-bottom: 6px;
+  font-size: var(--text-heading);
+}
+
+.order small {
+  width: 100%;
+  color: var(--ink-dim);
+  line-height: 1.4;
+}
+
+.order-stance {
+  padding: 6px 10px;
+  font: inherit;
+  font-size: var(--text-body);
+  color: var(--ink);
+  background: var(--paper-band);
+  border: 2px solid var(--shadow);
+  box-shadow: 2px 2px 0 var(--shadow);
+  cursor: pointer;
+}
+
+.order-stance:hover {
+  background: var(--paper-bright);
+}
+
+.order-stance.is-selected {
+  color: var(--paper-bright);
+  background: var(--red-deep);
+}
+
+/* ---------- turning points ---------- */
+.turning-banner {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: baseline;
+  margin: 0 0 10px;
+  font-family: var(--font-pixel);
+  font-size: var(--text-label);
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--red);
+}
+
+.turning-banner::before {
+  content: "";
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  background: currentColor;
+  transform: rotate(45deg) translateY(-1px);
+}
+
+.turning-banner.peril {
+  color: var(--red-bright);
+}
+
+.turning-banner.quiet {
+  color: var(--ink-dim);
+}
+
+.turning-banner .link-button {
+  font-family: var(--font-serif);
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+/* ---------- your word ---------- */
+.promise-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 4px;
+}
+
+.promise-chip {
+  justify-self: start;
+  padding: 2px 7px;
+  font-size: var(--text-label-sm);
+  font-family: var(--font-pixel);
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  border: 2px solid currentColor;
+}
+
+.promise-chip.gives {
+  color: #3e5238;
+}
+
+.promise-chip.breaks {
+  color: var(--paper-bright);
+  background: var(--red);
+  border-color: var(--red);
+}
+
+.promise-line {
+  padding: 9px 12px;
+  border-left: 5px solid var(--green);
+  background: rgba(98, 118, 92, 0.12);
+}
+
+.promise-line.broken {
+  border-left-color: var(--red);
+  background: rgba(156, 34, 41, 0.12);
+}
+
+.promise-line > span {
+  display: block;
+  font-family: var(--font-pixel);
+  font-size: var(--text-label-sm);
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--red-deep);
+}
+
+.aftermath-panel .promise-line {
+  margin-top: 14px;
+  font-size: var(--text-body);
+}
+
+.promises-panel {
+  padding: 16px 18px;
+}
+
+.promises-panel ul {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.promises-panel li {
+  display: grid;
+  gap: 3px;
+  padding-left: 10px;
+  border-left: 3px solid var(--gold);
+}
+
+.promises-panel li span {
+  color: var(--paper-dim);
+  line-height: 1.4;
+}
+
+.promises-empty,
+.promises-tally {
+  margin: 8px 0 0;
+  color: var(--paper-dim);
+  font-style: italic;
+}
+
+.promises-panel--compact ul {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.promises-panel--compact li strong {
+  font-weight: 400;
 }

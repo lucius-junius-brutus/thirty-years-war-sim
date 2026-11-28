@@ -282,3 +282,9 @@ export function cardFocusRegions(card: CardRecord, limit = 3): string[] {
   }
   return regions;
 }
+
+// Map changes that took effect after the first `fromStep` choices.
+export function mapChangesSince(state: GameState, fromStep: number): MapChange[] {
+  const map = computeMapState(state);
+  return map.changes.filter((change) => change.step > fromStep && change.step > 0);
+}

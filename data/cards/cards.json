@@ -104,7 +104,8 @@
         "dossier_id": "dossier_ecclesiastical_reservation"
       }
     ],
-    "woodcut": "woodcuts/card_1555_augsburg_settlement.svg"
+    "woodcut": "woodcuts/card_1555_augsburg_settlement.svg",
+    "turning_point": true
   },
   {
     "id": "card_1608_security_blocs",
@@ -286,7 +287,10 @@
           "card:card_1609_letter_of_majesty",
           "option:opt_majesty_broad_charter"
         ],
-        "historical_option": true
+        "historical_option": true,
+        "makes_promises": [
+          "pr_letter_of_majesty"
+        ]
       },
       {
         "id": "opt_majesty_narrow_reading",
@@ -676,7 +680,8 @@
         "dossier_id": "dossier_defenestration_prague"
       }
     ],
-    "woodcut": "woodcuts/card_1618_prague_defenestration.svg"
+    "woodcut": "woodcuts/card_1618_prague_defenestration.svg",
+    "turning_point": true
   },
   {
     "id": "card_1618_remove_klesl",
@@ -1016,7 +1021,8 @@
         "dossier_id": "dossier_khlesl"
       }
     ],
-    "woodcut": "woodcuts/card_1618_mediation_channel.svg"
+    "woodcut": "woodcuts/card_1618_mediation_channel.svg",
+    "turning_point": true
   },
   {
     "historian_note": "Alternate history. This card exists only off the historical line; it extrapolates from Wilson's account of the real turn and awaits a sourcing review.",
@@ -1066,6 +1072,9 @@
           "needs_cross_source_check",
           "card:card_alt_1619_quiet_election",
           "option:opt_alt_parity_capitulation"
+        ],
+        "makes_promises": [
+          "pr_parity"
         ]
       },
       {
@@ -1115,7 +1124,8 @@
           "option:opt_alt_aulic_council"
         ]
       }
-    ]
+    ],
+    "turning_point": true
   },
   {
     "historian_note": "Alternate history. This card exists only off the historical line; it extrapolates from Wilson's account of the real turn and awaits a sourcing review.",
@@ -1220,7 +1230,8 @@
           "option:opt_alt_passage_only"
         ]
       }
-    ]
+    ],
+    "turning_point": true
   },
   {
     "historian_note": "Alternate history. This card exists only off the historical line; it extrapolates from Wilson's account of the real turn and awaits a sourcing review.",
@@ -1724,7 +1735,8 @@
           "option:opt_alt_garrison_pomerania"
         ]
       }
-    ]
+    ],
+    "turning_point": true
   },
   {
     "historian_note": "Alternate history. This card exists only off the historical line; it extrapolates from Wilson's account of the real turn and awaits a sourcing review.",
@@ -2216,7 +2228,10 @@
             "note": "Munich sends its account. Bavaria's claims to the command, to repayment and to the Palatine electorate must now be met."
           }
         ],
-        "historical_option": true
+        "historical_option": true,
+        "makes_promises": [
+          "pr_bavarian_electorate"
+        ]
       },
       {
         "id": "opt_broader_catholic_subscription",
@@ -2335,7 +2350,8 @@
     "woodcut": "woodcuts/card_1620_bavarian_army.svg",
     "excludes_memory_tags": [
       "bohemian_compromise"
-    ]
+    ],
+    "turning_point": true
   },
   {
     "id": "card_1620_saxon_question",
@@ -2380,7 +2396,10 @@
           "card:card_1620_saxon_question",
           "option:opt_reassure_saxony"
         ],
-        "historical_option": true
+        "historical_option": true,
+        "makes_promises": [
+          "pr_saxon_assurance"
+        ]
       },
       {
         "id": "opt_pressure_saxony",
@@ -2663,7 +2682,8 @@
     "woodcut": "woodcuts/card_1620_white_mountain_aftermath.svg",
     "excludes_memory_tags": [
       "bohemian_compromise"
-    ]
+    ],
+    "turning_point": true
   },
   {
     "id": "card_1621_blood_court",
@@ -3157,6 +3177,9 @@
           "needs_cross_source_check",
           "card:card_1621_ban_of_frederick",
           "option:opt_conditional_pardon"
+        ],
+        "makes_promises": [
+          "pr_palatine_pardon"
         ]
       },
       {
@@ -3485,7 +3508,8 @@
     "woodcut": "woodcuts/card_1623_electoral_transfer.svg",
     "excludes_memory_tags": [
       "bohemian_compromise"
-    ]
+    ],
+    "turning_point": true
   },
   {
     "id": "card_1623_peace_feelers",
@@ -3665,7 +3689,10 @@
         "research_tags": [
           "wilson_inference"
         ],
-        "counterfactual_source_status": "wilson_inference"
+        "counterfactual_source_status": "wilson_inference",
+        "makes_promises": [
+          "pr_lower_saxon_neutrality"
+        ]
       },
       {
         "id": "opt_force_lower_saxony_by_league",
@@ -3764,6 +3791,9 @@
             },
             "note": "Wallenstein's army now levies its contributions without waiting for the emperor's leave, and its general grows more powerful every month."
           }
+        ],
+        "makes_promises": [
+          "pr_wallenstein_reward"
         ]
       },
       {
@@ -3812,7 +3842,8 @@
     "woodcut": "woodcuts/card_1625_wallenstein_army.svg",
     "excludes_memory_tags": [
       "bohemian_compromise"
-    ]
+    ],
+    "turning_point": true
   },
   {
     "id": "card_1627_palatine_peace_opening",
@@ -4395,7 +4426,8 @@
     "woodcut": "woodcuts/card_1629_restitution_edict.svg",
     "excludes_memory_tags": [
       "bohemian_compromise"
-    ]
+    ],
+    "turning_point": true
   },
   {
     "id": "card_1630_regensburg_wallenstein",
@@ -4497,7 +4529,8 @@
     "woodcut": "woodcuts/card_1630_regensburg_wallenstein.svg",
     "excludes_memory_tags": [
       "bohemian_compromise"
-    ]
+    ],
+    "turning_point": true
   },
   {
     "id": "card_1631_intervention_crisis",
@@ -4931,7 +4964,8 @@
     ],
     "causal_claim_ids": [
       "claim_alt_ferd_breitenfeld"
-    ]
+    ],
+    "turning_point": true
   },
   {
     "historian_note": "Alternate history. This card exists only off the historical line; it extrapolates from Wilson's account of the real turn and awaits a sourcing review.",
@@ -5140,7 +5174,8 @@
           "option:opt_alt_alsace_concession"
         ]
       }
-    ]
+    ],
+    "turning_point": true
   },
   {
     "id": "card_1632_recall_wallenstein",
@@ -5426,7 +5461,8 @@
         "counterfactual_source_status": "game_inference"
       }
     ],
-    "woodcut": "woodcuts/card_1634_remove_wallenstein.svg"
+    "woodcut": "woodcuts/card_1634_remove_wallenstein.svg",
+    "turning_point": true
   },
   {
     "id": "card_1635_prague_peace",
@@ -5570,7 +5606,8 @@
     "woodcut": "woodcuts/card_1635_prague_peace.svg",
     "excludes_memory_tags": [
       "bohemian_compromise"
-    ]
+    ],
+    "turning_point": true
   },
   {
     "id": "card_1636_hessen_amnesty",
@@ -6509,7 +6546,8 @@
         ],
         "briefing": "On the fifteenth of February 1637 the old emperor died in his bed at Vienna. Tilly held the field at Breitenfeld, the King of Sweden went home, and Wallenstein never came back to command. By the measure of where he started he had won, and by more than history allowed him."
       }
-    ]
+    ],
+    "turning_point": true
   },
   {
     "historian_note": "Alternate history. This card exists only off the historical line; it extrapolates from Wilson's account of the real turn and awaits a sourcing review.",
@@ -6582,7 +6620,8 @@
           "option:opt_alt_final_summary"
         ]
       }
-    ]
+    ],
+    "turning_point": true
   },
   {
     "id": "card_fred_crown_offer",
@@ -6633,6 +6672,9 @@
         ],
         "causal_claim_ids": [
           "claim_fred_crown_offer"
+        ],
+        "makes_promises": [
+          "pr_bohemian_crown"
         ]
       },
       {
@@ -6681,7 +6723,8 @@
         ]
       }
     ],
-    "woodcut": "woodcuts/card_fred_crown_offer.svg"
+    "woodcut": "woodcuts/card_fred_crown_offer.svg",
+    "turning_point": true
   },
   {
     "historian_note": "Alternate history. This card exists only off the historical line; it extrapolates from Wilson's account of the real turn and awaits a sourcing review.",
@@ -6764,6 +6807,9 @@
           "needs_cross_source_check",
           "card:card_fred_alt_crown_begging",
           "option:opt_fred_alt_mediate"
+        ],
+        "makes_promises": [
+          "pr_emperor_loyalty"
         ]
       },
       {
@@ -6790,7 +6836,8 @@
           "option:opt_fred_alt_neutral"
         ]
       }
-    ]
+    ],
+    "turning_point": true
   },
   {
     "historian_note": "Alternate history. This card exists only off the historical line; it extrapolates from Wilson's account of the real turn and awaits a sourcing review.",
@@ -7085,7 +7132,8 @@
           "option:opt_fred_alt_asylum"
         ]
       }
-    ]
+    ],
+    "turning_point": true
   },
   {
     "historian_note": "Alternate history. This card exists only off the historical line; it extrapolates from Wilson's account of the real turn and awaits a sourcing review.",
@@ -7277,7 +7325,8 @@
           "option:opt_fred_alt_appeal_law"
         ]
       }
-    ]
+    ],
+    "turning_point": true
   },
   {
     "historian_note": "Alternate history. This card exists only off the historical line; it extrapolates from Wilson's account of the real turn and awaits a sourcing review.",
@@ -7572,7 +7621,8 @@
           "option:opt_fred_alt_cede_upper_palatinate"
         ]
       }
-    ]
+    ],
+    "turning_point": true
   },
   {
     "historian_note": "Alternate history. This card exists only off the historical line; it extrapolates from Wilson's account of the real turn and awaits a sourcing review.",
@@ -7783,7 +7833,8 @@
           "option:opt_fred_alt_loyal_emperor"
         ]
       }
-    ]
+    ],
+    "turning_point": true
   },
   {
     "historian_note": "Alternate history. This card exists only off the historical line; it extrapolates from Wilson's account of the real turn and awaits a sourcing review.",
@@ -7905,6 +7956,9 @@
           "needs_cross_source_check",
           "card:card_fred_union",
           "option:opt_fred_bind_union"
+        ],
+        "makes_promises": [
+          "pr_union"
         ]
       },
       {
@@ -7929,7 +7983,8 @@
     "woodcut": "woodcuts/card_fred_union.svg",
     "excludes_memory_tags": [
       "crown_declined"
-    ]
+    ],
+    "turning_point": true
   },
   {
     "id": "card_fred_foreign",
@@ -8041,6 +8096,9 @@
         ],
         "causal_claim_ids": [
           "claim_fred_bethlen"
+        ],
+        "makes_promises": [
+          "pr_bethlen"
         ]
       },
       {
@@ -8068,7 +8126,8 @@
     "woodcut": "woodcuts/card_fred_bethlen.svg",
     "excludes_memory_tags": [
       "crown_declined"
-    ]
+    ],
+    "turning_point": true
   },
   {
     "id": "card_fred_saxony",
@@ -8114,6 +8173,9 @@
           "needs_cross_source_check",
           "card:card_fred_saxony",
           "option:opt_fred_court_saxony"
+        ],
+        "makes_promises": [
+          "pr_saxon_restraint"
         ]
       },
       {
@@ -8854,7 +8916,8 @@
     "woodcut": "woodcuts/card_fred_white_mountain_eve.svg",
     "excludes_memory_tags": [
       "crown_declined"
-    ]
+    ],
+    "turning_point": true
   },
   {
     "historian_note": "Alternate history. This card exists only off the historical line; it extrapolates from Wilson's account of the real turn and awaits a sourcing review.",
@@ -9062,7 +9125,8 @@
           "option:opt_fred_alt_consolidate"
         ]
       }
-    ]
+    ],
+    "turning_point": true
   },
   {
     "historian_note": "Alternate history. This card exists only off the historical line; it extrapolates from Wilson's account of the real turn and awaits a sourcing review.",
@@ -9451,7 +9515,8 @@
           "option:opt_fred_alt_outside_reich"
         ]
       }
-    ]
+    ],
+    "turning_point": true
   },
   {
     "historian_note": "Alternate history. This card exists only off the historical line; it extrapolates from Wilson's account of the real turn and awaits a sourcing review.",
@@ -9698,7 +9763,8 @@
           "option:opt_fred_alt_negotiate_partition"
         ]
       }
-    ]
+    ],
+    "turning_point": true
   },
   {
     "historian_note": "Alternate history. This card exists only off the historical line; it extrapolates from Wilson's account of the real turn and awaits a sourcing review.",
@@ -9778,7 +9844,8 @@
           "option:opt_fred_alt_hereditary"
         ]
       }
-    ]
+    ],
+    "turning_point": true
   },
   {
     "id": "card_fred_white_mountain_after",
@@ -9873,7 +9940,8 @@
       "white_mountain_won",
       "white_mountain_stalemate",
       "prague_held"
-    ]
+    ],
+    "turning_point": true
   },
   {
     "id": "card_fred_peripheries",
@@ -10050,7 +10118,8 @@
       "white_mountain_won",
       "white_mountain_stalemate",
       "prague_held"
-    ]
+    ],
+    "turning_point": true
   },
   {
     "id": "card_fred_defend_rhine",
@@ -10276,7 +10345,8 @@
       "white_mountain_won",
       "white_mountain_stalemate",
       "prague_held"
-    ]
+    ],
+    "turning_point": true
   },
   {
     "id": "card_fred_transfer",
@@ -10636,6 +10706,9 @@
         ],
         "causal_claim_ids": [
           "claim_fred_swedish"
+        ],
+        "makes_promises": [
+          "pr_gustavus"
         ]
       },
       {
@@ -10665,7 +10738,8 @@
       "white_mountain_won",
       "white_mountain_stalemate",
       "prague_held"
-    ]
+    ],
+    "turning_point": true
   },
   {
     "id": "card_fred_gustavus_terms",
@@ -10735,7 +10809,8 @@
       "white_mountain_won",
       "white_mountain_stalemate",
       "prague_held"
-    ]
+    ],
+    "turning_point": true
   },
   {
     "id": "card_fred_death",
@@ -10805,6 +10880,7 @@
       "white_mountain_won",
       "white_mountain_stalemate",
       "prague_held"
-    ]
+    ],
+    "turning_point": true
   }
 ]

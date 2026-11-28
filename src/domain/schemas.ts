@@ -239,6 +239,43 @@ const playableRoleRecordSchema = z.object({
     )
     .min(2),
   historical_outcome: z.string().min(1).optional(),
+  policies: z
+    .array(
+      z.object({
+        id: z.string().min(1),
+        name: z.string().min(1),
+        default: z.string().min(1),
+        stances: z
+          .array(
+            z.object({
+              id: z.string().min(1),
+              label: z.string().min(1),
+              summary: z.string().min(1),
+              weights: z.partialRecord(pressureKeySchema, z.number()),
+            }),
+          )
+          .min(2),
+      }),
+    )
+    .optional(),
+  policy_change_cost: z.partialRecord(pressureKeySchema, z.number()).optional(),
+  promises: z
+    .array(
+      z.object({
+        id: z.string().min(1),
+        party: z.string().min(1),
+        text: z.string().min(1),
+        kept_by_tags: z.array(z.string().min(1)).optional(),
+        broken_by_tags: z.array(z.string().min(1)).optional(),
+        broken_by_options: z.array(z.string().min(1)).optional(),
+        kept_text: z.string().min(1).optional(),
+        broken_text: z.string().min(1),
+        penalty: z.partialRecord(pressureKeySchema, z.number()),
+        penalty_tags: z.array(z.string().min(1)).optional(),
+        reward: z.partialRecord(pressureKeySchema, z.number()).optional(),
+      }),
+    )
+    .optional(),
   clean_victory_titles: z.array(z.string().min(1)).optional(),
   source_refs: sourceRefsSchema,
   review_status: reviewStatusSchema,
@@ -325,6 +362,7 @@ const cardOptionRecordSchema = z.object({
   requires_any_memory_tags: z.array(z.string().min(1)).min(1).optional(),
   excludes_memory_tags: z.array(z.string().min(1)).optional(),
   contest: contestRecordSchema.optional(),
+  makes_promises: z.array(z.string().min(1)).optional(),
   scheduled_effects: z
     .array(
       z.object({
@@ -381,6 +419,7 @@ const cardRecordSchema = z.object({
   memory_variants: z.array(cardMemoryVariantRecordSchema).optional(),
   pressure_variants: z.array(cardPressureVariantRecordSchema).optional(),
   context_links: z.array(cardContextLinkRecordSchema).optional(),
+  turning_point: z.boolean().optional(),
   forced_course: z
     .object({
       requires_pressures: z.array(pressureConditionRecordSchema).min(1),
@@ -558,7 +597,17 @@ export function validateGameDatabase(database: unknown): GameDatabase {
         `Unknown forced_course option in card ${card.id}: ${card.forced_course.option_id}`,
       );
     }
+    const rolePromises = new Set(
+      (parsed.playable_roles.find((role) => role.id === card.role_id)?.promises ?? []).map(
+        (promise) => promise.id,
+      ),
+    );
     card.options.forEach((option) => {
+      option.makes_promises?.forEach((promiseId) => {
+        if (!rolePromises.has(promiseId)) {
+          throw new Error(`Unknown promise in option ${option.id}: ${promiseId}`);
+        }
+      });
       if (option.historical_option !== true) {
         if (
           !option.counterfactual_source_status ||

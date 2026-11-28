@@ -83,11 +83,25 @@ describe("Empire in Ashes app", () => {
 
     fireEvent.click(screen.getByRole("button", { name: /proceed to the next decision/i }));
 
-    expect(screen.getByText(/union and league/i)).toBeInTheDocument();
+    // Ordinary business goes to the council, under standing orders.
+    expect(screen.getByText(/business of the council/i)).toBeInTheDocument();
+    expect(screen.getByRole("group", { name: /the church/i })).toBeInTheDocument();
+    expect(screen.getAllByText(/union and league/i).length).toBeGreaterThan(0);
+    expect(screen.queryByText(/aftermath/i)).not.toBeInTheDocument();
+
+    // The ruler may take any of it in hand and decide it personally.
+    fireEvent.click(screen.getByRole("button", { name: /take this in hand/i }));
     expect(screen.getByText(/court has been moderate/i)).toBeInTheDocument();
     expect(screen.queryByText(/because the court has chosen/i)).not.toBeInTheDocument();
     expect(screen.getByText(/Suffer the leagues to stand/i)).toBeInTheDocument();
-    expect(screen.queryByText(/aftermath/i)).not.toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: /leave it to the council/i }));
+
+    // Letting the council proceed settles a run of matters at once.
+    fireEvent.click(screen.getByRole("button", { name: /let the council proceed/i }));
+    expect(screen.getByText(/the council has sat/i)).toBeInTheDocument();
+    expect(container.querySelectorAll(".council-record li").length).toBeGreaterThan(1);
+    fireEvent.click(screen.getByRole("button", { name: /to the next great decision/i }));
+    expect(screen.getByText(/a turning point of the reign/i)).toBeInTheDocument();
   });
 
   it("opens an in-game dossier popover for an important historical term", () => {

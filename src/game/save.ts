@@ -27,6 +27,10 @@ export function loadGame(storage: StorageAdapter): GameState | null {
       ? state.resolved_card_ids
       : (state.log ?? []).map((entry) => entry.card_id),
     scheduled: Array.isArray(state.scheduled) ? state.scheduled : [],
+    // Older saves predate standing policy and promises; the app fills in the
+    // role's default policies (normalizeState) once the database is at hand.
+    policies: state.policies ?? {},
+    promises: Array.isArray(state.promises) ? state.promises : [],
   };
 }
 
