@@ -128,6 +128,96 @@
     },
     "outcome_endings": [
       {
+        "title": "The War That Never Was",
+        "legacy": "He died emperor of a strained, quarrelsome, unburned Empire. Bohemia kept its Letter of Majesty, the Palatine kept his hat, and the phrase 'the Thirty Years' War' was never coined, because there was no war to name.",
+        "inheritance": "Ferdinand III inherits a Catholic dynasty over a half-Protestant Empire, a Counter-Reformation unfinished, and some eight million Germans who in history died and here did not.",
+        "comparison": "History's Ferdinand chose the scaffold over the table in 1618 and won a war that outlived him by eleven years. This one paid for peace in the coin he valued most — the faith's advance — and kept the Empire whole.",
+        "path_signals": [
+          "The Bohemian rising settled at the table",
+          "Sweden never came"
+        ],
+        "match": [
+          {
+            "all_of_tags": [
+              "bohemian_compromise",
+              "swede_stays_home"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "A Peace Postponed",
+        "legacy": "He averted the war of 1618 only to meet a different one in 1630, from the north, with no veteran army and no Bohemian victory behind him. The Empire was spared a decade of war — not the war itself.",
+        "inheritance": "Ferdinand III inherits a younger, smaller war than history's, and an Empire less ravaged and less obedient than the one history gave him.",
+        "comparison": "History's war began in Prague. This one began at Peenemünde, twelve years later — and every year of that delay was a harvest that was gathered.",
+        "path_signals": [
+          "The Bohemian rising settled at the table",
+          "Sweden landed in 1630"
+        ],
+        "match": [
+          {
+            "all_of_tags": [
+              "bohemian_compromise",
+              "swedish_landing_alt"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "The Compromise Emperor",
+        "legacy": "He made the bargain of 1618 hold and governed by the Letter of Majesty he had once meant to unpick. Catholics called him timid; Protestants never quite trusted him; the Empire endured him.",
+        "inheritance": "Ferdinand III inherits an Empire at peace and a Counter-Reformation postponed.",
+        "comparison": "History's Ferdinand would not concede what this one did. The price of his victories was thirty years of war; the price of this restraint was the faith's slower advance.",
+        "path_signals": [
+          "The Bohemian rising settled at the table"
+        ],
+        "match": [
+          {
+            "all_of_tags": [
+              "bohemian_compromise"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "The Swede Turned Back",
+        "legacy": "At Breitenfeld the tercios held, and the Lion of the North went home with his guns lost. No Lützen, no Gollersdorf, no murder at Eger: the Empire's war became a war with France, fought from strength.",
+        "inheritance": "Ferdinand III inherits a victorious Habsburg Empire facing a France that has learned it must fight in its own name.",
+        "comparison": "History's Ferdinand had to recall Wallenstein and then have him killed. This one kept an army in being and Saxony out of the Swede's camp — and Breitenfeld went the other way.",
+        "path_signals": [
+          "Victory at Breitenfeld"
+        ],
+        "match": [
+          {
+            "all_of_tags": [
+              "breitenfeld_won"
+            ],
+            "any_of_tags": [
+              [
+                "general_congress_1633",
+                "swedish_peace_pomerania"
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Master of the Empire",
+        "legacy": "Breitenfeld won, the Swede broken, Saxony humbled: for a few years no prince in Germany could say no to Vienna. Then France came in its own name, and the bill for mastery arrived.",
+        "inheritance": "Ferdinand III inherits more power than any emperor since Charles V, and the coalition such power always summons.",
+        "comparison": "History denied Ferdinand this moment by an afternoon's fighting near Leipzig. Granted it, he found that victory widened the war rather than ending it.",
+        "path_signals": [
+          "Victory at Breitenfeld"
+        ],
+        "match": [
+          {
+            "all_of_tags": [
+              "breitenfeld_won"
+            ]
+          }
+        ]
+      },
+      {
         "title": "Army Recovered, Trust Spent",
         "legacy": "The crown regains command from Wallenstein only after proving that its greatest servant can also become its most dangerous power center.",
         "inheritance": "Ferdinand III inherits an imperial army that can still fight, but officers and princes now watch Vienna's promises with sharpened suspicion.",
@@ -265,6 +355,30 @@
           "restitution_diet_interpretation"
         ],
         "signal": "Ecclesiastical restitution shapes the late reign"
+      },
+      {
+        "any_of_tags": [
+          "onate_honored"
+        ],
+        "signal": "Alsace ceded to Spain under the Oñate compact"
+      },
+      {
+        "any_of_tags": [
+          "mantua_army"
+        ],
+        "signal": "An imperial army sent to Mantua"
+      },
+      {
+        "any_of_tags": [
+          "palatine_reconciled"
+        ],
+        "signal": "The Elector Palatine reconciled"
+      },
+      {
+        "any_of_tags": [
+          "punish_saxony"
+        ],
+        "signal": "Saxony punished for its Swedish alliance"
       }
     ],
     "woodcuts": {
@@ -420,6 +534,147 @@
     },
     "outcome_endings": [
       {
+        "title": "A Protestant Kingdom of Bohemia",
+        "legacy": "The Habsburgs came twice and were turned back twice. An elected Calvinist king rules a Bohemia that kept its charter, and the Catholic reconquest of central Europe stops at the Bohemian forest.",
+        "inheritance": "His heirs inherit a kingdom, an electoral vote — perhaps two — and a Europe in which the Reformation's frontier runs a hundred miles further east than history drew it.",
+        "comparison": "History gave Frederick one winter. Here the preparations he neglected — the Union's regiments, Bethlen's horse, a neutral Saxony, paid soldiers — carried the day on the White Mountain and after.",
+        "path_signals": [
+          "The Habsburg counterstroke turned back"
+        ],
+        "match": [
+          {
+            "all_of_tags": [
+              "counterstroke_beaten"
+            ]
+          },
+          {
+            "all_of_tags": [
+              "vienna_terms",
+              "kingship_recognized"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Two Crowns, One Peace",
+        "legacy": "Bohemia is his, but not all of it, and not for nothing. A peace of exhaustion leaves an elected king in Prague and the Habsburgs in Brno and Breslau, glaring at one another across a new frontier.",
+        "inheritance": "His heirs inherit a smaller kingdom that survived — and a border that will need defending for a generation.",
+        "comparison": "History's Frederick lost everything in an hour. This one traded the edges of the kingdom to keep its heart.",
+        "path_signals": [
+          "Bohemia partitioned by a peace of exhaustion"
+        ],
+        "match": [
+          {
+            "any_of_tags": [
+              [
+                "partition_peace",
+                "vienna_terms"
+              ]
+            ],
+            "none_of_tags": [
+              "kingdom_overrun"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "The Winter King Who Saw Spring",
+        "defeat": true,
+        "legacy": "He did what history says he could not: won on the White Mountain. Then he lost the kingdom anyway, three years later and more slowly, to the armies Spain and Bavaria rebuilt while he governed.",
+        "inheritance": "His heirs inherit an exile's claim — but also the memory that the Habsburgs could be beaten.",
+        "comparison": "A victory is a beginning, not a settlement. History's defeat came quickly; this one came late, and cost more lives.",
+        "path_signals": [
+          "Bohemia overrun after a victory"
+        ],
+        "match": [
+          {
+            "all_of_tags": [
+              "kingdom_overrun"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "The Conscience of the Empire",
+        "legacy": "The elector who would not take a stolen crown kept his lands, his hat and his word — and became the man both camps sent for when they needed a Protestant who could be trusted. Bohemia fell without him; the Palatinate never did.",
+        "inheritance": "Charles Louis inherits an undiminished electorate and a father's name that means restraint rather than ruin.",
+        "comparison": "History's Frederick gambled everything on Bohemia and lost it. This one refused the stake, and the Rhine was spared a war that history fought across it for thirty years.",
+        "path_signals": [
+          "The electoral dignity kept without a war"
+        ],
+        "match": [
+          {
+            "all_of_tags": [
+              "crown_declined",
+              "electorate_kept"
+            ],
+            "none_of_tags": [
+              "palatinate_occupied_spain",
+              "joined_sweden_as_elector"
+            ],
+            "pressures": [
+              {
+                "pressure": "confessional_legitimacy",
+                "min": 30
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Stripped Without a War",
+        "defeat": true,
+        "legacy": "He declined a crown to keep his electoral hat, and lost the hat anyway — to lawyers rather than armies, on a pretext his own caution had not quite removed.",
+        "inheritance": "His heirs inherit the Palatinate without its dignity: the very loss history inflicted, arrived at by a gentler road.",
+        "comparison": "History stripped Frederick after a rebellion. Here the Bavarian wanted the hat regardless; prudence delayed his appetite but did not starve it.",
+        "path_signals": [
+          "The electoral dignity lost to Bavaria"
+        ],
+        "match": [
+          {
+            "all_of_tags": [
+              "crown_declined",
+              "electorate_stripped"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "The Rhine Burns Anyway",
+        "defeat": true,
+        "legacy": "He refused the Bohemian crown and Spain took his homeland regardless. The Spanish Road ran where it always ran, and the Palatinate stood across it.",
+        "inheritance": "His heirs inherit a title and a ruined country under Spanish garrisons.",
+        "comparison": "History's lesson, reached from the other side: the Palatinate's danger was never only Frederick's ambition, but its place on the map.",
+        "path_signals": [
+          "The Lower Palatinate under Spanish garrisons"
+        ],
+        "match": [
+          {
+            "all_of_tags": [
+              "crown_declined",
+              "palatinate_occupied_spain"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Elector Under the Swedish Star",
+        "legacy": "He refused one foreign adventure and joined another — but as an elector with an army, not an exile with a claim. The Rhine became a Swedish front, and the Palatinate paid in fire for its prince's alliance.",
+        "inheritance": "His heirs inherit their lands and a seat at Sweden's table, and the bill for both.",
+        "comparison": "History's Frederick followed Gustavus as a supplicant and died at Mainz. This one rode beside him.",
+        "path_signals": [
+          "Allied with Sweden as a sitting elector"
+        ],
+        "match": [
+          {
+            "all_of_tags": [
+              "crown_declined",
+              "joined_sweden_as_elector"
+            ]
+          }
+        ]
+      },
+      {
         "title": "The Crown Held",
         "legacy": "Against every expectation, Bohemia holds. A Protestant king sits secure in Prague, the estates behind him and the emperor checked. The gamble has paid off.",
         "inheritance": "His heirs inherit not an exile's claim but a kingdom, and a Protestant cause that won where history says it could only lose.",
@@ -442,6 +697,9 @@
                 "pressure": "estate_trust",
                 "min": 52
               }
+            ],
+            "none_of_tags": [
+              "crown_declined"
             ]
           }
         ]
@@ -509,6 +767,36 @@
           "electorate_lost"
         ],
         "signal": "The electoral dignity passed to Bavaria"
+      },
+      {
+        "any_of_tags": [
+          "white_mountain_won"
+        ],
+        "signal": "Victory on the White Mountain"
+      },
+      {
+        "any_of_tags": [
+          "prague_held"
+        ],
+        "signal": "Prague held through the winter siege"
+      },
+      {
+        "any_of_tags": [
+          "kingship_recognized"
+        ],
+        "signal": "Recognised King and Elector of Bohemia"
+      },
+      {
+        "any_of_tags": [
+          "rhine_held"
+        ],
+        "signal": "Spinola turned back from the Rhine"
+      },
+      {
+        "any_of_tags": [
+          "bohemia_survives_1620"
+        ],
+        "signal": "The Bohemian revolt saved by Palatine arms"
       }
     ],
     "woodcuts": {
@@ -542,7 +830,9 @@
     ],
     "review_status": "needs_review",
     "clean_victory_titles": [
-      "The Crown Held"
+      "The Crown Held",
+      "A Protestant Kingdom of Bohemia",
+      "The Conscience of the Empire"
     ]
   }
 ]

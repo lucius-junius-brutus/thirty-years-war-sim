@@ -845,5 +845,61 @@
     "source_refs": [
       "src_wilson_europes_tragedy"
     ]
+  },
+  {
+    "id": "claim_alt_fred_declined",
+    "historical_fact": "Frederick accepted the Bohemian crown in 1619; John George of Saxony and the Duke of Savoy were among the other candidates the estates considered.",
+    "source_backed_interpretation": "Counterfactual extrapolation for an alternate-history branch, built outward from Wilson's account of the historical turn. Had Frederick declined, the Bohemian estates would have sought another king, the Protestant Union would have stayed a Rhineland defensive league, and the Palatinate would have faced the Spanish Road question without the stain of rebellion.",
+    "causal_claim": "Had Frederick declined, the Bohemian estates would have sought another king, the Protestant Union would have stayed a Rhineland defensive league, and the Palatinate would have faced the Spanish Road question without the stain of rebellion.",
+    "game_abstraction": "An alternate-history branch: what plausibly follows if the player breaks from the record at this hinge.",
+    "player_facing_text": "Had Frederick declined, the Bohemian estates would have sought another king, the Protestant Union would have stayed a Rhineland defensive league, and the Palatinate would have faced the Spanish Road question without the stain of rebellion.",
+    "mechanical_effect": "Opens a branch of the deck in place of the historical sequence; trades the usual pressures against one another.",
+    "confidence": "low",
+    "review_status": "needs_review",
+    "source_refs": [
+      "src_wilson_europes_tragedy"
+    ]
+  },
+  {
+    "id": "claim_alt_fred_victory",
+    "historical_fact": "At White Mountain (8 November 1620) the Bohemian army, unpaid and without Union or Saxon support, broke in about an hour.",
+    "source_backed_interpretation": "Counterfactual extrapolation for an alternate-history branch, built outward from Wilson's account of the historical turn. A Bohemian army with the Union's regiments, Bethlen's horse, paid troops, and a neutral Saxony could plausibly have held the hill or the city through the winter, forcing the Habsburgs to bargain.",
+    "causal_claim": "A Bohemian army with the Union's regiments, Bethlen's horse, paid troops, and a neutral Saxony could plausibly have held the hill or the city through the winter, forcing the Habsburgs to bargain.",
+    "game_abstraction": "An alternate-history branch: what plausibly follows if the player breaks from the record at this hinge.",
+    "player_facing_text": "A Bohemian army with the Union's regiments, Bethlen's horse, paid troops, and a neutral Saxony could plausibly have held the hill or the city through the winter, forcing the Habsburgs to bargain.",
+    "mechanical_effect": "Opens a branch of the deck in place of the historical sequence; trades the usual pressures against one another.",
+    "confidence": "low",
+    "review_status": "needs_review",
+    "source_refs": [
+      "src_wilson_europes_tragedy"
+    ]
+  },
+  {
+    "id": "claim_alt_ferd_compromise",
+    "historical_fact": "In 1618–19 Klesl and the moderates kept channels to the Bohemian directors open until Ferdinand had Klesl arrested and the talks collapsed.",
+    "source_backed_interpretation": "Counterfactual extrapolation for an alternate-history branch, built outward from Wilson's account of the historical turn. A settlement that confirmed the Letter of Majesty, disarmed the directors, and was guaranteed by the moderates of both sides could have contained the Bohemian rising as a constitutional dispute rather than a war.",
+    "causal_claim": "A settlement that confirmed the Letter of Majesty, disarmed the directors, and was guaranteed by the moderates of both sides could have contained the Bohemian rising as a constitutional dispute rather than a war.",
+    "game_abstraction": "An alternate-history branch: what plausibly follows if the player breaks from the record at this hinge.",
+    "player_facing_text": "A settlement that confirmed the Letter of Majesty, disarmed the directors, and was guaranteed by the moderates of both sides could have contained the Bohemian rising as a constitutional dispute rather than a war.",
+    "mechanical_effect": "Opens a branch of the deck in place of the historical sequence; trades the usual pressures against one another.",
+    "confidence": "low",
+    "review_status": "needs_review",
+    "source_refs": [
+      "src_wilson_europes_tragedy"
+    ]
+  },
+  {
+    "id": "claim_alt_ferd_breitenfeld",
+    "historical_fact": "Tilly's veteran army was destroyed at Breitenfeld in September 1631 by Gustavus Adolphus and the Saxons; Wallenstein's army had been dismissed in 1630.",
+    "source_backed_interpretation": "Counterfactual extrapolation for an alternate-history branch, built outward from Wilson's account of the historical turn. With Saxony neutral and a larger imperial army still in being, Breitenfeld could have gone the other way, throwing Sweden back on the Baltic and changing every bargain that followed.",
+    "causal_claim": "With Saxony neutral and a larger imperial army still in being, Breitenfeld could have gone the other way, throwing Sweden back on the Baltic and changing every bargain that followed.",
+    "game_abstraction": "An alternate-history branch: what plausibly follows if the player breaks from the record at this hinge.",
+    "player_facing_text": "With Saxony neutral and a larger imperial army still in being, Breitenfeld could have gone the other way, throwing Sweden back on the Baltic and changing every bargain that followed.",
+    "mechanical_effect": "Opens a branch of the deck in place of the historical sequence; trades the usual pressures against one another.",
+    "confidence": "low",
+    "review_status": "needs_review",
+    "source_refs": [
+      "src_wilson_europes_tragedy"
+    ]
   }
 ]

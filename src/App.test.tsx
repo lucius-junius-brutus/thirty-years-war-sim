@@ -5,6 +5,9 @@ import App from "./App";
 describe("Empire in Ashes app", () => {
   beforeEach(() => {
     window.history.pushState({}, "", "/");
+    // Each test starts from a fresh campaign: an earlier test's autosave must not
+    // drop the next one straight into play.
+    window.localStorage.clear();
   });
 
   it("renders the political desk and advances after a choice", async () => {

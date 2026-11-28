@@ -1,6 +1,8 @@
 import type {
   CardRecord,
   CardOptionRecord,
+  ContestOutcomeRecord,
+  StateConditionRecord,
   CollapseEndingRecord,
   GameDatabase,
   OutcomeConditionRecord,
@@ -26,6 +28,22 @@ export interface GameLogEntry {
   memory_tags_added?: string[];
   // Notes for scheduled consequences of earlier choices that fired this turn.
   deferred_notes: string[];
+  // For a contested course: how the tally came out and which result it produced.
+  contest?: ContestResolution;
+}
+
+export interface ContestFactorResult {
+  label: string;
+  weight: number;
+}
+
+export interface ContestResolution {
+  title: string;
+  score: number;
+  factors: ContestFactorResult[];
+  outcome_id: string;
+  outcome_label: string;
+  prospect: string;
 }
 
 export interface ScheduledItem {
@@ -97,6 +115,8 @@ export interface OutcomeScore {
   dangers: string[];
   // True when the reign collapsed (a failure ending) rather than running its course.
   failure: boolean;
+  // True for a collapse, or for an authored ending marked as a defeat.
+  defeat: boolean;
 }
 
 export function createInitialGameState(
@@ -228,8 +248,15 @@ export function chooseOption(
   const due = ticked.filter((item) => item.remaining <= 0);
   const stillPending = ticked.filter((item) => item.remaining > 0);
 
+  // A contested course is settled by the state it is attempted from.
+  const contest = option.contest ? resolveContest(database, option, state) : null;
+  const contestOutcome = contest
+    ? option.contest!.outcomes.find((item) => item.id === contest.outcome_id)!
+    : null;
+
   const choiceEffects = mergeEffects(
     option.effects,
+    contestOutcome?.effects ?? {},
     ...due.map((item) => item.effects ?? {}),
   );
   const pressuresAfterChoice = applyEffects(state.pressures, choiceEffects);
@@ -241,10 +268,12 @@ export function chooseOption(
   );
   const combinedEffects = mergeEffects(choiceEffects, escalation);
   const pressures = applyEffects(pressuresAfterChoice, escalation);
-  const memoryTags = mergeMemoryTags(state.memory_tags, [
+  const tagsAdded = [
     ...(option.memory_tags ?? []),
+    ...(contestOutcome?.memory_tags ?? []),
     ...due.flatMap((item) => item.memory_tags ?? []),
-  ]);
+  ];
+  const memoryTags = mergeMemoryTags(state.memory_tags, tagsAdded);
   const deferredNotes = due.map((item) => item.note);
 
   // Schedule this option's own deferred consequences for a later turn.
@@ -291,13 +320,16 @@ export function chooseOption(
         date_label: currentCard.date_label,
         title: currentCard.title,
         choice: option.label,
-        consequence: option.consequence,
-        aftermath: option.consequence,
+        consequence: contestOutcome?.consequence ?? option.consequence,
+        aftermath: contestOutcome
+          ? `${option.consequence} ${contestOutcome.consequence}`
+          : option.consequence,
         docket_changes: docketChanges,
         causal_claim_ids: option.causal_claim_ids,
         pressure_delta: combinedEffects,
-        memory_tags_added: option.memory_tags,
+        memory_tags_added: [...new Set(tagsAdded)],
         deferred_notes: deferredNotes,
+        ...(contest ? { contest } : {}),
       },
     ],
   };
@@ -348,9 +380,9 @@ export function getOptionAvailability(
 }
 
 function optionMemoryAllowed(option: CardOptionRecord, memoryTags: string[]) {
-  const hasAllRequired = (option.requires_memory_tags ?? []).every((tag) =>
-    memoryTags.includes(tag),
-  );
+  const hasAllRequired =
+    (option.requires_memory_tags ?? []).every((tag) => memoryTags.includes(tag)) &&
+    hasAnyRequired(option.requires_any_memory_tags, memoryTags);
   const hasExcluded = (option.excludes_memory_tags ?? []).some((tag) =>
     memoryTags.includes(tag),
   );
@@ -620,6 +652,9 @@ function outcomeConditionMatches(
   ) {
     return false;
   }
+  if (condition.none_of_tags && condition.none_of_tags.some((tag) => ctx.tags.has(tag))) {
+    return false;
+  }
   if (condition.min_dangers !== undefined && ctx.dangerCount < condition.min_dangers) {
     return false;
   }
@@ -682,6 +717,7 @@ export function scoreOutcome(
     return {
       ...failure,
       failure: true,
+      defeat: true,
       strengths: strengths.map(([key]) => key),
       dangers: dangers.map(([key]) => key),
     };
@@ -718,6 +754,57 @@ export function scoreOutcome(
     strengths: strengths.map(([key]) => key),
     dangers: dangers.map(([key]) => key),
     failure: false,
+    defeat: ending.defeat === true,
+  };
+}
+
+// Does a tag/pressure condition hold on the given tags and pressures?
+export function stateConditionHolds(
+  condition: StateConditionRecord,
+  tags: string[] | Set<string>,
+  pressures: PressureMap,
+): boolean {
+  const has = (tag: string) =>
+    tags instanceof Set ? tags.has(tag) : tags.includes(tag);
+  if (condition.all_of_tags && !condition.all_of_tags.every(has)) return false;
+  if (condition.any_of_tags && condition.any_of_tags.length > 0 && !condition.any_of_tags.some(has)) {
+    return false;
+  }
+  if (condition.none_of_tags && condition.none_of_tags.some(has)) return false;
+  if (condition.pressures && !matchesPressureConditions(condition.pressures, pressures)) {
+    return false;
+  }
+  return true;
+}
+
+// Tally a contested course against the state it would be attempted from: each
+// factor that holds adds its weight; the first outcome whose min_score the tally
+// meets is the result. Deterministic, so the player can read the odds.
+export function resolveContest(
+  database: GameDatabase,
+  option: CardOptionRecord,
+  state: GameState,
+): ContestResolution {
+  const contest = option.contest;
+  if (!contest) {
+    throw new Error(`Option ${option.id} is not contested`);
+  }
+  const tags = getEffectiveMemoryTags(database, state);
+  const factors = contest.factors
+    .filter((factor) => stateConditionHolds(factor.when, tags, state.pressures))
+    .map((factor) => ({ label: factor.label, weight: factor.weight }));
+  const score = (contest.base_score ?? 0) + factors.reduce((sum, f) => sum + f.weight, 0);
+  const outcome: ContestOutcomeRecord =
+    contest.outcomes.find(
+      (item) => item.min_score === undefined || score >= item.min_score,
+    ) ?? contest.outcomes[contest.outcomes.length - 1];
+  return {
+    title: contest.title,
+    score,
+    factors,
+    outcome_id: outcome.id,
+    outcome_label: outcome.label,
+    prospect: outcome.prospect,
   };
 }
 
@@ -777,13 +864,18 @@ function getDocketChanges(
       date_label: card.date_label,
     }));
 
-  return [...added, ...removed].slice(0, 6);
+  // Keep the list short: a branch can open or close a whole arc at once.
+  return [...added.slice(0, 6), ...removed.slice(0, 6)];
+}
+
+function hasAnyRequired(tags: string[] | undefined, memoryTags: string[]) {
+  return !tags || tags.length === 0 || tags.some((tag) => memoryTags.includes(tag));
 }
 
 function cardMatchesMemory(card: CardRecord, memoryTags: string[]) {
-  const hasAllRequired = (card.requires_memory_tags ?? []).every((tag) =>
-    memoryTags.includes(tag),
-  );
+  const hasAllRequired =
+    (card.requires_memory_tags ?? []).every((tag) => memoryTags.includes(tag)) &&
+    hasAnyRequired(card.requires_any_memory_tags, memoryTags);
   const hasExcluded = (card.excludes_memory_tags ?? []).some((tag) =>
     memoryTags.includes(tag),
   );
@@ -814,6 +906,11 @@ function getMemoryReasons(card: CardRecord, memoryTags: string[]) {
       reasons.push(`requires memory tag "${tag}"`);
     }
   });
+  if (!hasAnyRequired(card.requires_any_memory_tags, memoryTags)) {
+    reasons.push(
+      `requires one of ${(card.requires_any_memory_tags ?? []).map((t) => `"${t}"`).join(", ")}`,
+    );
+  }
   (card.excludes_memory_tags ?? []).forEach((tag) => {
     if (memoryTags.includes(tag)) {
       reasons.push(`excludes memory tag "${tag}"`);

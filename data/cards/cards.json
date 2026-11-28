@@ -800,7 +800,7 @@
       {
         "id": "opt_accept_narrow_mediation",
         "label": "Accept a narrow settlement: the directors disarm, the royal authority stands.",
-        "consequence": "The moderates gain words to carry home — but neither the directors nor the Catholic party get the victory each promised its friends, and both begin to look past the table.",
+        "consequence": "You put your name to a narrow settlement: the directors to disarm, the royal authority to stand, the disputed churches to go before mixed commissioners.",
         "effects": {
           "estate_trust": 7,
           "foreign_intervention_risk": -5,
@@ -819,7 +819,169 @@
           "needs_cross_source_check",
           "card:card_1618_mediation_channel",
           "option:opt_accept_narrow_mediation"
-        ]
+        ],
+        "contest": {
+          "title": "Whether the settlement holds",
+          "base_score": -4,
+          "factors": [
+            {
+              "label": "You upheld the Letter of Majesty in 1609",
+              "weight": 1,
+              "when": {
+                "all_of_tags": [
+                  "letter_majesty_broad"
+                ]
+              }
+            },
+            {
+              "label": "The disputed closures suspended in 1617",
+              "weight": 2,
+              "when": {
+                "all_of_tags": [
+                  "bohemian_controlled_clarification"
+                ]
+              }
+            },
+            {
+              "label": "Klesl's moderates trusted since 1617",
+              "weight": 1,
+              "when": {
+                "all_of_tags": [
+                  "klesl_moderation_open"
+                ]
+              }
+            },
+            {
+              "label": "Augsburg treated as a living compact",
+              "weight": 1,
+              "when": {
+                "all_of_tags": [
+                  "augsburg_consultation"
+                ]
+              }
+            },
+            {
+              "label": "A compact sought with your own estates",
+              "weight": 1,
+              "when": {
+                "all_of_tags": [
+                  "styrian_estate_compact"
+                ]
+              }
+            },
+            {
+              "label": "The rising treated as a matter for law",
+              "weight": 1,
+              "when": {
+                "all_of_tags": [
+                  "bohemian_frame_legal"
+                ]
+              }
+            },
+            {
+              "label": "Talks offered on the Letter's articles",
+              "weight": 1,
+              "when": {
+                "all_of_tags": [
+                  "mediation_open"
+                ]
+              }
+            },
+            {
+              "label": "The strict line of 1617 remembered",
+              "weight": -2,
+              "when": {
+                "all_of_tags": [
+                  "bohemian_strict_enforcement"
+                ]
+              }
+            },
+            {
+              "label": "The defenestrators branded traitors",
+              "weight": -1,
+              "when": {
+                "all_of_tags": [
+                  "bohemian_frame_rebellion"
+                ]
+              }
+            },
+            {
+              "label": "Estates who still trust your word",
+              "weight": 1,
+              "when": {
+                "pressures": [
+                  {
+                    "pressure": "estate_trust",
+                    "min": 45
+                  }
+                ]
+              }
+            },
+            {
+              "label": "Zealots at court who will sabotage it",
+              "weight": -1,
+              "when": {
+                "pressures": [
+                  {
+                    "pressure": "confessional_legitimacy",
+                    "min": 80
+                  }
+                ]
+              }
+            },
+            {
+              "label": "The Catholic party in open revolt against the deal",
+              "weight": -3,
+              "when": {
+                "pressures": [
+                  {
+                    "pressure": "confessional_legitimacy",
+                    "max": 40
+                  }
+                ]
+              }
+            },
+            {
+              "label": "A crown too weak to guarantee its word",
+              "weight": -2,
+              "when": {
+                "pressures": [
+                  {
+                    "pressure": "imperial_authority",
+                    "max": 45
+                  }
+                ]
+              }
+            }
+          ],
+          "outcomes": [
+            {
+              "id": "compromise_holds",
+              "label": "The Prague Compromise",
+              "prospect": "The settlement can hold",
+              "min_score": 1,
+              "consequence": "It holds. Thurn's regiments are paid off and sent home, the defenestrators go into a comfortable exile, and the Letter of Majesty is read aloud in the Prague Castle with your seal beneath it. There will be no Bohemian crown to offer anyone.",
+              "effects": {
+                "estate_trust": 8,
+                "foreign_intervention_risk": -6,
+                "devastation": -4,
+                "confessional_legitimacy": -4
+              },
+              "memory_tags": [
+                "bohemian_compromise"
+              ]
+            },
+            {
+              "id": "compromise_fails",
+              "label": "The Talks Collapse",
+              "prospect": "The settlement will not hold",
+              "consequence": "The moderates gain words to carry home — but neither the directors nor the Catholic party get the victory each promised its friends, and both begin to look past the table.",
+              "memory_tags": [
+                "mediation_collapsed"
+              ]
+            }
+          ]
+        }
       },
       {
         "id": "opt_let_mediation_fail",
@@ -855,6 +1017,820 @@
       }
     ],
     "woodcut": "woodcuts/card_1618_mediation_channel.svg"
+  },
+  {
+    "historian_note": "Alternate history. This card exists only off the historical line; it extrapolates from Wilson's account of the real turn and awaits a sourcing review.",
+    "source_refs": [
+      "src_wilson_europes_tragedy"
+    ],
+    "review_status": "needs_review",
+    "id": "card_alt_1619_quiet_election",
+    "role_id": "role_ferdinand_ii",
+    "phase_id": "phase_bohemian_revolt",
+    "woodcut": "woodcuts/card_1619_imperial_election.svg",
+    "date_label": "August 1619",
+    "title": "An Uncontested Crown",
+    "briefing": "Matthias is dead, and the electors gather at Frankfurt with no rebel king in Prague to complicate the count. Your election is all but certain. What remains is the price: the capitulation every emperor swears, and what you choose to write into it.",
+    "situation": "The electors want to know what kind of emperor they are getting.",
+    "causal_claim_ids": [
+      "claim_alt_ferd_compromise"
+    ],
+    "requires_memory_tags": [
+      "bohemian_compromise"
+    ],
+    "context_links": [
+      {
+        "term": "electors",
+        "dossier_id": "dossier_imperial_electors"
+      }
+    ],
+    "options": [
+      {
+        "id": "opt_alt_parity_capitulation",
+        "label": "Swear a capitulation promising confessional parity in the courts.",
+        "consequence": "The Protestant electors vote for you with something like warmth. Rome writes to ask what you meant by it.",
+        "effects": {
+          "estate_trust": 8,
+          "imperial_authority": 4,
+          "confessional_legitimacy": -8
+        },
+        "causal_claim_ids": [
+          "claim_alt_ferd_compromise"
+        ],
+        "memory_tags": [
+          "parity_capitulation"
+        ],
+        "counterfactual_source_status": "game_inference",
+        "research_tags": [
+          "alt_history_branch",
+          "needs_cross_source_check",
+          "card:card_alt_1619_quiet_election",
+          "option:opt_alt_parity_capitulation"
+        ]
+      },
+      {
+        "id": "opt_alt_quiet_program",
+        "label": "Swear the usual terms and pursue the Catholic program quietly.",
+        "consequence": "The election is smooth. The bishops know what you intend; the Lutherans suspect it.",
+        "effects": {
+          "confessional_legitimacy": 6,
+          "imperial_authority": 4,
+          "estate_trust": -4,
+          "foreign_intervention_risk": 2
+        },
+        "causal_claim_ids": [
+          "claim_alt_ferd_compromise"
+        ],
+        "memory_tags": [
+          "quiet_catholic_program"
+        ],
+        "counterfactual_source_status": "game_inference",
+        "research_tags": [
+          "alt_history_branch",
+          "needs_cross_source_check",
+          "card:card_alt_1619_quiet_election",
+          "option:opt_alt_quiet_program"
+        ]
+      },
+      {
+        "id": "opt_alt_aulic_council",
+        "label": "Use the crown to strengthen the Aulic Council's jurisdiction.",
+        "consequence": "Imperial justice will run from Vienna now, not Speyer. Efficient, Catholic in its staffing, and resented.",
+        "effects": {
+          "imperial_authority": 8,
+          "estate_trust": -6,
+          "fiscal_capacity": -4
+        },
+        "causal_claim_ids": [
+          "claim_alt_ferd_compromise"
+        ],
+        "memory_tags": [
+          "aulic_council_strengthened"
+        ],
+        "counterfactual_source_status": "game_inference",
+        "research_tags": [
+          "alt_history_branch",
+          "needs_cross_source_check",
+          "card:card_alt_1619_quiet_election",
+          "option:opt_alt_aulic_council"
+        ]
+      }
+    ]
+  },
+  {
+    "historian_note": "Alternate history. This card exists only off the historical line; it extrapolates from Wilson's account of the real turn and awaits a sourcing review.",
+    "source_refs": [
+      "src_wilson_europes_tragedy"
+    ],
+    "review_status": "needs_review",
+    "id": "card_alt_1621_madrid_debt",
+    "role_id": "role_ferdinand_ii",
+    "phase_id": "phase_palatinate_consolidation",
+    "woodcut": "woodcuts/card_1621_spanish_rhine.svg",
+    "date_label": "1621",
+    "title": "Madrid Calls the Debt",
+    "briefing": "The Dutch truce has expired, and Madrid remembers the Oñate compact: Spain stood aside for your succession in return for the Habsburg fiefs in Alsace and a free road to Flanders. You no longer need Spanish tercios in Bohemia. Spain still needs its road.",
+    "situation": "Pay the family debt, refuse it, or pay it in part.",
+    "causal_claim_ids": [
+      "claim_alt_ferd_compromise"
+    ],
+    "requires_memory_tags": [
+      "bohemian_compromise"
+    ],
+    "context_links": [
+      {
+        "term": "Oñate compact",
+        "dossier_id": "dossier_onate_treaty"
+      },
+      {
+        "term": "Dutch truce",
+        "dossier_id": "dossier_twelve_years_truce"
+      }
+    ],
+    "options": [
+      {
+        "id": "opt_alt_onate_honored",
+        "label": "Honour Oñate: Alsace to Spain and the road open.",
+        "consequence": "The Spanish Habsburgs are bound to you again. So, in the eyes of every Protestant prince on the Rhine, is their war.",
+        "effects": {
+          "dynastic_security": 8,
+          "confessional_legitimacy": 4,
+          "foreign_intervention_risk": 10,
+          "estate_trust": -6
+        },
+        "causal_claim_ids": [
+          "claim_alt_ferd_compromise"
+        ],
+        "memory_tags": [
+          "onate_honored"
+        ],
+        "counterfactual_source_status": "game_inference",
+        "research_tags": [
+          "alt_history_branch",
+          "needs_cross_source_check",
+          "card:card_alt_1621_madrid_debt",
+          "option:opt_alt_onate_honored"
+        ]
+      },
+      {
+        "id": "opt_alt_onate_refused",
+        "label": "Refuse: the Empire is not Spain's corridor.",
+        "consequence": "Madrid is furious and the Rhineland grateful. You have chosen the Empire over the family.",
+        "effects": {
+          "imperial_authority": 4,
+          "estate_trust": 4,
+          "foreign_intervention_risk": -6,
+          "dynastic_security": -8
+        },
+        "causal_claim_ids": [
+          "claim_alt_ferd_compromise"
+        ],
+        "memory_tags": [
+          "onate_refused"
+        ],
+        "counterfactual_source_status": "game_inference",
+        "research_tags": [
+          "alt_history_branch",
+          "needs_cross_source_check",
+          "card:card_alt_1621_madrid_debt",
+          "option:opt_alt_onate_refused"
+        ]
+      },
+      {
+        "id": "opt_alt_passage_only",
+        "label": "Let Spanish troops pass, but keep Alsace.",
+        "consequence": "A half-payment Madrid accepts with bad grace and the Palatinate watches with worse.",
+        "effects": {
+          "foreign_intervention_risk": 6,
+          "dynastic_security": 2,
+          "confessional_legitimacy": 2,
+          "estate_trust": -2
+        },
+        "causal_claim_ids": [
+          "claim_alt_ferd_compromise"
+        ],
+        "memory_tags": [
+          "spanish_passage_only"
+        ],
+        "counterfactual_source_status": "game_inference",
+        "research_tags": [
+          "alt_history_branch",
+          "needs_cross_source_check",
+          "card:card_alt_1621_madrid_debt",
+          "option:opt_alt_passage_only"
+        ]
+      }
+    ]
+  },
+  {
+    "historian_note": "Alternate history. This card exists only off the historical line; it extrapolates from Wilson's account of the real turn and awaits a sourcing review.",
+    "source_refs": [
+      "src_wilson_europes_tragedy"
+    ],
+    "review_status": "needs_review",
+    "id": "card_alt_1622_palatine_restless",
+    "role_id": "role_ferdinand_ii",
+    "phase_id": "phase_palatinate_consolidation",
+    "woodcut": "woodcuts/card_1622_palatine_settlement.svg",
+    "date_label": "1622",
+    "title": "The Palatine Restless",
+    "briefing": "Frederick V never got his crown, and he has not forgiven anyone for it. From Heidelberg he courts the Dutch, the Danes and every disappointed Calvinist in the Empire. Maximilian of Bavaria watches him with an appetite, and offers to keep him honest — at the usual price.",
+    "situation": "Win the Palatine over, check him with Bavaria, or bury him in lawsuits.",
+    "causal_claim_ids": [
+      "claim_alt_ferd_compromise"
+    ],
+    "requires_memory_tags": [
+      "bohemian_compromise"
+    ],
+    "context_links": [
+      {
+        "term": "Frederick V",
+        "dossier_id": "dossier_frederick_v"
+      },
+      {
+        "term": "Maximilian of Bavaria",
+        "dossier_id": "dossier_maximilian_bavaria"
+      }
+    ],
+    "options": [
+      {
+        "id": "opt_alt_palatine_reconciled",
+        "label": "Win him over: honours, a marriage, a voice at court.",
+        "consequence": "The Winter King who never was becomes an awkward ally. It costs money and some Catholic patience.",
+        "effects": {
+          "estate_trust": 6,
+          "foreign_intervention_risk": -4,
+          "confessional_legitimacy": -4,
+          "fiscal_capacity": -4
+        },
+        "causal_claim_ids": [
+          "claim_alt_ferd_compromise"
+        ],
+        "memory_tags": [
+          "palatine_reconciled"
+        ],
+        "counterfactual_source_status": "game_inference",
+        "research_tags": [
+          "alt_history_branch",
+          "needs_cross_source_check",
+          "card:card_alt_1622_palatine_restless",
+          "option:opt_alt_palatine_reconciled"
+        ]
+      },
+      {
+        "id": "opt_alt_bavarian_alignment",
+        "label": "Let Maximilian build a Catholic counterweight on the Rhine.",
+        "consequence": "League regiments settle into quarters near the Palatine border. Frederick protests; Munich smiles.",
+        "effects": {
+          "confessional_legitimacy": 6,
+          "military_dependence": 6,
+          "estate_trust": -6
+        },
+        "causal_claim_ids": [
+          "claim_alt_ferd_compromise"
+        ],
+        "memory_tags": [
+          "bavarian_alignment"
+        ],
+        "counterfactual_source_status": "game_inference",
+        "research_tags": [
+          "alt_history_branch",
+          "needs_cross_source_check",
+          "card:card_alt_1622_palatine_restless",
+          "option:opt_alt_bavarian_alignment"
+        ]
+      },
+      {
+        "id": "opt_alt_palatine_lawfare",
+        "label": "Pursue him through the courts instead of the field.",
+        "consequence": "A dozen suits against the Palatine before the Aulic Council. Slow, legal, and infuriating.",
+        "effects": {
+          "imperial_authority": 4,
+          "foreign_intervention_risk": 2,
+          "estate_trust": -4
+        },
+        "causal_claim_ids": [
+          "claim_alt_ferd_compromise"
+        ],
+        "memory_tags": [
+          "palatine_lawfare"
+        ],
+        "counterfactual_source_status": "game_inference",
+        "research_tags": [
+          "alt_history_branch",
+          "needs_cross_source_check",
+          "card:card_alt_1622_palatine_restless",
+          "option:opt_alt_palatine_lawfare"
+        ]
+      }
+    ]
+  },
+  {
+    "historian_note": "Alternate history. This card exists only off the historical line; it extrapolates from Wilson's account of the real turn and awaits a sourcing review.",
+    "source_refs": [
+      "src_wilson_europes_tragedy"
+    ],
+    "review_status": "needs_review",
+    "id": "card_alt_1625_hereditary_lands",
+    "role_id": "role_ferdinand_ii",
+    "phase_id": "phase_danish_wallenstein",
+    "woodcut": "woodcuts/card_1627_restoration_mandates.svg",
+    "date_label": "1624–1627",
+    "title": "The Counter-Reformation at Home",
+    "briefing": "Without a war to win, the restoration of the faith in your own Austrian and Bohemian lands must proceed by law, patience and pressure. The Jesuits want the Styrian method everywhere; your treasurers want quiet nobles who pay their taxes; the Letter of Majesty still stands in Bohemia, because you signed it again.",
+    "situation": "Set the pace of re-Catholicisation in the hereditary lands.",
+    "causal_claim_ids": [
+      "claim_alt_ferd_compromise"
+    ],
+    "requires_memory_tags": [
+      "bohemian_compromise"
+    ],
+    "context_links": [
+      {
+        "term": "Styrian method",
+        "dossier_id": "dossier_inner_austria"
+      },
+      {
+        "term": "Letter of Majesty",
+        "dossier_id": "dossier_letter_of_majesty"
+      }
+    ],
+    "options": [
+      {
+        "id": "opt_alt_hereditary_hard",
+        "label": "The Styrian method in Upper and Lower Austria.",
+        "consequence": "Reform commissions ride with soldiers behind them. In Upper Austria the peasants begin to talk of muskets.",
+        "effects": {
+          "confessional_legitimacy": 10,
+          "imperial_authority": 4,
+          "estate_trust": -10,
+          "devastation": 6
+        },
+        "causal_claim_ids": [
+          "claim_alt_ferd_compromise"
+        ],
+        "memory_tags": [
+          "hereditary_recatholicization"
+        ],
+        "counterfactual_source_status": "game_inference",
+        "research_tags": [
+          "alt_history_branch",
+          "needs_cross_source_check",
+          "card:card_alt_1625_hereditary_lands",
+          "option:opt_alt_hereditary_hard"
+        ]
+      },
+      {
+        "id": "opt_alt_hereditary_gradual",
+        "label": "Gradually, by appointment and patronage.",
+        "consequence": "A Catholic court, a Catholic bureaucracy, and Lutheran nobles left alone for a generation.",
+        "effects": {
+          "confessional_legitimacy": 4,
+          "estate_trust": -2,
+          "fiscal_capacity": -2
+        },
+        "causal_claim_ids": [
+          "claim_alt_ferd_compromise"
+        ],
+        "memory_tags": [
+          "gradual_recatholicization"
+        ],
+        "counterfactual_source_status": "game_inference",
+        "research_tags": [
+          "alt_history_branch",
+          "needs_cross_source_check",
+          "card:card_alt_1625_hereditary_lands",
+          "option:opt_alt_hereditary_gradual"
+        ]
+      },
+      {
+        "id": "opt_alt_noble_toleration",
+        "label": "Leave the Protestant nobility its faith in return for its taxes.",
+        "consequence": "The estates vote supply without a quarrel for the first time in a decade. Your confessor does not speak to you for a week.",
+        "effects": {
+          "estate_trust": 8,
+          "fiscal_capacity": 4,
+          "confessional_legitimacy": -10
+        },
+        "causal_claim_ids": [
+          "claim_alt_ferd_compromise"
+        ],
+        "memory_tags": [
+          "noble_toleration"
+        ],
+        "counterfactual_source_status": "game_inference",
+        "research_tags": [
+          "alt_history_branch",
+          "needs_cross_source_check",
+          "card:card_alt_1625_hereditary_lands",
+          "option:opt_alt_noble_toleration"
+        ]
+      }
+    ]
+  },
+  {
+    "historian_note": "Alternate history. This card exists only off the historical line; it extrapolates from Wilson's account of the real turn and awaits a sourcing review.",
+    "source_refs": [
+      "src_wilson_europes_tragedy"
+    ],
+    "review_status": "needs_review",
+    "id": "card_alt_1628_mantua",
+    "role_id": "role_ferdinand_ii",
+    "phase_id": "phase_restitution_overreach",
+    "woodcut": "woodcuts/card_1629_lubeck_peace.svg",
+    "date_label": "1628",
+    "title": "The Mantuan Succession",
+    "briefing": "The last Gonzaga duke is dead. France backs the Duke of Nevers; Spain wants Mantua and Montferrat in friendlier hands. Both are imperial fiefs, so the judgement is yours — and so, if you want it, is the army to enforce it.",
+    "situation": "Judge, intervene, or sequester.",
+    "causal_claim_ids": [
+      "claim_alt_ferd_compromise"
+    ],
+    "requires_memory_tags": [
+      "bohemian_compromise"
+    ],
+    "context_links": [
+      {
+        "term": "Mantua",
+        "dossier_id": "dossier_mantuan_succession"
+      },
+      {
+        "term": "France",
+        "dossier_id": "dossier_french_crown"
+      }
+    ],
+    "options": [
+      {
+        "id": "opt_alt_mantua_army",
+        "label": "Send an imperial army over the Alps.",
+        "consequence": "Imperial troops in Lombardy for the first time in a century. Richelieu takes note, and begins writing to Stockholm.",
+        "effects": {
+          "imperial_authority": 6,
+          "confessional_legitimacy": 2,
+          "fiscal_capacity": -10,
+          "foreign_intervention_risk": 12
+        },
+        "causal_claim_ids": [
+          "claim_alt_ferd_compromise"
+        ],
+        "memory_tags": [
+          "mantua_army"
+        ],
+        "counterfactual_source_status": "game_inference",
+        "research_tags": [
+          "alt_history_branch",
+          "needs_cross_source_check",
+          "card:card_alt_1628_mantua",
+          "option:opt_alt_mantua_army"
+        ]
+      },
+      {
+        "id": "opt_alt_mantua_nevers",
+        "label": "Invest Nevers, and keep France quiet.",
+        "consequence": "A just ruling and a French grandee in Mantua. Madrid calls it treason within the family.",
+        "effects": {
+          "foreign_intervention_risk": -8,
+          "imperial_authority": 4,
+          "dynastic_security": -4
+        },
+        "causal_claim_ids": [
+          "claim_alt_ferd_compromise"
+        ],
+        "memory_tags": [
+          "mantua_nevers"
+        ],
+        "counterfactual_source_status": "game_inference",
+        "research_tags": [
+          "alt_history_branch",
+          "needs_cross_source_check",
+          "card:card_alt_1628_mantua",
+          "option:opt_alt_mantua_nevers"
+        ]
+      },
+      {
+        "id": "opt_alt_mantua_sequestered",
+        "label": "Sequester the duchies pending judgement.",
+        "consequence": "Commissioners hold Mantua for the Empire while lawyers argue. Nobody is happy; nobody marches.",
+        "effects": {
+          "imperial_authority": 2,
+          "estate_trust": 2,
+          "foreign_intervention_risk": 4,
+          "fiscal_capacity": -2
+        },
+        "causal_claim_ids": [
+          "claim_alt_ferd_compromise"
+        ],
+        "memory_tags": [
+          "mantua_sequestered"
+        ],
+        "counterfactual_source_status": "game_inference",
+        "research_tags": [
+          "alt_history_branch",
+          "needs_cross_source_check",
+          "card:card_alt_1628_mantua",
+          "option:opt_alt_mantua_sequestered"
+        ]
+      }
+    ]
+  },
+  {
+    "historian_note": "Alternate history. This card exists only off the historical line; it extrapolates from Wilson's account of the real turn and awaits a sourcing review.",
+    "source_refs": [
+      "src_wilson_europes_tragedy"
+    ],
+    "review_status": "needs_review",
+    "id": "card_alt_1630_swede_looks_south",
+    "role_id": "role_ferdinand_ii",
+    "phase_id": "phase_swedish_wallenstein_crisis",
+    "woodcut": "woodcuts/card_1631_intervention_crisis.svg",
+    "date_label": "1630",
+    "title": "The Swede Looks South",
+    "briefing": "Gustavus Adolphus has made his truce with Poland and has an army with nothing to do. In history the Catholic armies on the Baltic, the Edict and the cries of the German Protestants gave him his cause. Here there is no imperial army on the Baltic and no Edict. Whether he comes depends on what Germany looks like from Stockholm.",
+    "situation": "Keep the Baltic quiet, or prepare for him to come anyway.",
+    "causal_claim_ids": [
+      "claim_alt_ferd_compromise"
+    ],
+    "requires_memory_tags": [
+      "bohemian_compromise"
+    ],
+    "context_links": [
+      {
+        "term": "Gustavus Adolphus",
+        "dossier_id": "dossier_gustavus_adolphus"
+      },
+      {
+        "term": "Stockholm",
+        "dossier_id": "dossier_swedish_crown"
+      }
+    ],
+    "options": [
+      {
+        "id": "opt_alt_keep_baltic_quiet",
+        "label": "Give him no cause: reassure the Protestant north.",
+        "consequence": "Envoys to Dresden, Berlin and Stockholm with guarantees for the Lutheran estates.",
+        "effects": {
+          "estate_trust": 4,
+          "foreign_intervention_risk": -4,
+          "confessional_legitimacy": -4
+        },
+        "causal_claim_ids": [
+          "claim_alt_ferd_compromise"
+        ],
+        "memory_tags": [
+          "baltic_reassured"
+        ],
+        "counterfactual_source_status": "game_inference",
+        "research_tags": [
+          "alt_history_branch",
+          "needs_cross_source_check",
+          "card:card_alt_1630_swede_looks_south",
+          "option:opt_alt_keep_baltic_quiet"
+        ],
+        "contest": {
+          "title": "Whether Sweden comes",
+          "base_score": -2,
+          "factors": [
+            {
+              "label": "Parity sworn in your capitulation",
+              "weight": 2,
+              "when": {
+                "all_of_tags": [
+                  "parity_capitulation"
+                ]
+              }
+            },
+            {
+              "label": "The Palatine reconciled",
+              "weight": 2,
+              "when": {
+                "all_of_tags": [
+                  "palatine_reconciled"
+                ]
+              }
+            },
+            {
+              "label": "Protestant nobles left their faith",
+              "weight": 1,
+              "when": {
+                "all_of_tags": [
+                  "noble_toleration"
+                ]
+              }
+            },
+            {
+              "label": "Re-Catholicisation by force at home",
+              "weight": -2,
+              "when": {
+                "all_of_tags": [
+                  "hereditary_recatholicization"
+                ]
+              }
+            },
+            {
+              "label": "Spain's army on the Rhine",
+              "weight": -1,
+              "when": {
+                "all_of_tags": [
+                  "onate_honored"
+                ]
+              }
+            },
+            {
+              "label": "French money for Sweden after Mantua",
+              "weight": -2,
+              "when": {
+                "all_of_tags": [
+                  "mantua_army"
+                ]
+              }
+            },
+            {
+              "label": "Foreign courts already alarmed",
+              "weight": -2,
+              "when": {
+                "pressures": [
+                  {
+                    "pressure": "foreign_intervention_risk",
+                    "min": 60
+                  }
+                ]
+              }
+            },
+            {
+              "label": "Estates who trust the emperor",
+              "weight": 1,
+              "when": {
+                "pressures": [
+                  {
+                    "pressure": "estate_trust",
+                    "min": 55
+                  }
+                ]
+              }
+            }
+          ],
+          "outcomes": [
+            {
+              "id": "swede_home",
+              "label": "Sweden Turns East Again",
+              "prospect": "He has no cause to come",
+              "min_score": 1,
+              "consequence": "Gustavus weighs a German war with no German allies to call him in, and turns his army back toward Riga. The Lion of the North will make his name against the Poles and the Russians instead.",
+              "effects": {
+                "foreign_intervention_risk": -8,
+                "dynastic_security": 4
+              },
+              "memory_tags": [
+                "swede_stays_home"
+              ]
+            },
+            {
+              "id": "swede_lands",
+              "label": "Gustavus Lands Anyway",
+              "prospect": "He will come regardless",
+              "consequence": "In July 1630 Swedish ships put an army ashore at Peenemünde. A war you avoided in 1618 has found you anyway, twelve years later and from the north.",
+              "effects": {
+                "foreign_intervention_risk": 8,
+                "devastation": 4
+              },
+              "memory_tags": [
+                "swedish_landing_alt"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "id": "opt_alt_garrison_pomerania",
+        "label": "Pre-empt him: garrison Pomerania with an imperial army.",
+        "consequence": "Imperial regiments march north to hold the Baltic ports — exactly the provocation history says brought him.",
+        "effects": {
+          "imperial_authority": 4,
+          "military_dependence": 10,
+          "foreign_intervention_risk": 8,
+          "fiscal_capacity": -6
+        },
+        "causal_claim_ids": [
+          "claim_alt_ferd_compromise"
+        ],
+        "memory_tags": [
+          "pomerania_garrisoned",
+          "swedish_landing_alt"
+        ],
+        "counterfactual_source_status": "game_inference",
+        "research_tags": [
+          "alt_history_branch",
+          "needs_cross_source_check",
+          "card:card_alt_1630_swede_looks_south",
+          "option:opt_alt_garrison_pomerania"
+        ]
+      }
+    ]
+  },
+  {
+    "historian_note": "Alternate history. This card exists only off the historical line; it extrapolates from Wilson's account of the real turn and awaits a sourcing review.",
+    "source_refs": [
+      "src_wilson_europes_tragedy"
+    ],
+    "review_status": "needs_review",
+    "id": "card_alt_1631_war_arrives",
+    "role_id": "role_ferdinand_ii",
+    "phase_id": "phase_swedish_wallenstein_crisis",
+    "woodcut": "woodcuts/card_1625_wallenstein_army.svg",
+    "date_label": "1631",
+    "title": "A Postponed War Arrives",
+    "briefing": "The Swedes are in Pomerania and the Protestant north is deciding whether to welcome them. You have no veteran army: there was no war to build one. Wallenstein, a rich Bohemian contractor with no battles to his name in this history, offers to raise one at his own cost — on his own terms.",
+    "situation": "Raise an army, lean on the League, or negotiate.",
+    "causal_claim_ids": [
+      "claim_alt_ferd_compromise"
+    ],
+    "requires_memory_tags": [
+      "swedish_landing_alt"
+    ],
+    "context_links": [
+      {
+        "term": "Wallenstein",
+        "dossier_id": "dossier_wallenstein"
+      },
+      {
+        "term": "League",
+        "dossier_id": "dossier_catholic_league"
+      }
+    ],
+    "options": [
+      {
+        "id": "opt_alt_hire_wallenstein",
+        "label": "Hire Wallenstein's contribution army.",
+        "consequence": "Twenty thousand men by spring, paid by the lands they stand in. The war you avoided now has its instrument.",
+        "effects": {
+          "military_dependence": 14,
+          "imperial_authority": 4,
+          "fiscal_capacity": 4,
+          "estate_trust": -6,
+          "devastation": 6
+        },
+        "causal_claim_ids": [
+          "claim_alt_ferd_compromise"
+        ],
+        "memory_tags": [
+          "alt_wallenstein_hired"
+        ],
+        "counterfactual_source_status": "game_inference",
+        "research_tags": [
+          "alt_history_branch",
+          "needs_cross_source_check",
+          "card:card_alt_1631_war_arrives",
+          "option:opt_alt_hire_wallenstein"
+        ]
+      },
+      {
+        "id": "opt_alt_league_army",
+        "label": "Let Tilly and the League carry the war.",
+        "consequence": "Maximilian's army marches north. Bavaria's price will be named later.",
+        "effects": {
+          "military_dependence": 6,
+          "confessional_legitimacy": 4,
+          "estate_trust": -4,
+          "devastation": 4
+        },
+        "causal_claim_ids": [
+          "claim_alt_ferd_compromise"
+        ],
+        "memory_tags": [
+          "alt_league_army"
+        ],
+        "counterfactual_source_status": "game_inference",
+        "research_tags": [
+          "alt_history_branch",
+          "needs_cross_source_check",
+          "card:card_alt_1631_war_arrives",
+          "option:opt_alt_league_army"
+        ]
+      },
+      {
+        "id": "opt_alt_swedish_terms",
+        "label": "Negotiate with Gustavus through Saxony.",
+        "consequence": "A foreign king treats with the emperor on German soil. Humiliating, and perhaps cheap.",
+        "effects": {
+          "foreign_intervention_risk": -6,
+          "estate_trust": 6,
+          "imperial_authority": -6,
+          "confessional_legitimacy": -6
+        },
+        "causal_claim_ids": [
+          "claim_alt_ferd_compromise"
+        ],
+        "memory_tags": [
+          "alt_swedish_terms"
+        ],
+        "counterfactual_source_status": "game_inference",
+        "research_tags": [
+          "alt_history_branch",
+          "needs_cross_source_check",
+          "card:card_alt_1631_war_arrives",
+          "option:opt_alt_swedish_terms"
+        ]
+      }
+    ]
   },
   {
     "id": "card_1619_stormy_petition",
@@ -1064,7 +2040,10 @@
         "dossier_id": "dossier_frederick_v"
       }
     ],
-    "woodcut": "woodcuts/card_1619_imperial_election.svg"
+    "woodcut": "woodcuts/card_1619_imperial_election.svg",
+    "excludes_memory_tags": [
+      "bohemian_compromise"
+    ]
   },
   {
     "id": "card_1619_frankfurt_coronation",
@@ -1173,7 +2152,10 @@
         "dossier_id": "dossier_frederick_v"
       }
     ],
-    "woodcut": "woodcuts/card_1619_frankfurt_coronation.svg"
+    "woodcut": "woodcuts/card_1619_frankfurt_coronation.svg",
+    "excludes_memory_tags": [
+      "bohemian_compromise"
+    ]
   },
   {
     "id": "card_1620_bavarian_army",
@@ -1350,7 +2332,10 @@
       "option_id": "opt_bavarian_military_assistance",
       "note": "The treasury is empty past argument. There is no army to be had but Bavaria's, and no terms but Maximilian's; the emperor signs because there is nothing else to sign."
     },
-    "woodcut": "woodcuts/card_1620_bavarian_army.svg"
+    "woodcut": "woodcuts/card_1620_bavarian_army.svg",
+    "excludes_memory_tags": [
+      "bohemian_compromise"
+    ]
   },
   {
     "id": "card_1620_saxon_question",
@@ -1460,7 +2445,10 @@
         "dossier_id": "dossier_frederick_v"
       }
     ],
-    "woodcut": "woodcuts/card_1620_saxon_question.svg"
+    "woodcut": "woodcuts/card_1620_saxon_question.svg",
+    "excludes_memory_tags": [
+      "bohemian_compromise"
+    ]
   },
   {
     "id": "card_1620_march_on_prague",
@@ -1561,7 +2549,10 @@
         "dossier_id": "dossier_white_mountain"
       }
     ],
-    "woodcut": "woodcuts/card_1620_march_on_prague.svg"
+    "woodcut": "woodcuts/card_1620_march_on_prague.svg",
+    "excludes_memory_tags": [
+      "bohemian_compromise"
+    ]
   },
   {
     "id": "card_1620_white_mountain_aftermath",
@@ -1669,7 +2660,10 @@
         "dossier_id": "dossier_frederick_v"
       }
     ],
-    "woodcut": "woodcuts/card_1620_white_mountain_aftermath.svg"
+    "woodcut": "woodcuts/card_1620_white_mountain_aftermath.svg",
+    "excludes_memory_tags": [
+      "bohemian_compromise"
+    ]
   },
   {
     "id": "card_1621_blood_court",
@@ -1689,7 +2683,8 @@
     ],
     "review_status": "reviewed",
     "excludes_memory_tags": [
-      "broad_bohemian_amnesty"
+      "broad_bohemian_amnesty",
+      "bohemian_compromise"
     ],
     "options": [
       {
@@ -1869,7 +2864,10 @@
       }
     ],
     "context_links": [],
-    "woodcut": "woodcuts/card_1621_confiscations.svg"
+    "woodcut": "woodcuts/card_1621_confiscations.svg",
+    "excludes_memory_tags": [
+      "bohemian_compromise"
+    ]
   },
   {
     "id": "card_1621_spanish_rhine",
@@ -1976,7 +2974,10 @@
         "dossier_id": "dossier_frederick_v"
       }
     ],
-    "woodcut": "woodcuts/card_1621_spanish_rhine.svg"
+    "woodcut": "woodcuts/card_1621_spanish_rhine.svg",
+    "excludes_memory_tags": [
+      "bohemian_compromise"
+    ]
   },
   {
     "id": "card_1622_league_finance",
@@ -2088,7 +3089,10 @@
         "dossier_id": "dossier_maximilian_bavaria"
       }
     ],
-    "woodcut": "woodcuts/card_1622_league_finance.svg"
+    "woodcut": "woodcuts/card_1622_league_finance.svg",
+    "excludes_memory_tags": [
+      "bohemian_compromise"
+    ]
   },
   {
     "id": "card_1621_ban_of_frederick",
@@ -2193,7 +3197,10 @@
         "dossier_id": "dossier_imperial_ban"
       }
     ],
-    "woodcut": "woodcuts/card_1621_ban_of_frederick.svg"
+    "woodcut": "woodcuts/card_1621_ban_of_frederick.svg",
+    "excludes_memory_tags": [
+      "bohemian_compromise"
+    ]
   },
   {
     "id": "card_1622_palatine_settlement",
@@ -2323,7 +3330,10 @@
         "dossier_id": "dossier_maximilian_bavaria"
       }
     ],
-    "woodcut": "woodcuts/card_1622_palatine_settlement.svg"
+    "woodcut": "woodcuts/card_1622_palatine_settlement.svg",
+    "excludes_memory_tags": [
+      "bohemian_compromise"
+    ]
   },
   {
     "id": "card_1623_electoral_transfer",
@@ -2472,7 +3482,10 @@
         "situation": "The electors hear that the emperor must reward useful loyalty, but several courts warn that an electoral title cannot be moved without wounding the balance of the Empire."
       }
     ],
-    "woodcut": "woodcuts/card_1623_electoral_transfer.svg"
+    "woodcut": "woodcuts/card_1623_electoral_transfer.svg",
+    "excludes_memory_tags": [
+      "bohemian_compromise"
+    ]
   },
   {
     "id": "card_1623_peace_feelers",
@@ -2582,7 +3595,10 @@
         "dossier_id": "dossier_imperial_electors"
       }
     ],
-    "woodcut": "woodcuts/card_1623_peace_feelers.svg"
+    "woodcut": "woodcuts/card_1623_peace_feelers.svg",
+    "excludes_memory_tags": [
+      "bohemian_compromise"
+    ]
   },
   {
     "id": "card_1625_lower_saxon_neutrality",
@@ -2674,7 +3690,10 @@
         "counterfactual_source_status": "game_inference"
       }
     ],
-    "woodcut": "woodcuts/card_1625_lower_saxon_neutrality.svg"
+    "woodcut": "woodcuts/card_1625_lower_saxon_neutrality.svg",
+    "excludes_memory_tags": [
+      "bohemian_compromise"
+    ]
   },
   {
     "id": "card_1625_wallenstein_army",
@@ -2790,7 +3809,10 @@
         "counterfactual_source_status": "game_inference"
       }
     ],
-    "woodcut": "woodcuts/card_1625_wallenstein_army.svg"
+    "woodcut": "woodcuts/card_1625_wallenstein_army.svg",
+    "excludes_memory_tags": [
+      "bohemian_compromise"
+    ]
   },
   {
     "id": "card_1627_palatine_peace_opening",
@@ -2880,7 +3902,10 @@
         "counterfactual_source_status": "game_inference"
       }
     ],
-    "woodcut": "woodcuts/card_1627_palatine_peace_opening.svg"
+    "woodcut": "woodcuts/card_1627_palatine_peace_opening.svg",
+    "excludes_memory_tags": [
+      "bohemian_compromise"
+    ]
   },
   {
     "id": "card_1627_restoration_mandates",
@@ -2987,7 +4012,10 @@
         "dossier_id": "dossier_inner_austria"
       }
     ],
-    "woodcut": "woodcuts/card_1627_restoration_mandates.svg"
+    "woodcut": "woodcuts/card_1627_restoration_mandates.svg",
+    "excludes_memory_tags": [
+      "bohemian_compromise"
+    ]
   },
   {
     "id": "card_1628_mecklenburg_reward",
@@ -3188,7 +4216,10 @@
         "hidden_when_unavailable": false
       }
     ],
-    "woodcut": "woodcuts/card_1629_lubeck_peace.svg"
+    "woodcut": "woodcuts/card_1629_lubeck_peace.svg",
+    "excludes_memory_tags": [
+      "bohemian_compromise"
+    ]
   },
   {
     "id": "card_1629_restitution_edict",
@@ -3361,7 +4392,10 @@
         "situation": "A broad Edict of Restitution would reverse the tone of compromise at a stroke. A narrower reading might keep the wavering Lutheran estates from treating every imperial paper as a threat."
       }
     ],
-    "woodcut": "woodcuts/card_1629_restitution_edict.svg"
+    "woodcut": "woodcuts/card_1629_restitution_edict.svg",
+    "excludes_memory_tags": [
+      "bohemian_compromise"
+    ]
   },
   {
     "id": "card_1630_regensburg_wallenstein",
@@ -3460,7 +4494,10 @@
         "counterfactual_source_status": "game_inference"
       }
     ],
-    "woodcut": "woodcuts/card_1630_regensburg_wallenstein.svg"
+    "woodcut": "woodcuts/card_1630_regensburg_wallenstein.svg",
+    "excludes_memory_tags": [
+      "bohemian_compromise"
+    ]
   },
   {
     "id": "card_1631_intervention_crisis",
@@ -3583,7 +4620,10 @@
         "situation": "Sweden is on German soil, but the Lutheran middle has not yet lost every reason to deal with the emperor — if the Edict can be seen to bend."
       }
     ],
-    "woodcut": "woodcuts/card_1631_intervention_crisis.svg"
+    "woodcut": "woodcuts/card_1631_intervention_crisis.svg",
+    "excludes_memory_tags": [
+      "bohemian_compromise"
+    ]
   },
   {
     "id": "card_1631_saxon_break",
@@ -3630,7 +4670,7 @@
       {
         "id": "opt_accept_saxon_break_as_war",
         "label": "Treat the Saxon alignment as rebellion and prepare for a wider imperial war.",
-        "consequence": "In the event, Saxony joined Sweden, and at Breitenfeld in September 1631 their armies shattered Tilly's. The court kept the language of command — but now an elector's obedience, and half of Germany, would have to be won back by the sword.",
+        "consequence": "In the event, Saxony joined Sweden in September 1631, and the combined army marched south to find Tilly before Leipzig. The court kept the language of command — but an elector's obedience would now have to be won back by the sword.",
         "effects": {
           "imperial_authority": 4,
           "foreign_intervention_risk": 2,
@@ -3669,7 +4709,438 @@
         ]
       }
     ],
-    "woodcut": "woodcuts/card_1631_saxon_break.svg"
+    "woodcut": "woodcuts/card_1631_saxon_break.svg",
+    "excludes_memory_tags": [
+      "bohemian_compromise"
+    ]
+  },
+  {
+    "historian_note": "Breitenfeld (17 September 1631) is historical; the contest that can reverse it is an alternate-history mechanic. Its factors reflect what Wilson identifies as decisive: Saxony's alignment, the dismissal of Wallenstein's army, and the Edict's alienation of the Lutheran electors.",
+    "source_refs": [
+      "src_wilson_europes_tragedy"
+    ],
+    "review_status": "needs_review",
+    "id": "card_1631_breitenfeld",
+    "role_id": "role_ferdinand_ii",
+    "phase_id": "phase_swedish_wallenstein_crisis",
+    "date_label": "September 1631",
+    "title": "Tilly Meets the Swede",
+    "woodcut": "woodcuts/card_1631_intervention_crisis.svg",
+    "briefing": "Gustavus Adolphus has been in Pomerania for a year. Tilly's veterans have sacked Magdeburg and now stand near Leipzig, and the Swedish army is coming south to meet them. Tilly is seventy-two, undefeated, and wants to fight before the Saxons can stiffen the Swedish line.",
+    "situation": "Let Tilly seek battle, hold him on the defensive, or try to talk.",
+    "requires_pressures": [
+      {
+        "pressure": "foreign_intervention_risk",
+        "min": 55
+      }
+    ],
+    "context_links": [
+      {
+        "term": "Tilly",
+        "dossier_id": "dossier_tilly"
+      },
+      {
+        "term": "Gustavus Adolphus",
+        "dossier_id": "dossier_gustavus_adolphus"
+      },
+      {
+        "term": "Saxons",
+        "dossier_id": "dossier_john_george_saxony"
+      }
+    ],
+    "options": [
+      {
+        "id": "opt_breitenfeld_give_battle",
+        "label": "Let Tilly seek battle at Breitenfeld.",
+        "consequence": "Tilly draws up his tercios on the plain north of Leipzig.",
+        "effects": {
+          "imperial_authority": -2,
+          "confessional_legitimacy": 2,
+          "devastation": 2,
+          "military_dependence": -4
+        },
+        "causal_claim_ids": [
+          "claim_alt_ferd_breitenfeld"
+        ],
+        "memory_tags": [
+          "breitenfeld_fought"
+        ],
+        "contest": {
+          "title": "The field at Breitenfeld",
+          "base_score": 0,
+          "factors": [
+            {
+              "label": "Saxony fighting beside the Swede",
+              "weight": -2,
+              "when": {
+                "all_of_tags": [
+                  "saxony_alarm_confirmed"
+                ]
+              }
+            },
+            {
+              "label": "Saxony kept neutral by the Leipzig compromise",
+              "weight": 2,
+              "when": {
+                "all_of_tags": [
+                  "leipzig_compromise"
+                ]
+              }
+            },
+            {
+              "label": "Saxony wavering after private terms",
+              "weight": 1,
+              "when": {
+                "any_of_tags": [
+                  "leipzig_private_terms",
+                  "saxon_terms_reopened"
+                ]
+              }
+            },
+            {
+              "label": "Wallenstein's veterans still in being",
+              "weight": 2,
+              "when": {
+                "any_of_tags": [
+                  "wallenstein_retained_1630",
+                  "regensburg_succession_bargain"
+                ]
+              }
+            },
+            {
+              "label": "Wallenstein's army disbanded at Regensburg",
+              "weight": -1,
+              "when": {
+                "all_of_tags": [
+                  "wallenstein_dismissed"
+                ]
+              }
+            },
+            {
+              "label": "The Edict drove the Lutherans to Sweden",
+              "weight": -1,
+              "when": {
+                "all_of_tags": [
+                  "restitution_edict_issued"
+                ]
+              }
+            },
+            {
+              "label": "Pay for the regiments",
+              "weight": 1,
+              "when": {
+                "pressures": [
+                  {
+                    "pressure": "fiscal_capacity",
+                    "min": 45
+                  }
+                ]
+              }
+            },
+            {
+              "label": "French subsidies behind the Swede",
+              "weight": -1,
+              "when": {
+                "pressures": [
+                  {
+                    "pressure": "foreign_intervention_risk",
+                    "min": 85
+                  }
+                ]
+              }
+            }
+          ],
+          "outcomes": [
+            {
+              "id": "breitenfeld_won",
+              "label": "The Swede Thrown Back",
+              "prospect": "The odds favour Tilly",
+              "min_score": 2,
+              "consequence": "The Swedish brigades come on as they did against the Poles, and this time the tercios hold. By evening Gustavus is retreating on the Elbe with his guns abandoned. The Protestant north is suddenly very quiet.",
+              "effects": {
+                "imperial_authority": 10,
+                "foreign_intervention_risk": -12,
+                "dynastic_security": 6,
+                "military_dependence": -2
+              },
+              "memory_tags": [
+                "breitenfeld_won"
+              ]
+            },
+            {
+              "id": "breitenfeld_lost",
+              "label": "Rout at Breitenfeld",
+              "prospect": "The odds favour the Swede",
+              "consequence": "In the event, the Saxons broke but the Swedes did not. Mobile Swedish brigades and fast field guns shattered Tilly's tercios in an afternoon; a decade of Catholic victories unravelled with them. The League's army, and Bavaria's hold over Vienna, died on the same field.",
+              "memory_tags": [
+                "breitenfeld_lost"
+              ]
+            }
+          ]
+        },
+        "historical_option": true
+      },
+      {
+        "id": "opt_breitenfeld_defensive",
+        "label": "Hold Tilly on the defensive and wait for reinforcements from Italy.",
+        "consequence": "Tilly entrenches and waits. The Swedes do not; they march around him into the rich bishoprics of Franconia.",
+        "effects": {
+          "imperial_authority": -2,
+          "devastation": 6,
+          "military_dependence": -2,
+          "foreign_intervention_risk": 4
+        },
+        "causal_claim_ids": [
+          "claim_alt_ferd_breitenfeld"
+        ],
+        "memory_tags": [
+          "tilly_defensive"
+        ],
+        "counterfactual_source_status": "game_inference",
+        "research_tags": [
+          "alt_history_branch",
+          "needs_cross_source_check",
+          "card:card_1631_breitenfeld",
+          "option:opt_breitenfeld_defensive"
+        ]
+      },
+      {
+        "id": "opt_breitenfeld_talks",
+        "label": "Open talks with Gustavus through Denmark.",
+        "consequence": "A Danish envoy carries soundings to the Swedish camp. The Catholic electors call it a betrayal before a shot is fired.",
+        "effects": {
+          "foreign_intervention_risk": -6,
+          "estate_trust": 4,
+          "confessional_legitimacy": -8,
+          "imperial_authority": -4
+        },
+        "causal_claim_ids": [
+          "claim_alt_ferd_breitenfeld"
+        ],
+        "memory_tags": [
+          "swedish_talks_1631"
+        ],
+        "counterfactual_source_status": "game_inference",
+        "research_tags": [
+          "alt_history_branch",
+          "needs_cross_source_check",
+          "card:card_1631_breitenfeld",
+          "option:opt_breitenfeld_talks"
+        ]
+      }
+    ],
+    "causal_claim_ids": [
+      "claim_alt_ferd_breitenfeld"
+    ]
+  },
+  {
+    "historian_note": "Alternate history. This card exists only off the historical line; it extrapolates from Wilson's account of the real turn and awaits a sourcing review.",
+    "source_refs": [
+      "src_wilson_europes_tragedy"
+    ],
+    "review_status": "needs_review",
+    "id": "card_alt_1632_swede_at_bay",
+    "role_id": "role_ferdinand_ii",
+    "phase_id": "phase_swedish_wallenstein_crisis",
+    "woodcut": "woodcuts/card_1632_recall_wallenstein.svg",
+    "date_label": "1632",
+    "title": "The Swede at Bay",
+    "briefing": "Breitenfeld has reversed the war. Gustavus has fallen back on his Baltic bridgeheads, Saxony is begging to be forgiven, and Tilly — alive, and in this history the victor of a dozen fields — asks for orders. No one in Vienna is talking about recalling Wallenstein.",
+    "situation": "Drive the Swede into the sea, offer him a way home, or punish the Saxon who let him in.",
+    "causal_claim_ids": [
+      "claim_alt_ferd_breitenfeld"
+    ],
+    "requires_memory_tags": [
+      "breitenfeld_won"
+    ],
+    "context_links": [
+      {
+        "term": "Breitenfeld",
+        "dossier_id": "dossier_breitenfeld"
+      },
+      {
+        "term": "Saxony",
+        "dossier_id": "dossier_john_george_saxony"
+      },
+      {
+        "term": "Tilly",
+        "dossier_id": "dossier_tilly"
+      }
+    ],
+    "options": [
+      {
+        "id": "opt_alt_pursue_baltic",
+        "label": "Pursue him to the Baltic and finish it.",
+        "consequence": "Tilly marches on Stettin. The Dutch and the French watch an imperial army approach the sea for the second time in five years.",
+        "effects": {
+          "imperial_authority": 6,
+          "foreign_intervention_risk": 6,
+          "devastation": 6,
+          "fiscal_capacity": -6
+        },
+        "causal_claim_ids": [
+          "claim_alt_ferd_breitenfeld"
+        ],
+        "memory_tags": [
+          "pursue_to_baltic"
+        ],
+        "counterfactual_source_status": "game_inference",
+        "research_tags": [
+          "alt_history_branch",
+          "needs_cross_source_check",
+          "card:card_alt_1632_swede_at_bay",
+          "option:opt_alt_pursue_baltic"
+        ]
+      },
+      {
+        "id": "opt_alt_swedish_peace",
+        "label": "Offer Gustavus a face-saving peace: Stralsund and a Pomeranian port.",
+        "consequence": "The Swede keeps a foothold and his pride. The Catholic party thinks you have thrown away a victory.",
+        "effects": {
+          "foreign_intervention_risk": -8,
+          "estate_trust": 6,
+          "imperial_authority": -4,
+          "confessional_legitimacy": -4
+        },
+        "causal_claim_ids": [
+          "claim_alt_ferd_breitenfeld"
+        ],
+        "memory_tags": [
+          "swedish_peace_pomerania"
+        ],
+        "counterfactual_source_status": "game_inference",
+        "research_tags": [
+          "alt_history_branch",
+          "needs_cross_source_check",
+          "card:card_alt_1632_swede_at_bay",
+          "option:opt_alt_swedish_peace"
+        ]
+      },
+      {
+        "id": "opt_alt_punish_saxony",
+        "label": "Turn on Saxony for its treason.",
+        "consequence": "League regiments quarter in Saxony for the winter. John George learns what imperial obedience costs.",
+        "effects": {
+          "confessional_legitimacy": 6,
+          "imperial_authority": 6,
+          "estate_trust": -12,
+          "devastation": 6
+        },
+        "causal_claim_ids": [
+          "claim_alt_ferd_breitenfeld"
+        ],
+        "memory_tags": [
+          "punish_saxony"
+        ],
+        "counterfactual_source_status": "game_inference",
+        "research_tags": [
+          "alt_history_branch",
+          "needs_cross_source_check",
+          "card:card_alt_1632_swede_at_bay",
+          "option:opt_alt_punish_saxony"
+        ]
+      }
+    ]
+  },
+  {
+    "historian_note": "Alternate history. This card exists only off the historical line; it extrapolates from Wilson's account of the real turn and awaits a sourcing review.",
+    "source_refs": [
+      "src_wilson_europes_tragedy"
+    ],
+    "review_status": "needs_review",
+    "id": "card_alt_1633_richelieu",
+    "role_id": "role_ferdinand_ii",
+    "phase_id": "phase_swedish_wallenstein_crisis",
+    "woodcut": "woodcuts/card_threshold_foreign_courts.svg",
+    "date_label": "1633",
+    "title": "Richelieu Changes the Game",
+    "briefing": "With Sweden checked, France can no longer fight the Habsburgs by proxy. Richelieu's armies are in Lorraine, his agents in every Protestant court, and his message to Vienna is plain: the Empire will not be allowed to become Spain's arsenal.",
+    "situation": "Accept the French challenge, seek a general peace at a congress, or buy France off on the Rhine.",
+    "causal_claim_ids": [
+      "claim_alt_ferd_breitenfeld"
+    ],
+    "requires_memory_tags": [
+      "breitenfeld_won"
+    ],
+    "context_links": [
+      {
+        "term": "Richelieu",
+        "dossier_id": "dossier_french_crown"
+      }
+    ],
+    "options": [
+      {
+        "id": "opt_alt_spanish_axis",
+        "label": "Accept the challenge, arm in arm with Spain.",
+        "consequence": "The Habsburg family war becomes the Empire's war. Spain is delighted; the electors are not.",
+        "effects": {
+          "dynastic_security": 6,
+          "military_dependence": 6,
+          "foreign_intervention_risk": 10,
+          "estate_trust": -6
+        },
+        "causal_claim_ids": [
+          "claim_alt_ferd_breitenfeld"
+        ],
+        "memory_tags": [
+          "spanish_axis_1633"
+        ],
+        "counterfactual_source_status": "game_inference",
+        "research_tags": [
+          "alt_history_branch",
+          "needs_cross_source_check",
+          "card:card_alt_1633_richelieu",
+          "option:opt_alt_spanish_axis"
+        ]
+      },
+      {
+        "id": "opt_alt_general_congress",
+        "label": "Call a general peace congress while you hold the advantage.",
+        "consequence": "Envoys from Paris, Stockholm and Madrid are invited to Cologne. A Peace of Westphalia, fifteen years early and on your terms — perhaps.",
+        "effects": {
+          "estate_trust": 8,
+          "foreign_intervention_risk": -6,
+          "confessional_legitimacy": -6,
+          "imperial_authority": 2
+        },
+        "causal_claim_ids": [
+          "claim_alt_ferd_breitenfeld"
+        ],
+        "memory_tags": [
+          "general_congress_1633"
+        ],
+        "counterfactual_source_status": "game_inference",
+        "research_tags": [
+          "alt_history_branch",
+          "needs_cross_source_check",
+          "card:card_alt_1633_richelieu",
+          "option:opt_alt_general_congress"
+        ]
+      },
+      {
+        "id": "opt_alt_alsace_concession",
+        "label": "Buy France off with rights in Alsace and Lorraine.",
+        "consequence": "Richelieu takes his price and turns south toward Spain. The Rhine frontier has moved, and will keep moving.",
+        "effects": {
+          "foreign_intervention_risk": -10,
+          "dynastic_security": -8,
+          "imperial_authority": -2
+        },
+        "causal_claim_ids": [
+          "claim_alt_ferd_breitenfeld"
+        ],
+        "memory_tags": [
+          "alsace_concession"
+        ],
+        "counterfactual_source_status": "game_inference",
+        "research_tags": [
+          "alt_history_branch",
+          "needs_cross_source_check",
+          "card:card_alt_1633_richelieu",
+          "option:opt_alt_alsace_concession"
+        ]
+      }
+    ]
   },
   {
     "id": "card_1632_recall_wallenstein",
@@ -3769,7 +5240,11 @@
       "option_id": "opt_recall_wallenstein_broad",
       "note": "With the army already his creature and no other force in the field, the emperor has no leverage left to limit the terms. Wallenstein returns on his own conditions, or not at all."
     },
-    "woodcut": "woodcuts/card_1632_recall_wallenstein.svg"
+    "woodcut": "woodcuts/card_1632_recall_wallenstein.svg",
+    "excludes_memory_tags": [
+      "bohemian_compromise",
+      "breitenfeld_won"
+    ]
   },
   {
     "id": "card_1633_wallenstein_peace",
@@ -4072,6 +5547,13 @@
     "memory_variants": [
       {
         "required_memory_tags": [
+          "breitenfeld_won"
+        ],
+        "briefing": "Four years after Breitenfeld, the Swedes hold only their Baltic foothold and Saxony has spent the interval begging to be forgiven. Ferdinand can negotiate from a strength history never gave him: suspend the hated Edict, draw the Lutherans back to obedience, and unite every German army under imperial command before France comes in its own name.",
+        "situation": "The danger lies in the fine print. A broad amnesty would heal the Empire but disappoint the men who fought for a reckoning; a narrow one would reward loyalists but leave the excluded with nothing to lose — and France glad to employ them."
+      },
+      {
+        "required_memory_tags": [
           "wallenstein_removed_by_force"
         ],
         "briefing": "With Wallenstein cut down at Eger and the Swedes broken at Nördlingen, the Saxon articles come within reach. The court can speak again of imperial order — though officers and princes remember how that order was recovered.",
@@ -4085,7 +5567,10 @@
         "situation": "The settlement can restore obedience widely — but every prince and exile excluded from it remains useful to France or to Sweden."
       }
     ],
-    "woodcut": "woodcuts/card_1635_prague_peace.svg"
+    "woodcut": "woodcuts/card_1635_prague_peace.svg",
+    "excludes_memory_tags": [
+      "bohemian_compromise"
+    ]
   },
   {
     "id": "card_1636_hessen_amnesty",
@@ -4265,7 +5750,109 @@
         "counterfactual_source_status": "game_inference"
       }
     ],
-    "woodcut": "woodcuts/card_1637_ferdinand_iii_election.svg"
+    "woodcut": "woodcuts/card_1637_ferdinand_iii_election.svg",
+    "excludes_memory_tags": [
+      "bohemian_compromise"
+    ]
+  },
+  {
+    "historian_note": "Alternate history. This card exists only off the historical line; it extrapolates from Wilson's account of the real turn and awaits a sourcing review.",
+    "source_refs": [
+      "src_wilson_europes_tragedy"
+    ],
+    "review_status": "needs_review",
+    "id": "card_alt_1636_peaceful_succession",
+    "role_id": "role_ferdinand_ii",
+    "phase_id": "phase_prague_succession",
+    "woodcut": "woodcuts/card_1637_ferdinand_iii_election.svg",
+    "date_label": "1636",
+    "title": "A Crown for the Son",
+    "briefing": "Your health is failing and the electors gather at Regensburg to choose your son King of the Romans. There was no Bohemian war, no Wallenstein, no Edict; the college meets in a mood of tired goodwill. Even so, every election has its price.",
+    "situation": "Secure the succession, buy unanimity, or wait.",
+    "causal_claim_ids": [
+      "claim_alt_ferd_compromise"
+    ],
+    "requires_memory_tags": [
+      "bohemian_compromise"
+    ],
+    "context_links": [
+      {
+        "term": "electors",
+        "dossier_id": "dossier_imperial_electors"
+      }
+    ],
+    "options": [
+      {
+        "id": "opt_alt_secure_son",
+        "label": "Secure Ferdinand III's election now.",
+        "consequence": "Your son is King of the Romans before the year is out.",
+        "effects": {
+          "dynastic_security": 14,
+          "imperial_authority": 2,
+          "fiscal_capacity": -4,
+          "estate_trust": -2
+        },
+        "causal_claim_ids": [
+          "claim_alt_ferd_compromise"
+        ],
+        "memory_tags": [
+          "ferdinand_iii_elected"
+        ],
+        "counterfactual_source_status": "game_inference",
+        "research_tags": [
+          "alt_history_branch",
+          "needs_cross_source_check",
+          "card:card_alt_1636_peaceful_succession",
+          "option:opt_alt_secure_son"
+        ]
+      },
+      {
+        "id": "opt_alt_buy_unanimity",
+        "label": "Buy a unanimous vote with wider guarantees.",
+        "consequence": "Every elector signs. Every elector has written something into the bargain.",
+        "effects": {
+          "dynastic_security": 10,
+          "estate_trust": 8,
+          "imperial_authority": -6
+        },
+        "causal_claim_ids": [
+          "claim_alt_ferd_compromise"
+        ],
+        "memory_tags": [
+          "succession_broad_capitulation"
+        ],
+        "counterfactual_source_status": "game_inference",
+        "research_tags": [
+          "alt_history_branch",
+          "needs_cross_source_check",
+          "card:card_alt_1636_peaceful_succession",
+          "option:opt_alt_buy_unanimity"
+        ]
+      },
+      {
+        "id": "opt_alt_delay_son",
+        "label": "Delay; the dynasty can afford to wait.",
+        "consequence": "Perhaps. Every fever in the emperor's chamber now carries a constitutional meaning.",
+        "effects": {
+          "imperial_authority": 2,
+          "fiscal_capacity": 3,
+          "dynastic_security": -12
+        },
+        "causal_claim_ids": [
+          "claim_alt_ferd_compromise"
+        ],
+        "memory_tags": [
+          "succession_delayed"
+        ],
+        "counterfactual_source_status": "game_inference",
+        "research_tags": [
+          "alt_history_branch",
+          "needs_cross_source_check",
+          "card:card_alt_1636_peaceful_succession",
+          "option:opt_alt_delay_son"
+        ]
+      }
+    ]
   },
   {
     "id": "card_threshold_estates_offer_credit",
@@ -4911,7 +6498,91 @@
       }
     ],
     "context_links": [],
-    "woodcut": "woodcuts/card_1637_ferdinand_death.svg"
+    "woodcut": "woodcuts/card_1637_ferdinand_death.svg",
+    "excludes_memory_tags": [
+      "bohemian_compromise"
+    ],
+    "memory_variants": [
+      {
+        "required_memory_tags": [
+          "breitenfeld_won"
+        ],
+        "briefing": "On the fifteenth of February 1637, in his bed in Vienna, the old emperor's reign comes to its end. Tilly held at Breitenfeld; the Swede went home; Wallenstein never returned to command. By the measure of his own beginnings — and by more than history allowed him — he has won."
+      }
+    ]
+  },
+  {
+    "historian_note": "Alternate history. This card exists only off the historical line; it extrapolates from Wilson's account of the real turn and awaits a sourcing review.",
+    "source_refs": [
+      "src_wilson_europes_tragedy"
+    ],
+    "review_status": "needs_review",
+    "id": "card_alt_1637_death_in_peace",
+    "role_id": "role_ferdinand_ii",
+    "phase_id": "phase_prague_succession",
+    "woodcut": "woodcuts/card_1637_ferdinand_death.svg",
+    "date_label": "February 1637",
+    "title": "The Emperor Dies",
+    "briefing": "On the fifteenth of February 1637, in his bed in Vienna, the old emperor's reign comes to its end. He averted the war that history named for thirty years — or met a smaller one late. Bohemia kept its Letter; the Palatine kept his hat; the bishoprics of the north stayed in Lutheran hands. Whether that was wisdom or weakness, the chroniclers will argue.",
+    "situation": "The memorial of the reign must now be closed.",
+    "causal_claim_ids": [
+      "claim_alt_ferd_compromise"
+    ],
+    "requires_memory_tags": [
+      "bohemian_compromise"
+    ],
+    "context_links": [
+      {
+        "term": "Letter",
+        "dossier_id": "dossier_letter_of_majesty"
+      }
+    ],
+    "options": [
+      {
+        "id": "opt_alt_final_memorial",
+        "label": "Receive the final memorial of the reign.",
+        "consequence": "The record is sealed for the next emperor: an Empire strained, unbroken, and unburned.",
+        "effects": {
+          "confessional_legitimacy": 2,
+          "estate_trust": -1
+        },
+        "causal_claim_ids": [
+          "claim_alt_ferd_compromise"
+        ],
+        "memory_tags": [
+          "ferdinand_ii_reign_complete"
+        ],
+        "counterfactual_source_status": "game_inference",
+        "research_tags": [
+          "alt_history_branch",
+          "needs_cross_source_check",
+          "card:card_alt_1637_death_in_peace",
+          "option:opt_alt_final_memorial"
+        ]
+      },
+      {
+        "id": "opt_alt_final_summary",
+        "label": "Order a final account of the settlement for your son.",
+        "consequence": "The clerks gather the unsettled questions: a Catholic court over a half-Protestant Empire, and a peace that will need defending.",
+        "effects": {
+          "imperial_authority": 1,
+          "fiscal_capacity": -1
+        },
+        "causal_claim_ids": [
+          "claim_alt_ferd_compromise"
+        ],
+        "memory_tags": [
+          "final_settlement_summary"
+        ],
+        "counterfactual_source_status": "game_inference",
+        "research_tags": [
+          "alt_history_branch",
+          "needs_cross_source_check",
+          "card:card_alt_1637_death_in_peace",
+          "option:opt_alt_final_summary"
+        ]
+      }
+    ]
   },
   {
     "id": "card_fred_crown_offer",
@@ -5013,6 +6684,1183 @@
     "woodcut": "woodcuts/card_fred_crown_offer.svg"
   },
   {
+    "historian_note": "Alternate history. This card exists only off the historical line; it extrapolates from Wilson's account of the real turn and awaits a sourcing review.",
+    "source_refs": [
+      "src_wilson_europes_tragedy"
+    ],
+    "review_status": "needs_review",
+    "id": "card_fred_alt_crown_begging",
+    "role_id": "role_frederick_v",
+    "phase_id": "phase_bohemian_revolt",
+    "woodcut": "woodcuts/card_fred_crown_offer.svg",
+    "date_label": "September 1619",
+    "title": "A Crown Without a King",
+    "briefing": "Your refusal reaches Prague like a closed door. The estates turn to John George of Saxony, who will not have it, then to Bethlen Gábor and the Duke of Savoy, who want it too much. A kingdom in revolt now has a council, an army, and no king — and every Protestant court is watching to see whether the head of the Union will leave it to die.",
+    "situation": "You kept your inheritance. What you do for Bohemia now will decide whether you kept your honour with it.",
+    "causal_claim_ids": [
+      "claim_alt_fred_declined"
+    ],
+    "requires_memory_tags": [
+      "crown_declined"
+    ],
+    "context_links": [
+      {
+        "term": "John George of Saxony",
+        "dossier_id": "dossier_john_george_saxony"
+      },
+      {
+        "term": "Bethlen Gábor",
+        "dossier_id": "dossier_bethlen_gabor"
+      },
+      {
+        "term": "Union",
+        "dossier_id": "dossier_protestant_union"
+      }
+    ],
+    "options": [
+      {
+        "id": "opt_fred_alt_covert_aid",
+        "label": "Keep the Bohemians alive from the shadows — Union money, volunteers, no banner.",
+        "consequence": "Silver and captains slip east from Heidelberg. The rebellion gains a winter; you gain a secret the Habsburgs will one day try to prove.",
+        "effects": {
+          "confessional_legitimacy": 8,
+          "fiscal_capacity": -8,
+          "imperial_authority": -6,
+          "foreign_intervention_risk": 4
+        },
+        "causal_claim_ids": [
+          "claim_alt_fred_declined"
+        ],
+        "memory_tags": [
+          "covert_bohemian_aid"
+        ],
+        "counterfactual_source_status": "game_inference",
+        "research_tags": [
+          "alt_history_branch",
+          "needs_cross_source_check",
+          "card:card_fred_alt_crown_begging",
+          "option:opt_fred_alt_covert_aid"
+        ]
+      },
+      {
+        "id": "opt_fred_alt_mediate",
+        "label": "Stand on the law: press the estates to submit and the emperor to clemency.",
+        "consequence": "You become the elector who speaks for the constitution. Vienna is grateful in the way of the powerful; Prague calls you a Judas.",
+        "effects": {
+          "imperial_authority": 8,
+          "dynastic_security": 4,
+          "estate_trust": -4,
+          "confessional_legitimacy": -8
+        },
+        "causal_claim_ids": [
+          "claim_alt_fred_declined"
+        ],
+        "memory_tags": [
+          "palatine_mediation"
+        ],
+        "counterfactual_source_status": "game_inference",
+        "research_tags": [
+          "alt_history_branch",
+          "needs_cross_source_check",
+          "card:card_fred_alt_crown_begging",
+          "option:opt_fred_alt_mediate"
+        ]
+      },
+      {
+        "id": "opt_fred_alt_neutral",
+        "label": "Keep a strict neutrality and look to your own lands.",
+        "consequence": "The Palatinate stays quiet and solvent. The Calvinist pulpits do not.",
+        "effects": {
+          "dynastic_security": 6,
+          "fiscal_capacity": 4,
+          "confessional_legitimacy": -10,
+          "estate_trust": -4
+        },
+        "causal_claim_ids": [
+          "claim_alt_fred_declined"
+        ],
+        "memory_tags": [
+          "strict_neutrality"
+        ],
+        "counterfactual_source_status": "game_inference",
+        "research_tags": [
+          "alt_history_branch",
+          "needs_cross_source_check",
+          "card:card_fred_alt_crown_begging",
+          "option:opt_fred_alt_neutral"
+        ]
+      }
+    ]
+  },
+  {
+    "historian_note": "Alternate history. This card exists only off the historical line; it extrapolates from Wilson's account of the real turn and awaits a sourcing review.",
+    "source_refs": [
+      "src_wilson_europes_tragedy"
+    ],
+    "review_status": "needs_review",
+    "id": "card_fred_alt_ulm",
+    "role_id": "role_frederick_v",
+    "phase_id": "phase_bohemian_revolt",
+    "woodcut": "woodcuts/card_fred_union.svg",
+    "date_label": "July 1620",
+    "title": "The Treaty of Ulm",
+    "briefing": "French envoys bring the Union and the Catholic League to the same table at Ulm. The offer is simple: neither league will attack the other's lands. It would keep the war off the Rhine — and free Maximilian's army to march on Bohemia with nothing at its back.",
+    "situation": "As head of the Union, yours is the signature that matters. Sign, refuse, or sign at a price.",
+    "causal_claim_ids": [
+      "claim_alt_fred_declined"
+    ],
+    "requires_memory_tags": [
+      "crown_declined"
+    ],
+    "context_links": [
+      {
+        "term": "Ulm",
+        "dossier_id": "dossier_treaty_of_ulm"
+      },
+      {
+        "term": "Catholic League",
+        "dossier_id": "dossier_catholic_league"
+      },
+      {
+        "term": "Maximilian",
+        "dossier_id": "dossier_maximilian_bavaria"
+      }
+    ],
+    "options": [
+      {
+        "id": "opt_fred_alt_sign_ulm",
+        "label": "Sign. The Rhine stays at peace.",
+        "consequence": "The League marches east with its flank secured by your word. Your lands are safe this year; Bohemia is not.",
+        "effects": {
+          "dynastic_security": 6,
+          "imperial_authority": 4,
+          "devastation": -2,
+          "confessional_legitimacy": -10
+        },
+        "causal_claim_ids": [
+          "claim_alt_fred_declined"
+        ],
+        "memory_tags": [
+          "ulm_signed"
+        ],
+        "counterfactual_source_status": "game_inference",
+        "research_tags": [
+          "alt_history_branch",
+          "needs_cross_source_check",
+          "card:card_fred_alt_ulm",
+          "option:opt_fred_alt_sign_ulm"
+        ]
+      },
+      {
+        "id": "opt_fred_alt_mobilize_union",
+        "label": "Refuse, and put the Union's army on the march.",
+        "consequence": "The Union's regiments muster along the Neckar. Maximilian must now look over his shoulder — and so must every Catholic bishop between you and Bavaria.",
+        "effects": {
+          "confessional_legitimacy": 8,
+          "military_dependence": 8,
+          "fiscal_capacity": -8,
+          "imperial_authority": -6
+        },
+        "causal_claim_ids": [
+          "claim_alt_fred_declined"
+        ],
+        "memory_tags": [
+          "union_mobilized"
+        ],
+        "counterfactual_source_status": "game_inference",
+        "research_tags": [
+          "alt_history_branch",
+          "needs_cross_source_check",
+          "card:card_fred_alt_ulm",
+          "option:opt_fred_alt_mobilize_union"
+        ]
+      },
+      {
+        "id": "opt_fred_alt_ulm_guarantees",
+        "label": "Sign — but only with written guarantees for the Bohemians' charter.",
+        "consequence": "The French like a clever formula. Whether the League will honour it in Prague is another matter.",
+        "effects": {
+          "estate_trust": 6,
+          "imperial_authority": 2,
+          "foreign_intervention_risk": 2,
+          "confessional_legitimacy": -4
+        },
+        "causal_claim_ids": [
+          "claim_alt_fred_declined"
+        ],
+        "memory_tags": [
+          "ulm_guarantees"
+        ],
+        "counterfactual_source_status": "game_inference",
+        "research_tags": [
+          "alt_history_branch",
+          "needs_cross_source_check",
+          "card:card_fred_alt_ulm",
+          "option:opt_fred_alt_ulm_guarantees"
+        ]
+      }
+    ]
+  },
+  {
+    "historian_note": "Alternate history. This card exists only off the historical line; it extrapolates from Wilson's account of the real turn and awaits a sourcing review.",
+    "source_refs": [
+      "src_wilson_europes_tragedy"
+    ],
+    "review_status": "needs_review",
+    "id": "card_fred_alt_bohemia_falls",
+    "role_id": "role_frederick_v",
+    "phase_id": "phase_bohemian_revolt",
+    "woodcut": "woodcuts/card_fred_white_mountain_eve.svg",
+    "date_label": "November 1620",
+    "title": "Bohemia Without You",
+    "briefing": "The League's army stands before Prague. The Bohemians have found no king worth the name and their army has not been paid since spring. Riders come to Heidelberg nightly: one more push, they say, one more regiment, and the hill outside the city can be held.",
+    "situation": "Whatever happens on the White Mountain will happen without your name on it. Unless you choose otherwise now.",
+    "causal_claim_ids": [
+      "claim_alt_fred_declined"
+    ],
+    "requires_memory_tags": [
+      "crown_declined"
+    ],
+    "context_links": [
+      {
+        "term": "White Mountain",
+        "dossier_id": "dossier_white_mountain"
+      }
+    ],
+    "options": [
+      {
+        "id": "opt_fred_alt_relieve_prague",
+        "label": "Send the Union's army to Prague's relief.",
+        "consequence": "The Union's columns march east through Franconia under your colours after all.",
+        "effects": {
+          "confessional_legitimacy": 6,
+          "military_dependence": 6,
+          "imperial_authority": -8,
+          "devastation": 4
+        },
+        "causal_claim_ids": [
+          "claim_alt_fred_declined"
+        ],
+        "memory_tags": [
+          "prague_relief_sent"
+        ],
+        "counterfactual_source_status": "game_inference",
+        "research_tags": [
+          "alt_history_branch",
+          "needs_cross_source_check",
+          "card:card_fred_alt_bohemia_falls",
+          "option:opt_fred_alt_relieve_prague"
+        ],
+        "contest": {
+          "title": "The relief of Prague",
+          "base_score": -3,
+          "factors": [
+            {
+              "label": "The Union's army already mustered",
+              "weight": 2,
+              "when": {
+                "all_of_tags": [
+                  "union_mobilized"
+                ]
+              }
+            },
+            {
+              "label": "Your silver kept the Bohemian army alive",
+              "weight": 2,
+              "when": {
+                "all_of_tags": [
+                  "covert_bohemian_aid"
+                ]
+              }
+            },
+            {
+              "label": "Your signature at Ulm freed the League's army",
+              "weight": -2,
+              "when": {
+                "all_of_tags": [
+                  "ulm_signed"
+                ]
+              }
+            },
+            {
+              "label": "Bohemia's charter guaranteed on paper",
+              "weight": 1,
+              "when": {
+                "all_of_tags": [
+                  "ulm_guarantees"
+                ]
+              }
+            },
+            {
+              "label": "A treasury that can pay the march",
+              "weight": 1,
+              "when": {
+                "pressures": [
+                  {
+                    "pressure": "fiscal_capacity",
+                    "min": 40
+                  }
+                ]
+              }
+            }
+          ],
+          "outcomes": [
+            {
+              "id": "relief_succeeds",
+              "label": "The Revolt Survives the Winter",
+              "prospect": "The odds favour the relief",
+              "min_score": 1,
+              "consequence": "Your regiments reach Prague days before the battle. Tilly will not attack the doubled line on the hill; the League goes into winter quarters with Bohemia unbeaten — and with your name now written across its cause.",
+              "effects": {
+                "confessional_legitimacy": 8,
+                "estate_trust": 6,
+                "imperial_authority": -6,
+                "foreign_intervention_risk": 6
+              },
+              "memory_tags": [
+                "bohemia_survives_1620"
+              ]
+            },
+            {
+              "id": "relief_too_late",
+              "label": "Too Late to Save Prague",
+              "prospect": "The odds run against the relief",
+              "consequence": "Your columns are still in Franconia when the news comes: the Bohemian army broke on the White Mountain in an hour. You have exposed yourself for nothing — and the emperor knows whose army was on the road.",
+              "effects": {
+                "dynastic_security": -12,
+                "imperial_authority": -6
+              },
+              "memory_tags": [
+                "relief_too_late"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "id": "opt_fred_alt_let_fall",
+        "label": "Let Bohemia fall and secure the Rhine.",
+        "consequence": "The rebellion dies without you. Prague's executions are watched from Heidelberg in silence.",
+        "effects": {
+          "dynastic_security": 6,
+          "imperial_authority": 4,
+          "confessional_legitimacy": -10,
+          "estate_trust": -6
+        },
+        "causal_claim_ids": [
+          "claim_alt_fred_declined"
+        ],
+        "memory_tags": [
+          "bohemia_abandoned"
+        ],
+        "counterfactual_source_status": "game_inference",
+        "research_tags": [
+          "alt_history_branch",
+          "needs_cross_source_check",
+          "card:card_fred_alt_bohemia_falls",
+          "option:opt_fred_alt_let_fall"
+        ]
+      },
+      {
+        "id": "opt_fred_alt_asylum",
+        "label": "Prepare asylum for the exiles who will follow the defeat.",
+        "consequence": "Heidelberg fills with Bohemian refugees, preachers and noblemen. A charity, and a provocation.",
+        "effects": {
+          "confessional_legitimacy": 6,
+          "estate_trust": 4,
+          "fiscal_capacity": -6,
+          "imperial_authority": -4
+        },
+        "causal_claim_ids": [
+          "claim_alt_fred_declined"
+        ],
+        "memory_tags": [
+          "protestant_asylum"
+        ],
+        "counterfactual_source_status": "game_inference",
+        "research_tags": [
+          "alt_history_branch",
+          "needs_cross_source_check",
+          "card:card_fred_alt_bohemia_falls",
+          "option:opt_fred_alt_asylum"
+        ]
+      }
+    ]
+  },
+  {
+    "historian_note": "Alternate history. This card exists only off the historical line; it extrapolates from Wilson's account of the real turn and awaits a sourcing review.",
+    "source_refs": [
+      "src_wilson_europes_tragedy"
+    ],
+    "review_status": "needs_review",
+    "id": "card_fred_alt_spinola",
+    "role_id": "role_frederick_v",
+    "phase_id": "phase_palatinate_consolidation",
+    "woodcut": "woodcuts/card_fred_two_fronts.svg",
+    "date_label": "Spring 1621",
+    "title": "Spinola Asks for the Road",
+    "briefing": "The truce between Spain and the Dutch expires in April. Spinola's army of Flanders needs its corridor up the Rhine, and the corridor runs through your lands. Madrid's envoy is courteous: passage, provisions, and Spain's friendship in return. Behind him the tercios wait in Luxembourg.",
+    "situation": "No rebellion stains you, so Spain must ask. Grant the road, bar it, or appeal to the law of the Empire.",
+    "causal_claim_ids": [
+      "claim_alt_fred_declined"
+    ],
+    "requires_memory_tags": [
+      "crown_declined"
+    ],
+    "context_links": [
+      {
+        "term": "truce",
+        "dossier_id": "dossier_twelve_years_truce"
+      },
+      {
+        "term": "corridor",
+        "dossier_id": "dossier_spanish_road"
+      }
+    ],
+    "options": [
+      {
+        "id": "opt_fred_alt_grant_passage",
+        "label": "Grant the passage and take Spain's friendship.",
+        "consequence": "Spanish columns cross your bridges in good order and pay for their bread. The Dutch, your co-religionists and creditors, will not forget it.",
+        "effects": {
+          "dynastic_security": 8,
+          "imperial_authority": 4,
+          "foreign_intervention_risk": 6,
+          "confessional_legitimacy": -12
+        },
+        "causal_claim_ids": [
+          "claim_alt_fred_declined"
+        ],
+        "memory_tags": [
+          "spanish_passage_granted"
+        ],
+        "counterfactual_source_status": "game_inference",
+        "research_tags": [
+          "alt_history_branch",
+          "needs_cross_source_check",
+          "card:card_fred_alt_spinola",
+          "option:opt_fred_alt_grant_passage"
+        ]
+      },
+      {
+        "id": "opt_fred_alt_bar_road",
+        "label": "Bar the road and take Dutch subsidies to hold it.",
+        "consequence": "You close the bridges and the Dutch open their purse.",
+        "effects": {
+          "confessional_legitimacy": 8,
+          "fiscal_capacity": 4,
+          "foreign_intervention_risk": 10,
+          "dynastic_security": -4
+        },
+        "causal_claim_ids": [
+          "claim_alt_fred_declined"
+        ],
+        "memory_tags": [
+          "dutch_alliance"
+        ],
+        "counterfactual_source_status": "game_inference",
+        "research_tags": [
+          "alt_history_branch",
+          "needs_cross_source_check",
+          "card:card_fred_alt_spinola",
+          "option:opt_fred_alt_bar_road"
+        ],
+        "contest": {
+          "title": "Holding the Rhine against Spinola",
+          "base_score": -2,
+          "factors": [
+            {
+              "label": "The Union's army mustered",
+              "weight": 2,
+              "when": {
+                "any_of_tags": [
+                  "union_mobilized",
+                  "prague_relief_sent"
+                ]
+              }
+            },
+            {
+              "label": "No rebellion for Spain to punish",
+              "weight": 1,
+              "when": {
+                "none_of_tags": [
+                  "prague_relief_sent",
+                  "covert_bohemian_aid"
+                ]
+              }
+            },
+            {
+              "label": "Your hand in Bohemia is known in Brussels",
+              "weight": -1,
+              "when": {
+                "any_of_tags": [
+                  "covert_bohemian_aid",
+                  "relief_too_late"
+                ]
+              }
+            },
+            {
+              "label": "A full treasury",
+              "weight": 1,
+              "when": {
+                "pressures": [
+                  {
+                    "pressure": "fiscal_capacity",
+                    "min": 45
+                  }
+                ]
+              }
+            },
+            {
+              "label": "The Bohemian war still ties down the emperor",
+              "weight": 1,
+              "when": {
+                "all_of_tags": [
+                  "bohemia_survives_1620"
+                ]
+              }
+            }
+          ],
+          "outcomes": [
+            {
+              "id": "rhine_held",
+              "label": "The Rhine Held",
+              "prospect": "The odds favour you",
+              "min_score": 1,
+              "consequence": "Spinola probes the river crossings, finds them manned, and turns his army back toward the Netherlands. The Palatinate is the first German land to tell Spain no and keep its harvest.",
+              "effects": {
+                "dynastic_security": 10,
+                "confessional_legitimacy": 4
+              },
+              "memory_tags": [
+                "rhine_held"
+              ]
+            },
+            {
+              "id": "palatinate_occupied",
+              "label": "Spinola Crosses Anyway",
+              "prospect": "The odds run against you",
+              "consequence": "Spinola does not ask twice. The tercios take Oppenheim and Kreuznach; the Lower Palatinate west of the Rhine passes under Spanish garrisons whether you sign anything or not.",
+              "effects": {
+                "dynastic_security": -16,
+                "devastation": 14,
+                "fiscal_capacity": -6
+              },
+              "memory_tags": [
+                "palatinate_occupied_spain"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "id": "opt_fred_alt_appeal_law",
+        "label": "Refuse politely and lay the matter before the electors.",
+        "consequence": "You make Spain's road an imperial question. The electors dislike precedents; Spain dislikes delay.",
+        "effects": {
+          "imperial_authority": 6,
+          "estate_trust": 4,
+          "dynastic_security": -2,
+          "confessional_legitimacy": -2
+        },
+        "causal_claim_ids": [
+          "claim_alt_fred_declined"
+        ],
+        "memory_tags": [
+          "electoral_appeal"
+        ],
+        "counterfactual_source_status": "game_inference",
+        "research_tags": [
+          "alt_history_branch",
+          "needs_cross_source_check",
+          "card:card_fred_alt_spinola",
+          "option:opt_fred_alt_appeal_law"
+        ]
+      }
+    ]
+  },
+  {
+    "historian_note": "Alternate history. This card exists only off the historical line; it extrapolates from Wilson's account of the real turn and awaits a sourcing review.",
+    "source_refs": [
+      "src_wilson_europes_tragedy"
+    ],
+    "review_status": "needs_review",
+    "id": "card_fred_alt_union_lapses",
+    "role_id": "role_frederick_v",
+    "phase_id": "phase_palatinate_consolidation",
+    "woodcut": "woodcuts/card_fred_union.svg",
+    "date_label": "May 1621",
+    "title": "The Union Expires",
+    "briefing": "The Protestant Union's charter runs out this spring. Its members are tired of paying for an army that never fights, frightened of one that might, and divided between Calvinists like you and Lutherans who trust Dresden more than Heidelberg.",
+    "situation": "Renew it under your leadership, let it lapse, or try for something wider — a defensive front with Saxony and Brandenburg.",
+    "causal_claim_ids": [
+      "claim_alt_fred_declined"
+    ],
+    "requires_memory_tags": [
+      "crown_declined"
+    ],
+    "context_links": [
+      {
+        "term": "Protestant Union",
+        "dossier_id": "dossier_protestant_union"
+      },
+      {
+        "term": "Saxony",
+        "dossier_id": "dossier_john_george_saxony"
+      }
+    ],
+    "options": [
+      {
+        "id": "opt_fred_alt_renew_union",
+        "label": "Renew the Union and its army, with you at its head.",
+        "consequence": "The Union survives as your instrument — smaller, more Calvinist, and more obviously aimed at someone.",
+        "effects": {
+          "confessional_legitimacy": 8,
+          "military_dependence": 6,
+          "fiscal_capacity": -6,
+          "imperial_authority": -4
+        },
+        "causal_claim_ids": [
+          "claim_alt_fred_declined"
+        ],
+        "memory_tags": [
+          "union_renewed"
+        ],
+        "counterfactual_source_status": "game_inference",
+        "research_tags": [
+          "alt_history_branch",
+          "needs_cross_source_check",
+          "card:card_fred_alt_union_lapses",
+          "option:opt_fred_alt_renew_union"
+        ]
+      },
+      {
+        "id": "opt_fred_alt_dissolve_union",
+        "label": "Let it lapse; you will not pay for other men's fears.",
+        "consequence": "The Union dissolves at Heilbronn without a shot. You are freer and lonelier.",
+        "effects": {
+          "imperial_authority": 4,
+          "fiscal_capacity": 4,
+          "confessional_legitimacy": -8,
+          "estate_trust": -6
+        },
+        "causal_claim_ids": [
+          "claim_alt_fred_declined"
+        ],
+        "memory_tags": [
+          "union_dissolved"
+        ],
+        "counterfactual_source_status": "game_inference",
+        "research_tags": [
+          "alt_history_branch",
+          "needs_cross_source_check",
+          "card:card_fred_alt_union_lapses",
+          "option:opt_fred_alt_dissolve_union"
+        ]
+      },
+      {
+        "id": "opt_fred_alt_evangelical_front",
+        "label": "Bury the Calvinist quarrel and build a defensive front with Saxony and Brandenburg.",
+        "consequence": "Lutheran electors who despised the Union listen to an elector who refused a stolen crown. It is slow, cautious, and far larger than anything Heidelberg led before.",
+        "effects": {
+          "estate_trust": 10,
+          "imperial_authority": 2,
+          "foreign_intervention_risk": -2,
+          "confessional_legitimacy": -6
+        },
+        "causal_claim_ids": [
+          "claim_alt_fred_declined"
+        ],
+        "memory_tags": [
+          "evangelical_front"
+        ],
+        "counterfactual_source_status": "game_inference",
+        "research_tags": [
+          "alt_history_branch",
+          "needs_cross_source_check",
+          "card:card_fred_alt_union_lapses",
+          "option:opt_fred_alt_evangelical_front"
+        ],
+        "requires_pressures": [
+          {
+            "pressure": "estate_trust",
+            "min": 40
+          }
+        ],
+        "unavailable_text": "The Lutheran princes do not trust you enough to stand with Heidelberg."
+      }
+    ]
+  },
+  {
+    "historian_note": "Alternate history. This card exists only off the historical line; it extrapolates from Wilson's account of the real turn and awaits a sourcing review.",
+    "source_refs": [
+      "src_wilson_europes_tragedy"
+    ],
+    "review_status": "needs_review",
+    "id": "card_fred_alt_regensburg",
+    "role_id": "role_frederick_v",
+    "phase_id": "phase_palatinate_consolidation",
+    "woodcut": "woodcuts/card_fred_transfer.svg",
+    "date_label": "1623",
+    "title": "The Electors at Regensburg",
+    "briefing": "Ferdinand promised Maximilian of Bavaria an electoral hat for his army. In history the hat was yours, stripped from a rebel. You are no rebel — so the emperor's lawyers are combing the record for a pretext, and the Bavarian is not a patient man.",
+    "situation": "Go to Regensburg and defend your dignity in person, or buy Maximilian off with land before the lawyers find what they are looking for.",
+    "causal_claim_ids": [
+      "claim_alt_fred_declined"
+    ],
+    "requires_memory_tags": [
+      "crown_declined"
+    ],
+    "context_links": [
+      {
+        "term": "Maximilian of Bavaria",
+        "dossier_id": "dossier_maximilian_bavaria"
+      },
+      {
+        "term": "electoral",
+        "dossier_id": "dossier_imperial_electors"
+      }
+    ],
+    "options": [
+      {
+        "id": "opt_fred_alt_defend_dignity",
+        "label": "Attend the Diet and defend your electoral dignity.",
+        "consequence": "You ride to Regensburg to stand among the electors as one of them.",
+        "effects": {
+          "imperial_authority": 4,
+          "confessional_legitimacy": 2,
+          "fiscal_capacity": -4,
+          "foreign_intervention_risk": 2
+        },
+        "causal_claim_ids": [
+          "claim_alt_fred_declined"
+        ],
+        "memory_tags": [
+          "attended_regensburg"
+        ],
+        "counterfactual_source_status": "game_inference",
+        "research_tags": [
+          "alt_history_branch",
+          "needs_cross_source_check",
+          "card:card_fred_alt_regensburg",
+          "option:opt_fred_alt_defend_dignity"
+        ],
+        "contest": {
+          "title": "The vote on the Palatine dignity",
+          "base_score": 0,
+          "factors": [
+            {
+              "label": "Your counsel of clemency in 1619",
+              "weight": 2,
+              "when": {
+                "all_of_tags": [
+                  "palatine_mediation"
+                ]
+              }
+            },
+            {
+              "label": "You laid Spain's road before the electors",
+              "weight": 1,
+              "when": {
+                "all_of_tags": [
+                  "electoral_appeal"
+                ]
+              }
+            },
+            {
+              "label": "A Lutheran front stands behind you",
+              "weight": 2,
+              "when": {
+                "all_of_tags": [
+                  "evangelical_front"
+                ]
+              }
+            },
+            {
+              "label": "Proof of your silver in Prague",
+              "weight": -2,
+              "when": {
+                "all_of_tags": [
+                  "covert_bohemian_aid"
+                ]
+              }
+            },
+            {
+              "label": "Your army marched for the rebels",
+              "weight": -2,
+              "when": {
+                "all_of_tags": [
+                  "prague_relief_sent"
+                ]
+              }
+            },
+            {
+              "label": "A Calvinist army still at your call",
+              "weight": -1,
+              "when": {
+                "all_of_tags": [
+                  "union_renewed"
+                ]
+              }
+            },
+            {
+              "label": "Standing in the Empire's law",
+              "weight": 1,
+              "when": {
+                "pressures": [
+                  {
+                    "pressure": "imperial_authority",
+                    "min": 60
+                  }
+                ]
+              }
+            }
+          ],
+          "outcomes": [
+            {
+              "id": "electorate_kept",
+              "label": "Your Vote Stands",
+              "prospect": "The electors lean your way",
+              "min_score": 1,
+              "consequence": "Mainz and Saxony will not set the precedent. Maximilian receives lands and money instead of your hat, and you leave Regensburg still an elector of the Holy Roman Empire.",
+              "effects": {
+                "dynastic_security": 10,
+                "imperial_authority": 6
+              },
+              "memory_tags": [
+                "electorate_kept"
+              ]
+            },
+            {
+              "id": "electorate_stripped",
+              "label": "Stripped on a Pretext",
+              "prospect": "The electors lean against you",
+              "consequence": "The lawyers find their pretext and the electors their excuse. The dignity passes to Bavaria without a battle fought — the very fate you refused a crown to avoid.",
+              "effects": {
+                "dynastic_security": -16,
+                "imperial_authority": -10
+              },
+              "memory_tags": [
+                "electorate_stripped"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "id": "opt_fred_alt_cede_upper_palatinate",
+        "label": "Buy Maximilian off with the Upper Palatinate.",
+        "consequence": "Amberg and its iron mines go to Munich. The electoral hat stays in Heidelberg, somewhat lighter.",
+        "effects": {
+          "imperial_authority": 8,
+          "fiscal_capacity": 4,
+          "dynastic_security": -8,
+          "confessional_legitimacy": -4
+        },
+        "causal_claim_ids": [
+          "claim_alt_fred_declined"
+        ],
+        "memory_tags": [
+          "upper_palatinate_ceded",
+          "electorate_kept"
+        ],
+        "counterfactual_source_status": "game_inference",
+        "research_tags": [
+          "alt_history_branch",
+          "needs_cross_source_check",
+          "card:card_fred_alt_regensburg",
+          "option:opt_fred_alt_cede_upper_palatinate"
+        ]
+      }
+    ]
+  },
+  {
+    "historian_note": "Alternate history. This card exists only off the historical line; it extrapolates from Wilson's account of the real turn and awaits a sourcing review.",
+    "source_refs": [
+      "src_wilson_europes_tragedy"
+    ],
+    "review_status": "needs_review",
+    "id": "card_fred_alt_edict",
+    "role_id": "role_frederick_v",
+    "phase_id": "phase_restitution_overreach",
+    "woodcut": "woodcuts/card_fred_restitution.svg",
+    "date_label": "March 1629",
+    "title": "The Edict Reaches the Rhine",
+    "briefing": "The emperor's Edict of Restitution orders every church land secularized since 1552 returned to Catholic hands. In the Palatinate that means monasteries your grandfathers took, schools your Calvinist clergy run, and revenues your treasury cannot spare. Commissioners are already at work in Württemberg.",
+    "situation": "Lead the Protestant resistance, bargain for exemptions as a loyal elector, or comply.",
+    "causal_claim_ids": [
+      "claim_alt_fred_declined"
+    ],
+    "requires_memory_tags": [
+      "crown_declined"
+    ],
+    "context_links": [
+      {
+        "term": "Edict of Restitution",
+        "dossier_id": "dossier_edict_of_restitution"
+      }
+    ],
+    "options": [
+      {
+        "id": "opt_fred_alt_lead_opposition",
+        "label": "Lead the Protestant opposition to the Edict.",
+        "consequence": "Heidelberg becomes the voice of every threatened abbey-turned-school. The emperor marks you again.",
+        "effects": {
+          "confessional_legitimacy": 10,
+          "estate_trust": 4,
+          "imperial_authority": -8,
+          "foreign_intervention_risk": 6
+        },
+        "causal_claim_ids": [
+          "claim_alt_fred_declined"
+        ],
+        "memory_tags": [
+          "led_protestant_opposition"
+        ],
+        "counterfactual_source_status": "game_inference",
+        "research_tags": [
+          "alt_history_branch",
+          "needs_cross_source_check",
+          "card:card_fred_alt_edict",
+          "option:opt_fred_alt_lead_opposition"
+        ]
+      },
+      {
+        "id": "opt_fred_alt_edict_exemption",
+        "label": "Bargain quietly for exemptions as a loyal elector.",
+        "consequence": "The Palatine cases are 'deferred for review'. Your neighbours notice who was spared.",
+        "effects": {
+          "imperial_authority": 6,
+          "dynastic_security": 4,
+          "confessional_legitimacy": -10,
+          "estate_trust": -2
+        },
+        "causal_claim_ids": [
+          "claim_alt_fred_declined"
+        ],
+        "memory_tags": [
+          "edict_exemption"
+        ],
+        "counterfactual_source_status": "game_inference",
+        "research_tags": [
+          "alt_history_branch",
+          "needs_cross_source_check",
+          "card:card_fred_alt_edict",
+          "option:opt_fred_alt_edict_exemption"
+        ],
+        "requires_memory_tags": [
+          "electorate_kept"
+        ],
+        "hidden_when_unavailable": true
+      },
+      {
+        "id": "opt_fred_alt_comply_edict",
+        "label": "Comply, and let the commissioners in.",
+        "consequence": "The monasteries return to the monks. The pulpits of the Palatinate preach against their own prince.",
+        "effects": {
+          "imperial_authority": 8,
+          "dynastic_security": 6,
+          "confessional_legitimacy": -16,
+          "estate_trust": -8
+        },
+        "causal_claim_ids": [
+          "claim_alt_fred_declined"
+        ],
+        "memory_tags": [
+          "edict_complied"
+        ],
+        "counterfactual_source_status": "game_inference",
+        "research_tags": [
+          "alt_history_branch",
+          "needs_cross_source_check",
+          "card:card_fred_alt_edict",
+          "option:opt_fred_alt_comply_edict"
+        ]
+      }
+    ]
+  },
+  {
+    "historian_note": "Alternate history. This card exists only off the historical line; it extrapolates from Wilson's account of the real turn and awaits a sourcing review.",
+    "source_refs": [
+      "src_wilson_europes_tragedy"
+    ],
+    "review_status": "needs_review",
+    "id": "card_fred_alt_lion",
+    "role_id": "role_frederick_v",
+    "phase_id": "phase_swedish_wallenstein_crisis",
+    "woodcut": "woodcuts/card_fred_swedish.svg",
+    "date_label": "1631",
+    "title": "The Lion of the North",
+    "briefing": "Gustavus Adolphus has landed in Pomerania and destroyed Tilly at Breitenfeld. In history you followed him as a crownless exile begging for your lands. Here you meet him as a sitting elector with an army, a treasury, and a vote.",
+    "situation": "Join the Swede as an equal, stand with Saxony in armed neutrality, or stand by the emperor.",
+    "causal_claim_ids": [
+      "claim_alt_fred_declined"
+    ],
+    "requires_memory_tags": [
+      "crown_declined"
+    ],
+    "context_links": [
+      {
+        "term": "Gustavus Adolphus",
+        "dossier_id": "dossier_gustavus_adolphus"
+      },
+      {
+        "term": "Breitenfeld",
+        "dossier_id": "dossier_breitenfeld"
+      }
+    ],
+    "options": [
+      {
+        "id": "opt_fred_alt_join_sweden",
+        "label": "Join Gustavus as an ally, not a client.",
+        "consequence": "The Swedish king embraces a prince who brings soldiers instead of debts. The Rhine becomes a Swedish front.",
+        "effects": {
+          "confessional_legitimacy": 10,
+          "military_dependence": 6,
+          "foreign_intervention_risk": 12,
+          "devastation": 6,
+          "dynastic_security": -4
+        },
+        "causal_claim_ids": [
+          "claim_alt_fred_declined"
+        ],
+        "memory_tags": [
+          "joined_sweden_as_elector"
+        ],
+        "counterfactual_source_status": "game_inference",
+        "research_tags": [
+          "alt_history_branch",
+          "needs_cross_source_check",
+          "card:card_fred_alt_lion",
+          "option:opt_fred_alt_join_sweden"
+        ]
+      },
+      {
+        "id": "opt_fred_alt_leipzig_neutrality",
+        "label": "Stand with Saxony in armed neutrality.",
+        "consequence": "A third party of Protestant electors, armed and unbought. Neither the emperor nor the Swede can take you for granted.",
+        "effects": {
+          "estate_trust": 8,
+          "imperial_authority": 2,
+          "foreign_intervention_risk": -4,
+          "confessional_legitimacy": -4
+        },
+        "causal_claim_ids": [
+          "claim_alt_fred_declined"
+        ],
+        "memory_tags": [
+          "leipzig_neutrality"
+        ],
+        "counterfactual_source_status": "game_inference",
+        "research_tags": [
+          "alt_history_branch",
+          "needs_cross_source_check",
+          "card:card_fred_alt_lion",
+          "option:opt_fred_alt_leipzig_neutrality"
+        ]
+      },
+      {
+        "id": "opt_fred_alt_loyal_emperor",
+        "label": "Stand by the emperor against the foreign king.",
+        "consequence": "You keep your oath to the Empire. Your preachers call it apostasy.",
+        "effects": {
+          "imperial_authority": 10,
+          "dynastic_security": 6,
+          "confessional_legitimacy": -16,
+          "estate_trust": -8
+        },
+        "causal_claim_ids": [
+          "claim_alt_fred_declined"
+        ],
+        "memory_tags": [
+          "loyal_to_emperor"
+        ],
+        "counterfactual_source_status": "game_inference",
+        "research_tags": [
+          "alt_history_branch",
+          "needs_cross_source_check",
+          "card:card_fred_alt_lion",
+          "option:opt_fred_alt_loyal_emperor"
+        ]
+      }
+    ]
+  },
+  {
+    "historian_note": "Alternate history. This card exists only off the historical line; it extrapolates from Wilson's account of the real turn and awaits a sourcing review.",
+    "source_refs": [
+      "src_wilson_europes_tragedy"
+    ],
+    "review_status": "needs_review",
+    "id": "card_fred_alt_reckoning",
+    "role_id": "role_frederick_v",
+    "phase_id": "phase_swedish_wallenstein_crisis",
+    "woodcut": "woodcuts/card_fred_death.svg",
+    "date_label": "November 1632",
+    "title": "The Elector's Reckoning",
+    "briefing": "In history you died at Mainz this month, a broken exile of thirty-six. Here the fever passes you by. Gustavus is dead at Lützen, the war is changing hands, and your son Charles Louis is fifteen. Whatever you have kept, he will inherit.",
+    "situation": "Settle what you leave him.",
+    "causal_claim_ids": [
+      "claim_alt_fred_declined"
+    ],
+    "requires_memory_tags": [
+      "crown_declined"
+    ],
+    "context_links": [
+      {
+        "term": "Lützen",
+        "dossier_id": "dossier_lutzen"
+      }
+    ],
+    "options": [
+      {
+        "id": "opt_fred_alt_secure_heir",
+        "label": "Secure the succession by an imperial confirmation.",
+        "consequence": "Vienna confirms Charles Louis's rights in return for your house's quiet. The line is safe; the cause is not its business.",
+        "effects": {
+          "dynastic_security": 8,
+          "imperial_authority": 4,
+          "confessional_legitimacy": -6
+        },
+        "causal_claim_ids": [
+          "claim_alt_fred_declined"
+        ],
+        "memory_tags": [
+          "heir_confirmed_by_emperor"
+        ],
+        "counterfactual_source_status": "game_inference",
+        "research_tags": [
+          "alt_history_branch",
+          "needs_cross_source_check",
+          "card:card_fred_alt_reckoning",
+          "option:opt_fred_alt_secure_heir"
+        ]
+      },
+      {
+        "id": "opt_fred_alt_protestant_marriage",
+        "label": "Bind your heir to the Protestant cause by marriage and alliance.",
+        "consequence": "A Swedish or Brandenburg bride, a seat at the Protestant councils. Your son inherits a cause as well as a country.",
+        "effects": {
+          "confessional_legitimacy": 8,
+          "foreign_intervention_risk": 4,
+          "imperial_authority": -4
+        },
+        "causal_claim_ids": [
+          "claim_alt_fred_declined"
+        ],
+        "memory_tags": [
+          "heir_bound_to_cause"
+        ],
+        "counterfactual_source_status": "game_inference",
+        "research_tags": [
+          "alt_history_branch",
+          "needs_cross_source_check",
+          "card:card_fred_alt_reckoning",
+          "option:opt_fred_alt_protestant_marriage"
+        ]
+      }
+    ]
+  },
+  {
     "id": "card_fred_union",
     "role_id": "role_frederick_v",
     "phase_id": "phase_bohemian_revolt",
@@ -5078,7 +7926,10 @@
         ]
       }
     ],
-    "woodcut": "woodcuts/card_fred_union.svg"
+    "woodcut": "woodcuts/card_fred_union.svg",
+    "excludes_memory_tags": [
+      "crown_declined"
+    ]
   },
   {
     "id": "card_fred_foreign",
@@ -5146,7 +7997,10 @@
         ]
       }
     ],
-    "woodcut": "woodcuts/card_fred_foreign.svg"
+    "woodcut": "woodcuts/card_fred_foreign.svg",
+    "excludes_memory_tags": [
+      "crown_declined"
+    ]
   },
   {
     "id": "card_fred_bethlen",
@@ -5211,7 +8065,10 @@
         ]
       }
     ],
-    "woodcut": "woodcuts/card_fred_bethlen.svg"
+    "woodcut": "woodcuts/card_fred_bethlen.svg",
+    "excludes_memory_tags": [
+      "crown_declined"
+    ]
   },
   {
     "id": "card_fred_saxony",
@@ -5278,7 +8135,10 @@
         ]
       }
     ],
-    "woodcut": "woodcuts/card_fred_saxony.svg"
+    "woodcut": "woodcuts/card_fred_saxony.svg",
+    "excludes_memory_tags": [
+      "crown_declined"
+    ]
   },
   {
     "id": "card_fred_coronation",
@@ -5345,7 +8205,10 @@
         ]
       }
     ],
-    "woodcut": "woodcuts/card_fred_coronation.svg"
+    "woodcut": "woodcuts/card_fred_coronation.svg",
+    "excludes_memory_tags": [
+      "crown_declined"
+    ]
   },
   {
     "id": "card_fred_treasury",
@@ -5434,7 +8297,10 @@
         ]
       }
     ],
-    "woodcut": "woodcuts/card_fred_treasury.svg"
+    "woodcut": "woodcuts/card_fred_treasury.svg",
+    "excludes_memory_tags": [
+      "crown_declined"
+    ]
   },
   {
     "id": "card_fred_estates",
@@ -5497,7 +8363,10 @@
         ]
       }
     ],
-    "woodcut": "woodcuts/card_fred_estates.svg"
+    "woodcut": "woodcuts/card_fred_estates.svg",
+    "excludes_memory_tags": [
+      "crown_declined"
+    ]
   },
   {
     "id": "card_fred_mansfeld",
@@ -5561,7 +8430,10 @@
         ]
       }
     ],
-    "woodcut": "woodcuts/card_fred_mansfeld.svg"
+    "woodcut": "woodcuts/card_fred_mansfeld.svg",
+    "excludes_memory_tags": [
+      "crown_declined"
+    ]
   },
   {
     "id": "card_fred_two_fronts",
@@ -5625,7 +8497,10 @@
         ]
       }
     ],
-    "woodcut": "woodcuts/card_fred_two_fronts.svg"
+    "woodcut": "woodcuts/card_fred_two_fronts.svg",
+    "excludes_memory_tags": [
+      "crown_declined"
+    ]
   },
   {
     "id": "card_fred_white_mountain_eve",
@@ -5657,7 +8532,7 @@
       {
         "id": "opt_fred_give_battle",
         "label": "Give battle on the White Mountain.",
-        "consequence": "In the event the army was broken in a single hour. Everything staked on one throw was lost on it.",
+        "consequence": "You give battle on the White Mountain, on the high ground west of Prague.",
         "effects": {
           "confessional_legitimacy": 4,
           "estate_trust": 2,
@@ -5670,12 +8545,175 @@
         ],
         "causal_claim_ids": [
           "claim_fred_white_mountain_eve"
-        ]
+        ],
+        "contest": {
+          "title": "The field at White Mountain",
+          "base_score": -5,
+          "factors": [
+            {
+              "label": "The Union's regiments in the line",
+              "weight": 2,
+              "when": {
+                "all_of_tags": [
+                  "union_committed"
+                ]
+              }
+            },
+            {
+              "label": "Bethlen's Transylvanian horse",
+              "weight": 2,
+              "when": {
+                "all_of_tags": [
+                  "bethlen_alliance"
+                ]
+              }
+            },
+            {
+              "label": "Saxony kept out of the war",
+              "weight": 1,
+              "when": {
+                "all_of_tags": [
+                  "saxony_courted"
+                ]
+              }
+            },
+            {
+              "label": "Saxony invading Lusatia",
+              "weight": -1,
+              "when": {
+                "all_of_tags": [
+                  "saxony_lost"
+                ]
+              }
+            },
+            {
+              "label": "English and Dutch money",
+              "weight": 1,
+              "when": {
+                "all_of_tags": [
+                  "leaned_on_foreign_courts"
+                ]
+              }
+            },
+            {
+              "label": "Estates fighting for their own charter",
+              "weight": 1,
+              "when": {
+                "all_of_tags": [
+                  "estates_confederation"
+                ]
+              }
+            },
+            {
+              "label": "A king for all his subjects",
+              "weight": 1,
+              "when": {
+                "all_of_tags": [
+                  "coronation_conciliatory"
+                ]
+              }
+            },
+            {
+              "label": "Lutherans and Catholics alienated by iconoclasm",
+              "weight": -1,
+              "when": {
+                "all_of_tags": [
+                  "calvinist_iconoclasm"
+                ]
+              }
+            },
+            {
+              "label": "Mansfeld sitting out the battle at Pilsen",
+              "weight": -1,
+              "when": {
+                "all_of_tags": [
+                  "mansfeld_dependence"
+                ]
+              }
+            },
+            {
+              "label": "The whole army concentrated in Bohemia",
+              "weight": 1,
+              "when": {
+                "all_of_tags": [
+                  "palatinate_left_exposed"
+                ]
+              }
+            },
+            {
+              "label": "Regiments unpaid for months",
+              "weight": -2,
+              "when": {
+                "pressures": [
+                  {
+                    "pressure": "fiscal_capacity",
+                    "max": 30
+                  }
+                ]
+              }
+            },
+            {
+              "label": "Mercenaries who answer only to themselves",
+              "weight": -1,
+              "when": {
+                "pressures": [
+                  {
+                    "pressure": "military_dependence",
+                    "min": 72
+                  }
+                ]
+              }
+            }
+          ],
+          "outcomes": [
+            {
+              "id": "wm_won",
+              "label": "The Imperial Army Broken",
+              "prospect": "The odds favour you",
+              "min_score": 2,
+              "consequence": "Bethlen's horse turns Bucquoy's flank and the Union's foot holds the crest. By dusk the Catholic army is falling back on Rakovník with Tilly wounded. For the first time since the windows of 1618, the Habsburgs are the ones counting their dead.",
+              "effects": {
+                "dynastic_security": 18,
+                "imperial_authority": 6,
+                "estate_trust": 8,
+                "confessional_legitimacy": 6,
+                "devastation": -2
+              },
+              "memory_tags": [
+                "white_mountain_won"
+              ]
+            },
+            {
+              "id": "wm_stalemate",
+              "label": "A Bloody Stalemate",
+              "prospect": "An even fight",
+              "min_score": -1,
+              "consequence": "The line bends and does not break. Both armies leave the hill at nightfall, bled white; the Catholic commanders will not try again before spring.",
+              "effects": {
+                "dynastic_security": 10,
+                "estate_trust": 4,
+                "devastation": 4
+              },
+              "memory_tags": [
+                "white_mountain_stalemate"
+              ]
+            },
+            {
+              "id": "wm_lost",
+              "label": "Rout on the White Mountain",
+              "prospect": "The odds run against you",
+              "consequence": "In the event the army was broken in a single hour. Everything staked on one throw was lost on it.",
+              "memory_tags": [
+                "white_mountain_lost"
+              ]
+            }
+          ]
+        }
       },
       {
         "id": "opt_fred_withdraw_prague",
         "label": "Withdraw behind Prague's walls and keep the army whole.",
-        "consequence": "Ceding the field preserves a force for another day, but cedes the country and the initiative with it.",
+        "consequence": "You pull the army back behind Prague's walls and dare them to begin a winter siege.",
         "effects": {
           "estate_trust": 4,
           "confessional_legitimacy": 2,
@@ -5691,7 +8729,102 @@
           "needs_cross_source_check",
           "card:card_fred_white_mountain_eve",
           "option:opt_fred_withdraw_prague"
-        ]
+        ],
+        "contest": {
+          "title": "The winter siege of Prague",
+          "base_score": -3,
+          "factors": [
+            {
+              "label": "Bethlen's relief army in Moravia",
+              "weight": 2,
+              "when": {
+                "all_of_tags": [
+                  "bethlen_alliance"
+                ]
+              }
+            },
+            {
+              "label": "Saxony kept out of the war",
+              "weight": 1,
+              "when": {
+                "all_of_tags": [
+                  "saxony_courted"
+                ]
+              }
+            },
+            {
+              "label": "Estates fighting for their own charter",
+              "weight": 1,
+              "when": {
+                "all_of_tags": [
+                  "estates_confederation"
+                ]
+              }
+            },
+            {
+              "label": "A city that trusts its king",
+              "weight": 1,
+              "when": {
+                "all_of_tags": [
+                  "coronation_conciliatory"
+                ]
+              }
+            },
+            {
+              "label": "Granaries bought and paid for",
+              "weight": 1,
+              "when": {
+                "pressures": [
+                  {
+                    "pressure": "fiscal_capacity",
+                    "min": 40
+                  }
+                ]
+              }
+            },
+            {
+              "label": "A countryside already stripped bare",
+              "weight": -1,
+              "when": {
+                "pressures": [
+                  {
+                    "pressure": "devastation",
+                    "min": 50
+                  }
+                ]
+              }
+            }
+          ],
+          "outcomes": [
+            {
+              "id": "prague_held",
+              "label": "Prague Holds Through the Winter",
+              "prospect": "The city can hold",
+              "min_score": 1,
+              "consequence": "Tilly's army freezes in its lines while Bethlen's riders harry its supply. In February the besiegers draw off. The crown of a single winter has lasted two.",
+              "effects": {
+                "dynastic_security": 10,
+                "estate_trust": 4,
+                "devastation": 4
+              },
+              "memory_tags": [
+                "prague_held"
+              ]
+            },
+            {
+              "id": "prague_falls",
+              "label": "The City Opens Its Gates",
+              "prospect": "The city cannot hold",
+              "consequence": "Ceding the field preserves a force for a week, not a war. With the country lost behind it, the city's council opens the gates and the army melts away.",
+              "effects": {
+                "dynastic_security": -6
+              },
+              "memory_tags": [
+                "white_mountain_lost"
+              ]
+            }
+          ]
+        }
       },
       {
         "id": "opt_fred_seek_terms_eve",
@@ -5718,7 +8851,934 @@
         ]
       }
     ],
-    "woodcut": "woodcuts/card_fred_white_mountain_eve.svg"
+    "woodcut": "woodcuts/card_fred_white_mountain_eve.svg",
+    "excludes_memory_tags": [
+      "crown_declined"
+    ]
+  },
+  {
+    "historian_note": "Alternate history. This card exists only off the historical line; it extrapolates from Wilson's account of the real turn and awaits a sourcing review.",
+    "source_refs": [
+      "src_wilson_europes_tragedy"
+    ],
+    "review_status": "needs_review",
+    "id": "card_fred_alt_field_is_yours",
+    "role_id": "role_frederick_v",
+    "phase_id": "phase_bohemian_revolt",
+    "woodcut": "woodcuts/card_fred_white_mountain_after.svg",
+    "date_label": "November 1620",
+    "title": "The Field Is Yours",
+    "briefing": "The Catholic army has fallen back from Prague. Bethlen's envoys urge you on to Vienna while the Habsburgs are reeling; Anhalt urges you to dig in for the counterstroke that must come; your English father-in-law urges you to talk.",
+    "situation": "A victory is a beginning, not a settlement. What do you make of it?",
+    "causal_claim_ids": [
+      "claim_alt_fred_victory"
+    ],
+    "requires_any_memory_tags": [
+      "white_mountain_won",
+      "white_mountain_stalemate",
+      "prague_held"
+    ],
+    "memory_variants": [
+      {
+        "required_memory_tags": [
+          "prague_held"
+        ],
+        "title": "The Siege Is Lifted",
+        "briefing": "The besiegers have drawn off from Prague in the thaw, leaving their dead in the frozen lines. Bethlen's envoys urge you on to Vienna while the Habsburgs are reeling; Anhalt urges you to dig in for the counterstroke that must come; your English father-in-law urges you to talk."
+      },
+      {
+        "required_memory_tags": [
+          "white_mountain_stalemate"
+        ],
+        "title": "Neither Side Broken",
+        "briefing": "Both armies left the White Mountain bled white, and the Catholic commanders have gone into winter quarters. Bethlen's envoys urge a winter march on Vienna; Anhalt urges you to dig in for the spring; your English father-in-law urges you to talk."
+      }
+    ],
+    "context_links": [
+      {
+        "term": "Bethlen",
+        "dossier_id": "dossier_bethlen_gabor"
+      },
+      {
+        "term": "Habsburgs",
+        "dossier_id": "dossier_ferdinand_ii"
+      }
+    ],
+    "options": [
+      {
+        "id": "opt_fred_alt_march_vienna",
+        "label": "March on Vienna with Bethlen while the Habsburgs reel.",
+        "consequence": "Bohemian and Transylvanian columns cross into Austria for the second time in two years.",
+        "effects": {
+          "confessional_legitimacy": 8,
+          "military_dependence": 8,
+          "devastation": 8,
+          "imperial_authority": -10
+        },
+        "causal_claim_ids": [
+          "claim_alt_fred_victory"
+        ],
+        "memory_tags": [
+          "march_on_vienna"
+        ],
+        "counterfactual_source_status": "game_inference",
+        "research_tags": [
+          "alt_history_branch",
+          "needs_cross_source_check",
+          "card:card_fred_alt_field_is_yours",
+          "option:opt_fred_alt_march_vienna"
+        ],
+        "contest": {
+          "title": "Before the gates of Vienna",
+          "base_score": -3,
+          "factors": [
+            {
+              "label": "Bethlen's army joins the march",
+              "weight": 2,
+              "when": {
+                "all_of_tags": [
+                  "bethlen_alliance"
+                ]
+              }
+            },
+            {
+              "label": "A field victory, not a draw",
+              "weight": 2,
+              "when": {
+                "all_of_tags": [
+                  "white_mountain_won"
+                ]
+              }
+            },
+            {
+              "label": "The Union's regiments",
+              "weight": 1,
+              "when": {
+                "all_of_tags": [
+                  "union_committed"
+                ]
+              }
+            },
+            {
+              "label": "Pay for a winter campaign",
+              "weight": 1,
+              "when": {
+                "pressures": [
+                  {
+                    "pressure": "fiscal_capacity",
+                    "min": 40
+                  }
+                ]
+              }
+            },
+            {
+              "label": "Saxony on your northern flank",
+              "weight": -1,
+              "when": {
+                "all_of_tags": [
+                  "saxony_lost"
+                ]
+              }
+            }
+          ],
+          "outcomes": [
+            {
+              "id": "vienna_terms",
+              "label": "Ferdinand Sues for Terms",
+              "prospect": "Vienna may break",
+              "min_score": 1,
+              "consequence": "With Bethlen's horse in the Marchfeld and your guns before the walls, the emperor's council chooses terms over a siege. Bohemia's crown is recognised as yours — on paper, at a price, but in Ferdinand's own hand.",
+              "effects": {
+                "dynastic_security": 10,
+                "imperial_authority": 6,
+                "estate_trust": 6
+              },
+              "memory_tags": [
+                "vienna_terms"
+              ]
+            },
+            {
+              "id": "vienna_repulsed",
+              "label": "Repulsed Before Vienna",
+              "prospect": "Vienna will hold",
+              "consequence": "The walls hold, the Danube floods, and the army that won on the White Mountain loses a third of its strength to cold and desertion on the road home.",
+              "effects": {
+                "dynastic_security": -8,
+                "devastation": 6,
+                "military_dependence": 6
+              },
+              "memory_tags": [
+                "vienna_repulsed"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "id": "opt_fred_alt_peace_strength",
+        "label": "Offer the emperor peace from strength.",
+        "consequence": "Your envoys carry generous words and hard terms: the Letter of Majesty upheld, Bohemia's election respected, the Palatinate untouched.",
+        "effects": {
+          "imperial_authority": 8,
+          "dynastic_security": 6,
+          "confessional_legitimacy": -6,
+          "estate_trust": -4
+        },
+        "causal_claim_ids": [
+          "claim_alt_fred_victory"
+        ],
+        "memory_tags": [
+          "peace_from_strength"
+        ],
+        "counterfactual_source_status": "game_inference",
+        "research_tags": [
+          "alt_history_branch",
+          "needs_cross_source_check",
+          "card:card_fred_alt_field_is_yours",
+          "option:opt_fred_alt_peace_strength"
+        ]
+      },
+      {
+        "id": "opt_fred_alt_consolidate",
+        "label": "Consolidate Bohemia and fortify the passes.",
+        "consequence": "You spend the winter building the kingdom you were elected to rule: magazines, militia, and the Moravian and Silesian estates bound in.",
+        "effects": {
+          "estate_trust": 8,
+          "dynastic_security": 4,
+          "military_dependence": 2,
+          "fiscal_capacity": -8
+        },
+        "causal_claim_ids": [
+          "claim_alt_fred_victory"
+        ],
+        "memory_tags": [
+          "consolidate_bohemia"
+        ],
+        "counterfactual_source_status": "game_inference",
+        "research_tags": [
+          "alt_history_branch",
+          "needs_cross_source_check",
+          "card:card_fred_alt_field_is_yours",
+          "option:opt_fred_alt_consolidate"
+        ]
+      }
+    ]
+  },
+  {
+    "historian_note": "Alternate history. This card exists only off the historical line; it extrapolates from Wilson's account of the real turn and awaits a sourcing review.",
+    "source_refs": [
+      "src_wilson_europes_tragedy"
+    ],
+    "review_status": "needs_review",
+    "id": "card_fred_alt_madrid",
+    "role_id": "role_frederick_v",
+    "phase_id": "phase_palatinate_consolidation",
+    "woodcut": "woodcuts/card_fred_two_fronts.svg",
+    "date_label": "1621",
+    "title": "Madrid Doubles the Stake",
+    "briefing": "The truce between Spain and the Dutch expires this spring, and Madrid has decided that the Habsburg cause in Germany cannot be allowed to lose. Spinola's tercios already hold the west bank of your Rhine homeland. The Dutch, about to fight Spain themselves, offer you an alliance; Spain offers recognition at a price.",
+    "situation": "Make your war part of the Dutch war, pay Spain's price, or trust England to mediate.",
+    "causal_claim_ids": [
+      "claim_alt_fred_victory"
+    ],
+    "requires_any_memory_tags": [
+      "white_mountain_won",
+      "white_mountain_stalemate",
+      "prague_held"
+    ],
+    "context_links": [
+      {
+        "term": "truce",
+        "dossier_id": "dossier_twelve_years_truce"
+      },
+      {
+        "term": "Spinola",
+        "dossier_id": "dossier_spanish_road"
+      }
+    ],
+    "options": [
+      {
+        "id": "opt_fred_alt_dutch_alliance",
+        "label": "Ally openly with the Dutch Republic.",
+        "consequence": "The Hague sends money and engineers; Spain now has two Protestant enemies who share a river.",
+        "effects": {
+          "foreign_intervention_risk": 10,
+          "fiscal_capacity": 6,
+          "confessional_legitimacy": 6,
+          "military_dependence": 4
+        },
+        "causal_claim_ids": [
+          "claim_alt_fred_victory"
+        ],
+        "memory_tags": [
+          "dutch_alliance_king"
+        ],
+        "counterfactual_source_status": "game_inference",
+        "research_tags": [
+          "alt_history_branch",
+          "needs_cross_source_check",
+          "card:card_fred_alt_madrid",
+          "option:opt_fred_alt_dutch_alliance"
+        ]
+      },
+      {
+        "id": "opt_fred_alt_cede_crossings",
+        "label": "Cede the Rhine crossings to Spain in return for recognition in Bohemia.",
+        "consequence": "Spain's road through your homeland becomes Spain's by treaty. Madrid stops arming your enemies in Prague.",
+        "effects": {
+          "imperial_authority": 8,
+          "foreign_intervention_risk": -4,
+          "dynastic_security": -6,
+          "confessional_legitimacy": -10
+        },
+        "causal_claim_ids": [
+          "claim_alt_fred_victory"
+        ],
+        "memory_tags": [
+          "rhine_crossings_ceded"
+        ],
+        "counterfactual_source_status": "game_inference",
+        "research_tags": [
+          "alt_history_branch",
+          "needs_cross_source_check",
+          "card:card_fred_alt_madrid",
+          "option:opt_fred_alt_cede_crossings"
+        ]
+      },
+      {
+        "id": "opt_fred_alt_english_mediation",
+        "label": "Put your trust in King James's mediation.",
+        "consequence": "English ambassadors shuttle between Madrid, Vienna and Prague, promising much.",
+        "effects": {
+          "imperial_authority": 4,
+          "foreign_intervention_risk": 6,
+          "estate_trust": -2,
+          "confessional_legitimacy": -2
+        },
+        "causal_claim_ids": [
+          "claim_alt_fred_victory"
+        ],
+        "memory_tags": [
+          "english_mediation"
+        ],
+        "counterfactual_source_status": "game_inference",
+        "research_tags": [
+          "alt_history_branch",
+          "needs_cross_source_check",
+          "card:card_fred_alt_madrid",
+          "option:opt_fred_alt_english_mediation"
+        ]
+      }
+    ]
+  },
+  {
+    "historian_note": "Alternate history. This card exists only off the historical line; it extrapolates from Wilson's account of the real turn and awaits a sourcing review.",
+    "source_refs": [
+      "src_wilson_europes_tragedy"
+    ],
+    "review_status": "needs_review",
+    "id": "card_fred_alt_wenceslas",
+    "role_id": "role_frederick_v",
+    "phase_id": "phase_palatinate_consolidation",
+    "woodcut": "woodcuts/card_fred_coronation.svg",
+    "date_label": "1621",
+    "title": "The Crown of St. Wenceslas",
+    "briefing": "A kingdom that has beaten the Habsburgs must now be governed. Bohemia is Utraquist, Lutheran, Brethren, Catholic and — at court — Calvinist. The estates want their confederation's charter honoured; your court preacher Scultetus wants a Reformed kingdom; the surviving Catholic lords want to know whether they still have a country.",
+    "situation": "Choose the religious settlement of the kingdom.",
+    "causal_claim_ids": [
+      "claim_alt_fred_victory"
+    ],
+    "requires_any_memory_tags": [
+      "white_mountain_won",
+      "white_mountain_stalemate",
+      "prague_held"
+    ],
+    "context_links": [
+      {
+        "term": "confederation",
+        "dossier_id": "dossier_bohemian_estates"
+      },
+      {
+        "term": "Letter of Majesty",
+        "dossier_id": "dossier_letter_of_majesty"
+      }
+    ],
+    "options": [
+      {
+        "id": "opt_fred_alt_toleration",
+        "label": "A confederation of toleration — Catholics included.",
+        "consequence": "Prague becomes the most tolerant capital in Christendom, and the most argued-over.",
+        "effects": {
+          "estate_trust": 10,
+          "imperial_authority": 6,
+          "confessional_legitimacy": -8
+        },
+        "causal_claim_ids": [
+          "claim_alt_fred_victory"
+        ],
+        "memory_tags": [
+          "bohemian_toleration"
+        ],
+        "counterfactual_source_status": "game_inference",
+        "research_tags": [
+          "alt_history_branch",
+          "needs_cross_source_check",
+          "card:card_fred_alt_wenceslas",
+          "option:opt_fred_alt_toleration"
+        ]
+      },
+      {
+        "id": "opt_fred_alt_reformed_kingdom",
+        "label": "A Reformed kingdom on the Heidelberg model.",
+        "consequence": "The images come down in every royal church. The Calvinist world rejoices; the Lutheran world does not.",
+        "effects": {
+          "confessional_legitimacy": 10,
+          "estate_trust": -12,
+          "devastation": 4
+        },
+        "causal_claim_ids": [
+          "claim_alt_fred_victory"
+        ],
+        "memory_tags": [
+          "bohemian_calvinist_reform"
+        ],
+        "counterfactual_source_status": "game_inference",
+        "research_tags": [
+          "alt_history_branch",
+          "needs_cross_source_check",
+          "card:card_fred_alt_wenceslas",
+          "option:opt_fred_alt_reformed_kingdom"
+        ]
+      },
+      {
+        "id": "opt_fred_alt_majesty_kept",
+        "label": "Rule by the Letter of Majesty, word for word.",
+        "consequence": "You become the guarantor of the very charter the revolt was fought for. It satisfies everyone a little.",
+        "effects": {
+          "estate_trust": 6,
+          "imperial_authority": 2,
+          "confessional_legitimacy": 2,
+          "fiscal_capacity": -4
+        },
+        "causal_claim_ids": [
+          "claim_alt_fred_victory"
+        ],
+        "memory_tags": [
+          "letter_of_majesty_kept"
+        ],
+        "counterfactual_source_status": "game_inference",
+        "research_tags": [
+          "alt_history_branch",
+          "needs_cross_source_check",
+          "card:card_fred_alt_wenceslas",
+          "option:opt_fred_alt_majesty_kept"
+        ]
+      }
+    ]
+  },
+  {
+    "historian_note": "Alternate history. This card exists only off the historical line; it extrapolates from Wilson's account of the real turn and awaits a sourcing review.",
+    "source_refs": [
+      "src_wilson_europes_tragedy"
+    ],
+    "review_status": "needs_review",
+    "id": "card_fred_alt_recognition",
+    "role_id": "role_frederick_v",
+    "phase_id": "phase_palatinate_consolidation",
+    "woodcut": "woodcuts/card_fred_saxony.svg",
+    "date_label": "1622",
+    "title": "Recognition",
+    "briefing": "A crown held is not yet a crown acknowledged. The electors of Saxony and Brandenburg must decide whether the King of Bohemia sits among them — for the Bohemian crown carries an electoral vote — or remains a usurper in imperial law.",
+    "situation": "Seek the electors' recognition, or rule Bohemia outside the Empire altogether.",
+    "causal_claim_ids": [
+      "claim_alt_fred_victory"
+    ],
+    "requires_any_memory_tags": [
+      "white_mountain_won",
+      "white_mountain_stalemate",
+      "prague_held"
+    ],
+    "context_links": [
+      {
+        "term": "electors",
+        "dossier_id": "dossier_imperial_electors"
+      },
+      {
+        "term": "Saxony",
+        "dossier_id": "dossier_john_george_saxony"
+      }
+    ],
+    "options": [
+      {
+        "id": "opt_fred_alt_seek_recognition",
+        "label": "Seek recognition as King and Elector of Bohemia.",
+        "consequence": "Your envoys go to Dresden and Berlin with the case for a lawful, elected king.",
+        "effects": {
+          "imperial_authority": 2,
+          "estate_trust": 2,
+          "fiscal_capacity": -4,
+          "confessional_legitimacy": -2
+        },
+        "causal_claim_ids": [
+          "claim_alt_fred_victory"
+        ],
+        "memory_tags": [
+          "sought_recognition"
+        ],
+        "counterfactual_source_status": "game_inference",
+        "research_tags": [
+          "alt_history_branch",
+          "needs_cross_source_check",
+          "card:card_fred_alt_recognition",
+          "option:opt_fred_alt_seek_recognition"
+        ],
+        "contest": {
+          "title": "The electors' verdict",
+          "base_score": -2,
+          "factors": [
+            {
+              "label": "Saxony courted before the war",
+              "weight": 2,
+              "when": {
+                "all_of_tags": [
+                  "saxony_courted"
+                ]
+              }
+            },
+            {
+              "label": "Ferdinand's own hand on the terms",
+              "weight": 2,
+              "when": {
+                "all_of_tags": [
+                  "vienna_terms"
+                ]
+              }
+            },
+            {
+              "label": "A tolerant settlement in Prague",
+              "weight": 1,
+              "when": {
+                "any_of_tags": [
+                  "bohemian_toleration",
+                  "letter_of_majesty_kept"
+                ]
+              }
+            },
+            {
+              "label": "You offered peace from strength",
+              "weight": 1,
+              "when": {
+                "all_of_tags": [
+                  "peace_from_strength"
+                ]
+              }
+            },
+            {
+              "label": "Calvinist zeal that frightens Lutherans",
+              "weight": -1,
+              "when": {
+                "any_of_tags": [
+                  "calvinist_iconoclasm",
+                  "bohemian_calvinist_reform"
+                ]
+              }
+            },
+            {
+              "label": "Standing in imperial law",
+              "weight": 1,
+              "when": {
+                "pressures": [
+                  {
+                    "pressure": "imperial_authority",
+                    "min": 50
+                  }
+                ]
+              }
+            }
+          ],
+          "outcomes": [
+            {
+              "id": "recognized",
+              "label": "King and Elector",
+              "prospect": "The electors lean your way",
+              "min_score": 1,
+              "consequence": "Dresden and Berlin acknowledge the elected King of Bohemia. The emperor is outvoted in his own college — and you hold two electoral votes, the Palatine and the Bohemian.",
+              "effects": {
+                "imperial_authority": 12,
+                "dynastic_security": 8
+              },
+              "memory_tags": [
+                "kingship_recognized"
+              ]
+            },
+            {
+              "id": "refused",
+              "label": "A Usurper in Law",
+              "prospect": "The electors lean against you",
+              "consequence": "The Lutheran electors will not legitimise a Calvinist who took a Habsburg crown. You remain a king in Prague and a rebel in Regensburg.",
+              "effects": {
+                "imperial_authority": -6,
+                "foreign_intervention_risk": 4
+              },
+              "memory_tags": [
+                "recognition_refused"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "id": "opt_fred_alt_outside_reich",
+        "label": "Rule Bohemia as a kingdom outside the Empire.",
+        "consequence": "Bohemia withdraws its vote and its loyalty from the Reich. Bold, clean, and an open invitation to every Catholic army in Germany.",
+        "effects": {
+          "confessional_legitimacy": 4,
+          "estate_trust": 4,
+          "imperial_authority": -10,
+          "foreign_intervention_risk": 8
+        },
+        "causal_claim_ids": [
+          "claim_alt_fred_victory"
+        ],
+        "memory_tags": [
+          "bohemia_outside_reich"
+        ],
+        "counterfactual_source_status": "game_inference",
+        "research_tags": [
+          "alt_history_branch",
+          "needs_cross_source_check",
+          "card:card_fred_alt_recognition",
+          "option:opt_fred_alt_outside_reich"
+        ]
+      }
+    ]
+  },
+  {
+    "historian_note": "Alternate history. This card exists only off the historical line; it extrapolates from Wilson's account of the real turn and awaits a sourcing review.",
+    "source_refs": [
+      "src_wilson_europes_tragedy"
+    ],
+    "review_status": "needs_review",
+    "id": "card_fred_alt_counterstroke",
+    "role_id": "role_frederick_v",
+    "phase_id": "phase_palatinate_consolidation",
+    "woodcut": "woodcuts/card_fred_white_mountain_eve.svg",
+    "date_label": "1623",
+    "title": "The Habsburg Counterstroke",
+    "briefing": "Spain and Bavaria have spent two years and two treasuries rebuilding. Now Tilly comes again from the west and the Spanish from the Rhine, while Ferdinand raises a new army in Austria. This is the war history fought in 1620, three years late and on your ground.",
+    "situation": "Meet them in the field, or negotiate a partition before they strike.",
+    "causal_claim_ids": [
+      "claim_alt_fred_victory"
+    ],
+    "requires_any_memory_tags": [
+      "white_mountain_won",
+      "white_mountain_stalemate",
+      "prague_held"
+    ],
+    "excludes_memory_tags": [
+      "vienna_terms"
+    ],
+    "context_links": [
+      {
+        "term": "Tilly",
+        "dossier_id": "dossier_tilly"
+      },
+      {
+        "term": "Bavaria",
+        "dossier_id": "dossier_maximilian_bavaria"
+      }
+    ],
+    "options": [
+      {
+        "id": "opt_fred_alt_meet_counterstroke",
+        "label": "Meet them in the field.",
+        "consequence": "The kingdom's army marches out to fight for the kingdom.",
+        "effects": {
+          "estate_trust": 2,
+          "confessional_legitimacy": 4,
+          "devastation": 8,
+          "fiscal_capacity": -6
+        },
+        "causal_claim_ids": [
+          "claim_alt_fred_victory"
+        ],
+        "memory_tags": [
+          "met_counterstroke"
+        ],
+        "counterfactual_source_status": "game_inference",
+        "research_tags": [
+          "alt_history_branch",
+          "needs_cross_source_check",
+          "card:card_fred_alt_counterstroke",
+          "option:opt_fred_alt_meet_counterstroke"
+        ],
+        "contest": {
+          "title": "The war for Bohemia, 1623",
+          "base_score": -3,
+          "factors": [
+            {
+              "label": "Recognised king and elector",
+              "weight": 2,
+              "when": {
+                "all_of_tags": [
+                  "kingship_recognized"
+                ]
+              }
+            },
+            {
+              "label": "The Dutch at Spain's back",
+              "weight": 2,
+              "when": {
+                "all_of_tags": [
+                  "dutch_alliance_king"
+                ]
+              }
+            },
+            {
+              "label": "Spain bought off at the Rhine",
+              "weight": 1,
+              "when": {
+                "all_of_tags": [
+                  "rhine_crossings_ceded"
+                ]
+              }
+            },
+            {
+              "label": "Bethlen's horse",
+              "weight": 1,
+              "when": {
+                "all_of_tags": [
+                  "bethlen_alliance"
+                ]
+              }
+            },
+            {
+              "label": "Passes fortified, estates bound in",
+              "weight": 1,
+              "when": {
+                "all_of_tags": [
+                  "consolidate_bohemia"
+                ]
+              }
+            },
+            {
+              "label": "Subjects with a stake in the kingdom",
+              "weight": 1,
+              "when": {
+                "any_of_tags": [
+                  "bohemian_toleration",
+                  "letter_of_majesty_kept"
+                ]
+              }
+            },
+            {
+              "label": "A kingdom outside the Empire's law",
+              "weight": -1,
+              "when": {
+                "all_of_tags": [
+                  "bohemia_outside_reich"
+                ]
+              }
+            },
+            {
+              "label": "An army bled at Vienna",
+              "weight": -1,
+              "when": {
+                "all_of_tags": [
+                  "vienna_repulsed"
+                ]
+              }
+            },
+            {
+              "label": "A country already ravaged",
+              "weight": -1,
+              "when": {
+                "pressures": [
+                  {
+                    "pressure": "devastation",
+                    "min": 60
+                  }
+                ]
+              }
+            },
+            {
+              "label": "An empty war chest",
+              "weight": -2,
+              "when": {
+                "pressures": [
+                  {
+                    "pressure": "fiscal_capacity",
+                    "max": 30
+                  }
+                ]
+              }
+            },
+            {
+              "label": "A full war chest",
+              "weight": 1,
+              "when": {
+                "pressures": [
+                  {
+                    "pressure": "fiscal_capacity",
+                    "min": 45
+                  }
+                ]
+              }
+            }
+          ],
+          "outcomes": [
+            {
+              "id": "counterstroke_beaten",
+              "label": "The Habsburgs Turned Back",
+              "prospect": "The odds favour you",
+              "min_score": 2,
+              "consequence": "Tilly is held on the Eger and the Spanish never cross the Main. By autumn Madrid is counting what Germany has cost it, and Vienna begins to speak of a peace among equals.",
+              "effects": {
+                "dynastic_security": 12,
+                "imperial_authority": 6,
+                "devastation": -2
+              },
+              "memory_tags": [
+                "counterstroke_beaten"
+              ]
+            },
+            {
+              "id": "partition_war",
+              "label": "A Peace of Exhaustion",
+              "prospect": "An even fight",
+              "min_score": 0,
+              "consequence": "Neither side can finish the other. The armies stop where their money runs out: Bohemia proper is yours, Moravia and Silesia go back to the Habsburgs.",
+              "effects": {
+                "dynastic_security": 4,
+                "devastation": 6
+              },
+              "memory_tags": [
+                "partition_peace"
+              ]
+            },
+            {
+              "id": "kingdom_overrun",
+              "label": "Bohemia Overrun at Last",
+              "prospect": "The odds run against you",
+              "consequence": "The kingdom history took in an hour takes three years to fall, but it falls. You leave Prague the way the Winter King did — only later, and with more graves behind you.",
+              "effects": {
+                "dynastic_security": -18,
+                "devastation": 10,
+                "imperial_authority": -6
+              },
+              "memory_tags": [
+                "kingdom_overrun"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "id": "opt_fred_alt_negotiate_partition",
+        "label": "Negotiate a partition before they strike.",
+        "consequence": "You give up Moravia and Silesia to keep Bohemia and the Palatinate. The estates of the lost lands call it betrayal.",
+        "effects": {
+          "dynastic_security": 6,
+          "imperial_authority": 6,
+          "confessional_legitimacy": -8,
+          "estate_trust": -6
+        },
+        "causal_claim_ids": [
+          "claim_alt_fred_victory"
+        ],
+        "memory_tags": [
+          "negotiated_partition",
+          "partition_peace"
+        ],
+        "counterfactual_source_status": "game_inference",
+        "research_tags": [
+          "alt_history_branch",
+          "needs_cross_source_check",
+          "card:card_fred_alt_counterstroke",
+          "option:opt_fred_alt_negotiate_partition"
+        ]
+      }
+    ]
+  },
+  {
+    "historian_note": "Alternate history. This card exists only off the historical line; it extrapolates from Wilson's account of the real turn and awaits a sourcing review.",
+    "source_refs": [
+      "src_wilson_europes_tragedy"
+    ],
+    "review_status": "needs_review",
+    "id": "card_fred_alt_kingdom_settlement",
+    "role_id": "role_frederick_v",
+    "phase_id": "phase_danish_wallenstein",
+    "woodcut": "woodcuts/card_fred_estates.svg",
+    "date_label": "1625",
+    "title": "The Bohemian Settlement",
+    "briefing": "For the first time in seven years no army is marching on Prague. The estates meet to settle what kind of kingdom has survived: an elective crown bound by the confederation's charter, as they intended — or a hereditary monarchy for the house of Wittelsbach, as kings always intend.",
+    "situation": "Settle the constitution you leave behind.",
+    "causal_claim_ids": [
+      "claim_alt_fred_victory"
+    ],
+    "requires_any_memory_tags": [
+      "white_mountain_won",
+      "white_mountain_stalemate",
+      "prague_held"
+    ],
+    "excludes_memory_tags": [
+      "kingdom_overrun"
+    ],
+    "context_links": [
+      {
+        "term": "estates",
+        "dossier_id": "dossier_bohemian_estates"
+      }
+    ],
+    "options": [
+      {
+        "id": "opt_fred_alt_elective_charter",
+        "label": "Swear again to the elective charter.",
+        "consequence": "Your son will have to be elected like you. The estates trust you completely, and your heirs not at all.",
+        "effects": {
+          "estate_trust": 10,
+          "dynastic_security": -6,
+          "imperial_authority": 2
+        },
+        "causal_claim_ids": [
+          "claim_alt_fred_victory"
+        ],
+        "memory_tags": [
+          "elective_charter_sworn"
+        ],
+        "counterfactual_source_status": "game_inference",
+        "research_tags": [
+          "alt_history_branch",
+          "needs_cross_source_check",
+          "card:card_fred_alt_kingdom_settlement",
+          "option:opt_fred_alt_elective_charter"
+        ]
+      },
+      {
+        "id": "opt_fred_alt_hereditary",
+        "label": "Make the crown hereditary in your house.",
+        "consequence": "The estates vote it with long faces. Charles Louis will be king by right, not by consent.",
+        "effects": {
+          "dynastic_security": 10,
+          "estate_trust": -10,
+          "confessional_legitimacy": 2
+        },
+        "causal_claim_ids": [
+          "claim_alt_fred_victory"
+        ],
+        "memory_tags": [
+          "hereditary_crown"
+        ],
+        "counterfactual_source_status": "game_inference",
+        "research_tags": [
+          "alt_history_branch",
+          "needs_cross_source_check",
+          "card:card_fred_alt_kingdom_settlement",
+          "option:opt_fred_alt_hereditary"
+        ]
+      }
+    ]
   },
   {
     "id": "card_fred_white_mountain_after",
@@ -5807,7 +9867,13 @@
         ]
       }
     ],
-    "woodcut": "woodcuts/card_fred_white_mountain_after.svg"
+    "woodcut": "woodcuts/card_fred_white_mountain_after.svg",
+    "excludes_memory_tags": [
+      "crown_declined",
+      "white_mountain_won",
+      "white_mountain_stalemate",
+      "prague_held"
+    ]
   },
   {
     "id": "card_fred_peripheries",
@@ -5873,7 +9939,13 @@
         ]
       }
     ],
-    "woodcut": "woodcuts/card_fred_peripheries.svg"
+    "woodcut": "woodcuts/card_fred_peripheries.svg",
+    "excludes_memory_tags": [
+      "crown_declined",
+      "white_mountain_won",
+      "white_mountain_stalemate",
+      "prague_held"
+    ]
   },
   {
     "id": "card_fred_ban",
@@ -5972,7 +10044,13 @@
         ]
       }
     ],
-    "woodcut": "woodcuts/card_fred_ban.svg"
+    "woodcut": "woodcuts/card_fred_ban.svg",
+    "excludes_memory_tags": [
+      "crown_declined",
+      "white_mountain_won",
+      "white_mountain_stalemate",
+      "prague_held"
+    ]
   },
   {
     "id": "card_fred_defend_rhine",
@@ -6041,7 +10119,13 @@
         ]
       }
     ],
-    "woodcut": "woodcuts/card_fred_defend_rhine.svg"
+    "woodcut": "woodcuts/card_fred_defend_rhine.svg",
+    "excludes_memory_tags": [
+      "crown_declined",
+      "white_mountain_won",
+      "white_mountain_stalemate",
+      "prague_held"
+    ]
   },
   {
     "id": "card_fred_heidelberg",
@@ -6111,7 +10195,13 @@
         ]
       }
     ],
-    "woodcut": "woodcuts/card_fred_heidelberg.svg"
+    "woodcut": "woodcuts/card_fred_heidelberg.svg",
+    "excludes_memory_tags": [
+      "crown_declined",
+      "white_mountain_won",
+      "white_mountain_stalemate",
+      "prague_held"
+    ]
   },
   {
     "id": "card_fred_spanish_offer",
@@ -6180,7 +10270,13 @@
         ]
       }
     ],
-    "woodcut": "woodcuts/card_fred_spanish_offer.svg"
+    "woodcut": "woodcuts/card_fred_spanish_offer.svg",
+    "excludes_memory_tags": [
+      "crown_declined",
+      "white_mountain_won",
+      "white_mountain_stalemate",
+      "prague_held"
+    ]
   },
   {
     "id": "card_fred_transfer",
@@ -6279,7 +10375,13 @@
         ]
       }
     ],
-    "woodcut": "woodcuts/card_fred_transfer.svg"
+    "woodcut": "woodcuts/card_fred_transfer.svg",
+    "excludes_memory_tags": [
+      "crown_declined",
+      "white_mountain_won",
+      "white_mountain_stalemate",
+      "prague_held"
+    ]
   },
   {
     "id": "card_fred_exile_court",
@@ -6343,7 +10445,13 @@
         ]
       }
     ],
-    "woodcut": "woodcuts/card_fred_exile_court.svg"
+    "woodcut": "woodcuts/card_fred_exile_court.svg",
+    "excludes_memory_tags": [
+      "crown_declined",
+      "white_mountain_won",
+      "white_mountain_stalemate",
+      "prague_held"
+    ]
   },
   {
     "id": "card_fred_danish",
@@ -6407,7 +10515,13 @@
         ]
       }
     ],
-    "woodcut": "woodcuts/card_fred_danish.svg"
+    "woodcut": "woodcuts/card_fred_danish.svg",
+    "excludes_memory_tags": [
+      "crown_declined",
+      "white_mountain_won",
+      "white_mountain_stalemate",
+      "prague_held"
+    ]
   },
   {
     "id": "card_fred_restitution",
@@ -6475,7 +10589,13 @@
         ]
       }
     ],
-    "woodcut": "woodcuts/card_fred_restitution.svg"
+    "woodcut": "woodcuts/card_fred_restitution.svg",
+    "excludes_memory_tags": [
+      "crown_declined",
+      "white_mountain_won",
+      "white_mountain_stalemate",
+      "prague_held"
+    ]
   },
   {
     "id": "card_fred_swedish",
@@ -6539,7 +10659,13 @@
         ]
       }
     ],
-    "woodcut": "woodcuts/card_fred_swedish.svg"
+    "woodcut": "woodcuts/card_fred_swedish.svg",
+    "excludes_memory_tags": [
+      "crown_declined",
+      "white_mountain_won",
+      "white_mountain_stalemate",
+      "prague_held"
+    ]
   },
   {
     "id": "card_fred_gustavus_terms",
@@ -6603,7 +10729,13 @@
         ]
       }
     ],
-    "woodcut": "woodcuts/card_fred_gustavus_terms.svg"
+    "woodcut": "woodcuts/card_fred_gustavus_terms.svg",
+    "excludes_memory_tags": [
+      "crown_declined",
+      "white_mountain_won",
+      "white_mountain_stalemate",
+      "prague_held"
+    ]
   },
   {
     "id": "card_fred_death",
@@ -6667,6 +10799,12 @@
         ]
       }
     ],
-    "woodcut": "woodcuts/card_fred_death.svg"
+    "woodcut": "woodcuts/card_fred_death.svg",
+    "excludes_memory_tags": [
+      "crown_declined",
+      "white_mountain_won",
+      "white_mountain_stalemate",
+      "prague_held"
+    ]
   }
 ]

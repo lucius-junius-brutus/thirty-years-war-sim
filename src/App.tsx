@@ -1,5 +1,6 @@
 import { ClipboardList, RotateCcw, ScrollText, ShieldAlert, X } from "lucide-react";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { MapPanel } from "./MapPanel";
 import { gameDatabase } from "./data/gameDatabase";
 import type {
   CardContextLinkRecord,
@@ -19,10 +20,13 @@ import {
   getRole,
   getRoleAxes,
   getRoleThresholds,
+  resolveContest,
   scoreOutcome,
   type GameState,
 } from "./game/engine";
+import { cardFocusRegions, latestMapChanges } from "./game/map";
 import { clearGame, loadGame, saveGame } from "./game/save";
+import { endingTitlesForRole, loadDiscoveredEndings, recordEnding } from "./game/codex";
 import { resolveWoodcut } from "./game/woodcut";
 
 const defaultRoleId = "role_ferdinand_ii";
@@ -86,6 +90,19 @@ function App() {
   const card = getCurrentCard(gameDatabase, state);
   const outcome = state.completed ? scoreOutcome(gameDatabase, state) : null;
   const latestEntry = state.log.at(-1);
+  const [discovered, setDiscovered] = useState(() => loadDiscoveredEndings(getBrowserStorage()));
+  const [newEnding, setNewEnding] = useState<string | null>(null);
+  useEffect(() => {
+    if (!outcome) return;
+    const storage = getBrowserStorage();
+    const { codex, isNew } = recordEnding(storage, discovered, state.roleId, outcome.title);
+    if (isNew) {
+      setDiscovered(codex);
+      setNewEnding(outcome.title);
+    }
+    // Record once per finished campaign.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [outcome?.title, state.roleId]);
   const selectedDossier = dossier
     ? gameDatabase.dossiers.find((item) => item.id === dossier.id)
     : undefined;
@@ -169,6 +186,7 @@ function App() {
       {screen === "role-select" ? (
         <RoleSelect
           roles={gameDatabase.playable_roles}
+          discovered={discovered}
           selectedId={selectedRoleId}
           onSelect={setSelectedRoleId}
           onStart={choosePrimer}
@@ -212,7 +230,7 @@ function App() {
             {showAftermath && latestEntry ? (
               <AftermathPanel
                 entry={latestEntry}
-                roleId={state.roleId}
+                state={state}
                 onContinue={() => setShowAftermath(false)}
               />
             ) : card ? (
@@ -223,8 +241,30 @@ function App() {
                 onSelectDossier={openDossier}
               />
             ) : (
-              <OutcomePanel state={state} outcome={outcome} onRestart={restart} />
+              <OutcomePanel
+                state={state}
+                outcome={outcome}
+                onRestart={restart}
+                discovered={discovered[state.roleId] ?? []}
+                newEnding={newEnding}
+              />
             )}
+            <MapPanel
+              key={state.roleId}
+              state={state}
+              narrow={isNarrow}
+              emphasizeChanges={showAftermath}
+              focus={
+                showAftermath || !card
+                  ? []
+                  : cardFocusRegions(card)
+              }
+              heading={
+                !card && !showAftermath
+                  ? "The Empire at the reign's end"
+                  : `The Empire · ${(showAftermath ? latestEntry?.date_label : card?.date_label) ?? ""}`
+              }
+            />
           </section>
         </section>
       )}
@@ -336,11 +376,13 @@ function isDesignerMode() {
 
 function RoleSelect({
   roles,
+  discovered,
   selectedId,
   onSelect,
   onStart,
 }: {
   roles: ReturnType<typeof getRole>[];
+  discovered: Record<string, string[]>;
   selectedId: string;
   onSelect: (roleId: string) => void;
   onStart: (roleId: string) => void;
@@ -383,6 +425,12 @@ function RoleSelect({
             </div>
           ))}
         </dl>
+        {(discovered[role.id]?.length ?? 0) > 0 ? (
+          <p className="portrait-dek">
+            Endings discovered: {discovered[role.id].length} of{" "}
+            {endingTitlesForRole(role).length}
+          </p>
+        ) : null}
         <button
           className="choice-button start-role"
           type="button"
@@ -590,6 +638,10 @@ function EventCard({
   const options = getOptionsForCard(card, state);
   const forced = getForcedOption(card, state);
   const role = getRole(gameDatabase, state.roleId);
+  // A card that exists only off the historical line.
+  const offHistory =
+    !card.options.some((option) => option.historical_option) &&
+    card.options.some((option) => option.research_tags?.includes("alt_history_branch"));
 
   return (
     <article className="event-card">
@@ -600,7 +652,10 @@ function EventCard({
         aria-hidden="true"
       />
       <div className="date-ribbon">{card.date_label}</div>
-      <h2>{card.title}</h2>
+      <h2>
+        {card.title}
+        {offHistory ? <span className="branch-badge">Alternate history</span> : null}
+      </h2>
       <section className="historical-brief">
         <LinkedParagraph
           text={card.briefing}
@@ -623,7 +678,11 @@ function EventCard({
       <div className="choices" aria-label="Choices">
         {options.map((option) => {
           const availability = getOptionAvailability(option, state);
-          return (
+          const contest =
+            option.contest && availability.available
+              ? resolveContest(gameDatabase, option, state)
+              : null;
+          const button = (
             <button
               className="choice-button"
               disabled={!availability.available}
@@ -637,6 +696,43 @@ function EventCard({
               )}
               {availability.available ? option.label : availability.reason}
             </button>
+          );
+          if (!contest || !option.contest) return button;
+          const rank = option.contest.outcomes.findIndex(
+            (outcome) => outcome.id === contest.outcome_id,
+          );
+          const oddsClass =
+            rank === 0
+              ? "prospect__odds is-good"
+              : rank === option.contest.outcomes.length - 1
+                ? "prospect__odds is-bad"
+                : "prospect__odds";
+          return (
+            <div className="choice-wrap" key={option.id}>
+              {button}
+              <div className="prospect" aria-label={`Prospects: ${contest.title}`}>
+                <div className="prospect__head">
+                  <span>{contest.title}</span>
+                  <span className={oddsClass}>{contest.prospect}</span>
+                </div>
+                {contest.factors.length ? (
+                  <ul>
+                    {contest.factors.map((factor) => (
+                      <li
+                        key={factor.label}
+                        className={factor.weight > 0 ? "is-plus" : "is-minus"}
+                      >
+                        {factor.label}
+                      </li>
+                    ))}
+                  </ul>
+                ) : (
+                  <ul>
+                    <li>Nothing you have done tells for or against you.</li>
+                  </ul>
+                )}
+              </div>
+            </div>
           );
         })}
       </div>
@@ -868,14 +964,19 @@ function DesignerLine({ label, value }: { label: string; value: string }) {
 
 function AftermathPanel({
   entry,
-  roleId,
+  state,
   onContinue,
 }: {
   entry: GameState["log"][number];
-  roleId: string;
+  state: GameState;
   onContinue: () => void;
 }) {
+  const roleId = state.roleId;
   const axes = getRoleAxes(gameDatabase, roleId);
+  const mapChanges = latestMapChanges(state);
+  const playedCard = gameDatabase.cards.find((item) => item.id === entry.card_id);
+  const historical = playedCard?.options.find((option) => option.historical_option);
+  const departed = historical && historical.id !== entry.option_id ? historical : null;
   const deltas = Object.entries(entry.pressure_delta ?? {})
     .filter(([, value]) => value)
     .sort(([, a], [, b]) => Math.abs(b) - Math.abs(a))
@@ -892,6 +993,32 @@ function AftermathPanel({
       <div className="panel-title">Aftermath</div>
       <strong>{entry.choice}</strong>
       <p>{entry.aftermath ?? entry.consequence}</p>
+      {entry.contest ? (
+        <div className="contest-result">
+          <strong>{entry.contest.title}</strong>
+          <p className="contest-title">{entry.contest.outcome_label}</p>
+          {entry.contest.factors.length ? (
+            <ul>
+              {entry.contest.factors.map((factor) => (
+                <li key={factor.label}>
+                  {factor.weight > 0 ? "For you: " : "Against you: "}
+                  {factor.label}
+                </li>
+              ))}
+            </ul>
+          ) : null}
+        </div>
+      ) : null}
+      {departed ? (
+        <p className="fork-line closes">
+          History went another way — {departed.label}
+        </p>
+      ) : null}
+      {mapChanges.map((change) => (
+        <p className="map-line" key={change.rule_id}>
+          {change.note}
+        </p>
+      ))}
       {deltas.length ? (
         <div className="aftermath-deltas" aria-label="Pressure shifts">
           {deltas.map((delta) => (
@@ -909,16 +1036,7 @@ function AftermathPanel({
           {note}
         </p>
       ))}
-      {entry.docket_changes?.map((change) => (
-        <p
-          className={change.kind === "added" ? "fork-line opens" : "fork-line closes"}
-          key={`${change.kind}-${change.date_label}-${change.title}`}
-        >
-          {change.kind === "added"
-            ? `A door opens — ${change.date_label}, ${change.title} now enters the record.`
-            : `A door closes — ${change.date_label}, ${change.title} will not come forward in the same form.`}
-        </p>
-      ))}
+      <DocketLines changes={entry.docket_changes ?? []} />
       <button className="choice-button continue-button" type="button" onClick={onContinue}>
         <span>Continue</span>
         Proceed to the next decision
@@ -927,21 +1045,67 @@ function AftermathPanel({
   );
 }
 
+// Doors opened and closed by a choice. A branch can open or close a whole arc at
+// once, so more than two in one direction are gathered into a single line.
+function DocketLines({ changes }: { changes: GameState["log"][number]["docket_changes"] }) {
+  const added = changes.filter((change) => change.kind === "added");
+  const removed = changes.filter((change) => change.kind === "removed");
+  const lines: { kind: "added" | "removed"; text: string }[] = [];
+  if (added.length > 2) {
+    lines.push({
+      kind: "added",
+      text: `A new road opens — ${added.map((c) => c.title).join(", ")} now enter the record.`,
+    });
+  } else {
+    added.forEach((c) =>
+      lines.push({ kind: "added", text: `A door opens — ${c.date_label}, ${c.title} now enters the record.` }),
+    );
+  }
+  if (removed.length > 2) {
+    lines.push({
+      kind: "removed",
+      text: `The road history took closes — ${removed.map((c) => c.title).join(", ")} will not come forward in the same form.`,
+    });
+  } else {
+    removed.forEach((c) =>
+      lines.push({
+        kind: "removed",
+        text: `A door closes — ${c.date_label}, ${c.title} will not come forward in the same form.`,
+      }),
+    );
+  }
+  return (
+    <>
+      {lines.map((line) => (
+        <p className={line.kind === "added" ? "fork-line opens" : "fork-line closes"} key={line.text}>
+          {line.text}
+        </p>
+      ))}
+    </>
+  );
+}
+
 function OutcomePanel({
   state,
   outcome,
   onRestart,
+  discovered,
+  newEnding,
 }: {
   state: GameState;
   outcome: ReturnType<typeof scoreOutcome> | null;
   onRestart: () => void;
+  discovered: string[];
+  newEnding: string | null;
 }) {
+  const role = getRole(gameDatabase, state.roleId);
+  const allEndings = endingTitlesForRole(role);
   const failed = Boolean(outcome?.failure);
   const endDate = state.log.at(-1)?.date_label ?? "";
   const endYear = endDate.match(/\d{4}/)?.[0] ?? endDate;
 
   return (
-    <article className="event-card outcome-card">
+    <article className={`event-card outcome-card${outcome?.defeat ? " is-defeat" : ""}`}>
       <div className="dispatch-meta">
         <span>{failed ? "The reign breaks off" : "Memorial of the reign"}</span>
         {endDate ? <span>As of {endDate}</span> : null}
@@ -988,6 +1152,27 @@ function OutcomePanel({
           {outcome.comparison}
         </p>
       ) : null}
+      <section className="codex" aria-label="Endings discovered">
+        <h3>
+          Endings discovered for {role.name}: {discovered.length} of {allEndings.length}
+        </h3>
+        <ul>
+          {allEndings.map((title) => {
+            const found = discovered.includes(title);
+            return (
+              <li
+                key={title}
+                className={
+                  !found ? "is-locked" : title === newEnding ? "is-new" : undefined
+                }
+              >
+                {found ? title : "An ending not yet reached"}
+                {found && title === newEnding ? " — new" : ""}
+              </li>
+            );
+          })}
+        </ul>
+      </section>
       <button className="choice-button restart-choice" type="button" onClick={onRestart}>
         <span>Return</span>
         Begin a new campaign

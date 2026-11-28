@@ -180,6 +180,7 @@ const collapseEndingRecordSchema = z.object({
 
 const outcomeConditionRecordSchema = z.object({
   all_of_tags: z.array(z.string().min(1)).optional(),
+  none_of_tags: z.array(z.string().min(1)).optional(),
   any_of_tags: z.array(z.array(z.string().min(1)).min(1)).optional(),
   min_dangers: z.number().int().min(0).optional(),
   max_dangers: z.number().int().min(0).optional(),
@@ -190,6 +191,7 @@ const outcomeConditionRecordSchema = z.object({
 
 const outcomeEndingRecordSchema = z.object({
   title: z.string().min(1),
+  defeat: z.boolean().optional(),
   legacy: z.string().min(1),
   inheritance: z.string().min(1),
   comparison: z.string().min(1),
@@ -271,6 +273,43 @@ const decisionPointRecordSchema = z.object({
   source_refs: sourceRefsSchema,
 });
 
+const stateConditionRecordSchema = z.object({
+  all_of_tags: z.array(z.string().min(1)).optional(),
+  any_of_tags: z.array(z.string().min(1)).optional(),
+  none_of_tags: z.array(z.string().min(1)).optional(),
+  pressures: z.array(pressureConditionRecordSchema).optional(),
+});
+
+const contestRecordSchema = z.object({
+  title: z.string().min(1),
+  base_score: z.number().optional(),
+  factors: z
+    .array(
+      z.object({
+        label: z.string().min(1),
+        weight: z.number(),
+        when: stateConditionRecordSchema,
+      }),
+    )
+    .min(1),
+  outcomes: z
+    .array(
+      z.object({
+        id: z.string().min(1),
+        label: z.string().min(1),
+        prospect: z.string().min(1),
+        min_score: z.number().optional(),
+        consequence: z.string().min(1),
+        effects: z.partialRecord(pressureKeySchema, z.number()).optional(),
+        memory_tags: z.array(z.string().min(1)).optional(),
+      }),
+    )
+    .min(2)
+    .refine((outcomes) => outcomes[outcomes.length - 1].min_score === undefined, {
+      message: "the last contest outcome is the default and must omit min_score",
+    }),
+});
+
 const cardOptionRecordSchema = z.object({
   id: z.string().min(1),
   label: z.string().min(1),
@@ -283,7 +322,9 @@ const cardOptionRecordSchema = z.object({
   counterfactual_source_status: counterfactualSourceStatusSchema.optional(),
   requires_pressures: z.array(pressureConditionRecordSchema).optional(),
   requires_memory_tags: z.array(z.string().min(1)).optional(),
+  requires_any_memory_tags: z.array(z.string().min(1)).min(1).optional(),
   excludes_memory_tags: z.array(z.string().min(1)).optional(),
+  contest: contestRecordSchema.optional(),
   scheduled_effects: z
     .array(
       z.object({
@@ -334,6 +375,7 @@ const cardRecordSchema = z.object({
   causal_claim_ids: z.array(z.string().min(1)).min(1),
   review_status: reviewStatusSchema,
   requires_memory_tags: z.array(z.string().min(1)).optional(),
+  requires_any_memory_tags: z.array(z.string().min(1)).min(1).optional(),
   excludes_memory_tags: z.array(z.string().min(1)).optional(),
   requires_pressures: z.array(pressureConditionRecordSchema).optional(),
   memory_variants: z.array(cardMemoryVariantRecordSchema).optional(),
